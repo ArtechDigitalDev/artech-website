@@ -1,0 +1,17 @@
+{
+  "name": "artech-digital-site",
+  "private": true,
+  "type": "module",
+  "description": "Artech Digital website: static home page plus a blog built from Markdown files.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:drafts": "node scripts/build.mjs --drafts",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "marked": "18.3.0"
+  }
+}

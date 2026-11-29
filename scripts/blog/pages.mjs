@@ -1,0 +1,314 @@
+// HTML for the blog pages, the 404 page, the home page cards, the sitemap and the RSS feed.
+// The header and footer are taken from the home page itself, so every page shares one copy of them.
+import {
+  BLOG_PAGE, DEFAULT_SHARE_IMAGE, FOUNDER, HOME_POSTS, LEGACY_BLOG_URL, POST_CTA, POSTS_PER_PAGE, SITE_NAME, SITE_URL,
+} from './config.mjs';
+import { escapeHtml as esc } from './posts.mjs';
+
+const HOME_MARKER = '<!-- native-posts -->';
+const absolute = (p) => (/^https?:\/\//.test(p) ? p : `${SITE_URL}${p}`);
+const postPath = (post) => `/blog/${post.slug}`;
+const shortDate = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const formatDate = (iso) => shortDate.format(new Date(`${iso}T00:00:00Z`));
+const jsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+/* ---- header and footer, copied from the home page ------------------------------------------ */
+export function takeChrome(homeHtml) {
+  const header = /<header class="site-header"[\s\S]*?<\/header>/.exec(homeHtml);
+  const footer = /<footer class="site-footer"[\s\S]*?<\/footer>/.exec(homeHtml);
+  if (!header || !footer) throw new Error('index.html: could not find the site header and footer');
+  const forSubpage = (html) => html
+    .replace(/\b(src|href)="assets\//g, '$1="/assets/')                  // the home page uses relative paths
+    .replace(/href="#AI-Solutions"/g, 'href="#top"')                      // footer "back to top"
+    .replace(/href="#([A-Za-z][\w-]*)"/g, (m, id) => (id === 'top' ? m : `href="/#${id}"`)); // section links go to the home page
+  return { header: forSubpage(header[0]), footer: forSubpage(footer[0]) };
+}
+
+function layout({ head, chrome, main, current }) {
+  const header = current === 'blog'
+    ? chrome.header.replace('<a class="site-nav__link" href="/blog">', '<a class="site-nav__link" href="/blog" aria-current="page">')
+    : chrome.header;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+${head}
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" defer></script>
+  <script src="/js/blog.js" defer></script>
+</head>
+<body id="top">
+
+  ${header}
+
+${main}
+
+  ${chrome.footer}
+
+</body>
+</html>
+`;
+}
+
+function seoHead({ title, description, url, image, type = 'website', published, extra = '' }) {
+  const img = image || DEFAULT_SHARE_IMAGE;
+  const lines = [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}">`,
+    `<link rel="canonical" href="${esc(url)}">`,
+    `<link rel="alternate" type="application/rss+xml" title="${esc(SITE_NAME)} Blog" href="/blog/rss.xml">`,
+    `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,
+    `<meta property="og:type" content="${type}">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(description)}">`,
+    `<meta property="og:url" content="${esc(url)}">`,
+    `<meta property="og:image" content="${esc(absolute(img.src))}">`,
+    `<meta property="og:image:width" content="${img.width}">`,
+    `<meta property="og:image:height" content="${img.height}">`,
+    `<meta property="og:image:alt" content="${esc(img.alt)}">`,
+    published ? `<meta property="article:published_time" content="${published}">` : '',
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(description)}">`,
+    `<meta name="twitter:image" content="${esc(absolute(img.src))}">`,
+    `<meta name="twitter:image:alt" content="${esc(img.alt)}">`,
+  ];
+  return [...lines.filter(Boolean), extra].filter(Boolean).map((l) => `  ${l}`).join('\n');
+}
+
+const backdrop = `  <div class="blog-page__backdrop" aria-hidden="true">
+    <span class="glow glow--hero-2"></span>
+    <span class="glow glow--hero-3"></span>
+  </div>`;
+
+/* ---- post card (blog index and home page) ---------------------------------------------------- */
+export function postCard(post, { level = 2, idPrefix = '', eager = false, featured = false } = {}) {
+  const titleId = `${idPrefix}post-${post.slug}`;
+  const media = post.cover
+    ? `<img class="post-card__image" src="${esc(post.cover.src)}" width="${post.cover.width}" height="${post.cover.height}" alt="${esc(post.cover.alt)}"${eager ? (featured ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">`
+    : '<span class="post-card__placeholder"></span>';
+  return `<a class="post-card${featured ? ' post-card--featured' : ''}" href="${postPath(post)}" aria-labelledby="${titleId}">
+                <div class="post-card__media">${media}</div>
+                <div class="post-card__body">
+                  <p class="post-card__meta"><time class="post-card__date" datetime="${post.date}">${formatDate(post.date)}</time><span class="post-card__time">${post.minutes} min read</span></p>
+                  <h${level} class="post-card__title" id="${titleId}">${esc(post.title)}</h${level}>
+                  <p class="post-card__excerpt">${esc(post.excerpt)}</p>
+                  <span class="post-card__more"><span class="post-card__more-label">Read more</span><span class="post-card__more-icon"><img class="card__chevron" src="/assets/img/icons/chevron-right.svg" width="24" height="24" alt=""></span></span>
+                </div>
+              </a>`;
+}
+
+/* ---- /blog ------------------------------------------------------------------------------------ */
+export function blogIndexPage(posts, chrome) {
+  const [featured, ...rest] = posts;
+  const heading = `<header class="blog-heading">
+        <p class="blog-heading__kicker">${esc(BLOG_PAGE.kicker)}</p>
+        <h1 class="blog-heading__title">${esc(BLOG_PAGE.title)}</h1>
+        <p class="blog-heading__intro">${esc(BLOG_PAGE.intro)}</p>
+      </header>`;
+  let content;
+  if (!featured) {
+    content = `<div class="blog-empty">
+        <p>${esc(BLOG_PAGE.empty)}</p>
+      </div>`;
+  } else {
+    const items = rest.map((post, i) => {
+      const hidden = i >= POSTS_PER_PAGE ? ' data-more hidden' : '';
+      return `
+          <li class="post-grid__item"${hidden}>
+              ${postCard(post, { level: 2 })}
+          </li>`;
+    }).join('');
+    const more = rest.length > POSTS_PER_PAGE
+      ? `
+      <div class="blog-index__more">
+        <button class="button" type="button" data-load-more="${POSTS_PER_PAGE}">Load more posts</button>
+        <p class="visually-hidden" role="status" data-load-more-status></p>
+      </div>`
+      : '';
+    content = `<div class="blog-index__featured">
+              ${postCard(featured, { level: 2, eager: true, featured: true })}
+      </div>${rest.length ? `
+      <ul class="post-grid">${items}
+      </ul>${more}` : ''}`;
+  }
+
+  const head = seoHead({
+    title: `${BLOG_PAGE.title} | ${SITE_NAME}`,
+    description: BLOG_PAGE.intro,
+    url: `${SITE_URL}/blog`,
+    extra: '<noscript><style>.post-grid__item[data-more][hidden] { display: block !important; } .blog-index__more { display: none; }</style></noscript>',
+  });
+  const main = `  <main id="main" class="blog-page">
+${backdrop}
+    <div class="blog-page__inner">
+      ${heading}
+      ${content}
+      <p class="blog-index__legacy"><a class="blog-index__legacy-link" href="${esc(LEGACY_BLOG_URL)}">${esc(BLOG_PAGE.legacyLink)}</a></p>
+    </div>
+  </main>`;
+  return layout({ head, chrome, main, current: 'blog' });
+}
+
+/* ---- /blog/<slug> ----------------------------------------------------------------------------- */
+export function postPage(post, { newer, older }, chrome) {
+  const url = `${SITE_URL}${postPath(post)}`;
+  const author = FOUNDER.linkedin
+    ? `<a class="post__author-link" href="${esc(FOUNDER.linkedin)}" target="_blank" rel="noopener">${esc(FOUNDER.name)}</a>`
+    : esc(FOUNDER.name);
+  const cover = post.cover
+    ? `
+      <figure class="post__cover"><img src="${esc(post.cover.src)}" width="${post.cover.width}" height="${post.cover.height}" alt="${esc(post.cover.alt)}" fetchpriority="high" decoding="async"></figure>`
+    : '';
+  const tags = post.tags.length
+    ? `
+      <ul class="post__tags" aria-label="Tags">${post.tags.map((t) => `<li><span class="card__tag">${esc(t)}</span></li>`).join('')}</ul>`
+    : '';
+  const original = post.linkedinUrl
+    ? `<a class="button button--outline" href="${esc(post.linkedinUrl)}" target="_blank" rel="noopener">View original post on LinkedIn</a>`
+    : '';
+  const share = `<div class="share" role="group" aria-label="Share this post">
+          <span class="share__label">Share</span>
+          <a class="button button--outline" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="button button--outline" href="https://x.com/intent/tweet?url=${encodeURIComponent(url)}&amp;text=${encodeURIComponent(post.title)}" target="_blank" rel="noopener">X</a>
+          <button class="button button--outline" type="button" data-copy-link="${esc(url)}">Copy link</button>
+          <span class="visually-hidden" role="status" data-copy-status></span>
+        </div>`;
+  const navLink = (target, rel, label) => (target
+    ? `<a class="post-nav__link post-nav__link--${rel}" href="${postPath(target)}" rel="${rel}"><span class="post-nav__label">${label}</span><span class="post-nav__title">${esc(target.title)}</span></a>`
+    : '');
+  const nav = older || newer
+    ? `
+    <nav class="post-nav" aria-label="More posts">
+      ${navLink(older, 'prev', '← Previous post')}
+      ${navLink(newer, 'next', 'Next post →')}
+    </nav>`
+    : '';
+
+  const image = post.cover ? { src: post.cover.src, width: post.cover.width, height: post.cover.height, alt: post.cover.alt } : null;
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title.slice(0, 110),
+    description: post.excerpt,
+    datePublished: post.date,
+    author: { '@type': 'Person', name: FOUNDER.name, jobTitle: FOUNDER.title, ...(FOUNDER.linkedin ? { url: FOUNDER.linkedin } : {}) },
+    publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: absolute('/assets/img/apple-touch-icon.png') } },
+    image: [absolute((image || DEFAULT_SHARE_IMAGE).src)],
+    mainEntityOfPage: url,
+    ...(post.tags.length ? { keywords: post.tags.join(', ') } : {}),
+  };
+  const head = seoHead({
+    title: `${post.title} | ${SITE_NAME}`,
+    description: post.excerpt,
+    url,
+    image,
+    type: 'article',
+    published: post.date,
+    extra: `<script type="application/ld+json">${jsonLd(article)}</script>${post.draft ? '\n  <meta name="robots" content="noindex">' : ''}`,
+  });
+
+  const main = `  <main id="main" class="blog-page">
+${backdrop}
+    <article class="post">
+      <a class="post__back" href="/blog">← Back to blog</a>
+      <header class="post__header">
+        <h1 class="post__title">${esc(post.title)}</h1>
+        <div class="post__byline">
+          <img class="post__avatar" src="${esc(FOUNDER.photo)}" width="865" height="817" alt="${esc(FOUNDER.name)}">
+          <div>
+            <p class="post__author">${author}, ${esc(FOUNDER.title)}</p>
+            <p class="post__meta"><time datetime="${post.date}">${formatDate(post.date)}</time> · ${post.minutes} min read</p>
+          </div>
+        </div>
+      </header>${cover}
+      <div class="post__body prose">
+${post.html.trim()}
+      </div>${tags}
+      <div class="post__actions">
+        ${original}
+        ${share}
+      </div>
+    </article>
+    <section class="post-cta" aria-labelledby="post-cta-title">
+      <h2 class="post-cta__title" id="post-cta-title">${esc(POST_CTA.title)}</h2>
+      <a class="button" href="${esc(POST_CTA.href)}">${esc(POST_CTA.button)}</a>
+    </section>${nav}
+  </main>`;
+  return layout({ head, chrome, main, current: 'blog' });
+}
+
+/* ---- 404 -------------------------------------------------------------------------------------- */
+export function notFoundPage(chrome) {
+  const head = `  <title>Page not found | ${esc(SITE_NAME)}</title>
+  <meta name="robots" content="noindex">`;
+  const main = `  <main id="main" class="blog-page">
+${backdrop}
+    <div class="blog-page__inner not-found">
+      <header class="blog-heading">
+        <p class="blog-heading__kicker">Error 404</p>
+        <h1 class="blog-heading__title">Page not found</h1>
+        <p class="blog-heading__intro">This page does not exist or has moved.</p>
+      </header>
+      <div class="not-found__actions">
+        <a class="button" href="/">Go to the home page</a>
+        <a class="button button--outline" href="/blog">Read the blog</a>
+      </div>
+    </div>
+  </main>`;
+  return layout({ head, chrome, main });
+}
+
+/* ---- home page: newest posts first in "Our Latest Posts" ------------------------------------- */
+export function withHomePosts(homeHtml, posts) {
+  if (!homeHtml.includes(HOME_MARKER)) throw new Error(`index.html: the "${HOME_MARKER}" marker is missing from "Our Latest Posts"`);
+  const cards = posts.slice(0, HOME_POSTS).map((post) => `
+            <li class="slider__slide">
+              ${postCard(post, { level: 3, idPrefix: 'home-', eager: true })}
+            </li>`).join('');
+  return homeHtml.replace(HOME_MARKER, cards);
+}
+
+/* ---- sitemap.xml and blog/rss.xml ------------------------------------------------------------- */
+export function sitemap(posts) {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [
+    { loc: `${SITE_URL}/`, lastmod: today },
+    { loc: `${SITE_URL}/blog`, lastmod: posts[0]?.date || today },
+    ...posts.map((p) => ({ loc: `${SITE_URL}${postPath(p)}`, lastmod: p.date })),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}
+</urlset>
+`;
+}
+
+export function rss(posts) {
+  const rfc822 = (iso) => new Date(`${iso}T00:00:00Z`).toUTCString();
+  const items = posts.map((p) => `    <item>
+      <title>${esc(p.title)}</title>
+      <link>${SITE_URL}${postPath(p)}</link>
+      <guid isPermaLink="true">${SITE_URL}${postPath(p)}</guid>
+      <pubDate>${rfc822(p.date)}</pubDate>
+      <dc:creator>${esc(FOUNDER.name)}</dc:creator>
+      <description>${esc(p.excerpt)}</description>
+${p.tags.map((t) => `      <category>${esc(t)}</category>`).join('\n')}
+    </item>`.replace(/\n\n/g, '\n')).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>${esc(SITE_NAME)} Blog</title>
+    <link>${SITE_URL}/blog</link>
+    <atom:link href="${SITE_URL}/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>${esc(BLOG_PAGE.intro)}</description>
+    <language>en</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${items}
+  </channel>
+</rss>
+`;
+}

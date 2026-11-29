@@ -224,6 +224,8 @@ def review(i, r):
               </figure>
             </li>'''
 
+# "Our Latest Posts" holds a <!-- native-posts --> marker: at deploy time scripts/build.mjs puts the newest
+# blog posts (content/blog/*.md) there, before the older cards.
 NL = '\n'
 html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -415,12 +417,15 @@ html = f'''<!DOCTYPE html>
           <h2 class="section-heading__title">Our Latest Posts</h2>
         </header>
         <div class="slider" data-slider-viewport>
-          <ul class="slider__track" data-slider-track>{"".join(card(f, p, i, "post") for i, (f, p) in enumerate(posts))}
+          <ul class="slider__track" data-slider-track><!-- native-posts -->{"".join(card(f, p, i, "post") for i, (f, p) in enumerate(posts))}
           </ul>
         </div>
         <div class="slider-nav">
           <button class="round-button round-button--prev round-button--solid" type="button" data-slider-prev aria-label="Previous posts"></button>
           <button class="round-button round-button--next round-button--solid" type="button" data-slider-next aria-label="Next posts"></button>
+        </div>
+        <div class="showcase__actions">
+          <a class="button" href="/blog">View all posts</a>
         </div>
       </div>
     </section>

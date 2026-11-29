@@ -1,30 +1,43 @@
-# Artech Digital — home page replica
+# Artech Digital — home page replica and blog
 
 A hand-written copy of the home page of https://www.artech-digital.com/, built on 26 Nov 2026 from the capture in `../site-research`. Plain HTML, CSS and JavaScript: no Webflow, jQuery, Swiper or any other library.
+
+Since 30 Nov 2026 it also has its own blog at `/blog`, built from Markdown files (see "Blog" below).
 
 It was first built to match the live site as closely as possible. Eight faults of the live site were then fixed on request (see "Fixed on purpose" below), so the page now differs from the live site in those places.
 
 ## How to open it
 
-- Quickest: double-click `index.html`.
-- Better (so links that start with `/` behave like on a real server): open a terminal in this folder, run `python -m http.server 8000`, then visit http://localhost:8000.
+- Home page only: double-click `index.html`.
+- The whole site, blog included: needs Node.js 20 or newer. In a terminal in this folder run `npm install` once, then:
 
-Nothing needs to be installed or built.
+```
+npm run build       # writes the site to dist/
+npm run preview     # serves dist/ at http://localhost:4173, following vercel.json
+```
+
+`npm run build:drafts` also builds posts marked `draft: true`, so you can read them before publishing.
 
 ## What is in the folder
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page: header, 10 sections, footer |
-| `css/styles.css` | All styles. Design tokens are at the top (section 1) |
+| `index.html` | The home page: header, 10 sections, footer. Also the source of the header and footer on every blog page |
+| `css/styles.css` | All styles. Design tokens are at the top (section 1); the blog is section 17 |
 | `js/main.js` | Menu, the three sliders, Calendly loader, subscribe form |
+| `js/blog.js` | "Load more posts" and "Copy link" on blog pages |
 | `assets/img/`, `assets/fonts/` | 1.6 MB of images and the Roboto font (the live home page loads about 180 MB) |
-| `_tools/` | Optional. The scripts that generated the repeating blocks and measured the result. Not needed to run the page |
+| `content/blog/` | One Markdown file per blog post |
+| `public/assets/img/blog/<slug>/` | Images for each post. Everything in `public/` is published at the top of the site |
+| `scripts/` | The build (`build.mjs`), the blog code and settings (`blog/`), and the local preview server (`preview.mjs`) |
+| `package.json`, `package-lock.json` | The build's one dependency: `marked`, which turns Markdown into HTML |
+| `_tools/` | Optional. The scripts that generated the home page's repeating blocks and measured the result. Not needed to run or deploy the site |
 | `vercel.json`, `.vercelignore` | Settings for deploying to Vercel (see below) |
+| `dist/` | The built site. Created by `npm run build`, not kept in Git |
 
 ## Deploying to Vercel
 
-The page is static, so Vercel needs no build step. From a terminal in this folder:
+Vercel runs `npm ci` and `npm run build` on every push and publishes `dist/`. From a terminal in this folder:
 
 ```
 npx vercel          # first time: log in and answer the questions; gives a preview address
@@ -35,12 +48,48 @@ Or import the GitHub repository (https://github.com/msajeeb003/Artech-Website) i
 
 What `vercel.json` does:
 
-- **No build**: the files are served as they are. `_tools` and this README are left out of the upload (`.vercelignore`).
-- **Links to pages that are not built yet** (`/blog`, `/blog/...`, `/projects/...`, `/privacy`) are sent to the live site, www.artech-digital.com, so they do not end in "page not found". These are temporary redirects. Remove a redirect when you add that page to this folder, otherwise the redirect still wins.
+- **Build**: `npm ci`, then `npm run build`, which writes `dist/`. If a post has a problem the build stops and lists it, and Vercel keeps the previous version online. `_tools` and this README are left out of the upload (`.vercelignore`).
+- **Old blog articles**: each of the 114 articles on the old site has its own redirect, `/blog/<slug>` to www.artech-digital.com/blog/<slug>. Every other `/blog/...` address is served by this site: a post page if one exists, otherwise the 404 page.
+- **Pages that are not built yet** (`/projects/...`, `/privacy`) are sent to the live site, www.artech-digital.com, so they do not end in "page not found". These are temporary redirects. Remove a redirect when you add that page to this folder, otherwise the redirect still wins.
 - **Search engines are told not to index** any address other than artech-digital.com, so a `*.vercel.app` copy does not compete with the live site.
-- Both rules above switch themselves off on artech-digital.com and www.artech-digital.com. **Do not point the real domain at this project until the blog, case-study and privacy pages exist here**: on the real domain those links would have nowhere to go.
+- The redirect and no-index rules switch themselves off on artech-digital.com and www.artech-digital.com. **Do not point the real domain at this project until the case-study and privacy pages exist here, and until the old blog articles have a new home**: on the real domain those links would have nowhere to go.
 - **Caching**: fonts for a year, images for a day. The page, stylesheet and script are checked for changes on every visit, so edits show at once.
 - **Safety headers**: other sites cannot embed the page in a frame, and browsers may not guess file types.
+
+## Blog
+
+The blog republishes Artur Abdullin's LinkedIn posts as pages on this site. Each post is a Markdown file; Vercel turns them into finished pages when it builds, so the pages load with no extra requests.
+
+### Adding a post
+
+1. **Write the file.** Copy `content/blog/sample-post.md` to `content/blog/<slug>.md`, where `<slug>` is the web address you want (lowercase words joined by hyphens, e.g. `why-we-start-with-the-workflow`). Fill in the fields at the top, set `draft: false`, and paste the LinkedIn text underneath exactly as written. Hashtags on the last lines become tags.
+2. **Add images (optional).** Put them in `public/assets/img/blog/<slug>/`, preferably as `.webp`. Use one as the cover with `cover: /assets/img/blog/<slug>/cover.webp` and `coverAlt: what the picture shows`; put others in the text as `![what the picture shows](/assets/img/blog/<slug>/name.webp)`.
+3. **Publish.** Commit and push to GitHub (or upload the files on github.com). Vercel builds and publishes the post, usually within a few minutes. If something is wrong with the file, the deployment shows an error that names the file and the problem, and the live site stays as it was.
+
+Fields at the top of each post:
+
+| Field | Required | Notes |
+|---|---|---|
+| `title` | yes | The headline. If the LinkedIn post has none, write one from its first line |
+| `slug` | yes | Must be the same as the file name. May not be one of the old blog's 114 addresses |
+| `date` | yes | The original LinkedIn date, `YYYY-MM-DD` |
+| `excerpt` | yes | One or two sentences, at most 160 characters. Used on cards and by search engines |
+| `cover`, `coverAlt` | no | Cover image and its description. Without a cover, cards show a blue branded panel |
+| `linkedinUrl` | no | The original post. Without it, the "View original post on LinkedIn" button is left out |
+| `tags` | no | Extra tags, e.g. `[AI, Automation]`. Hashtags at the end of the text are added automatically |
+| `draft` | no | `true` keeps the post off the live site completely |
+
+### What the blog includes
+
+- `/blog`: the newest post as a large card, then the others in a grid (3 columns on desktop, 2 on tablets, 1 on phones), 9 at a time with "Load more posts". "Browse older articles" links to the old blog. With no posts it says "New posts are coming soon."
+- `/blog/<slug>`: title, Artur's photo, name, date and reading time, the cover, the text, tags, "View original post on LinkedIn", share buttons (LinkedIn, X, Copy link), a "Book an AI Strategy Call" panel, and links to the previous and next posts.
+- Home page: the 3 newest posts come first in "Our Latest Posts", before the older cards, and a "View all posts" button leads to `/blog`.
+- Search engines and sharing: every page has its own title, description, canonical address, and preview image for LinkedIn, X and others; post pages describe themselves as articles to search engines. `/sitemap.xml` lists the home page, `/blog` and every post. `/blog/rss.xml` is a feed for readers and newsletters.
+- A designed 404 page for any address that does not exist.
+
+### Settings
+
+Text and links the blog uses are in `scripts/blog/config.mjs`: the page heading and intro line, the number of posts per page, the old-blog link (`LEGACY_BLOG_URL`), and Artur's name, title, photo and LinkedIn profile. **His LinkedIn profile address is empty there because it was not supplied**; once filled in, his name on each post links to it.
 
 ## Reference material used, and what was missing
 
@@ -161,11 +210,13 @@ Pixel differences that are not one of the listed fixes:
 
 ### Outside this build
 
-22. Links to `/blog`, `/blog/...`, `/projects/...` and `/privacy` point to pages that are not part of this folder.
+22. Links to `/projects/...`, `/privacy` and the old blog's articles point to pages that are not part of this folder.
 23. The earlier research notes chose Next.js + Tailwind for the rebuild. This build is plain HTML, CSS and JavaScript, as the brief for this task asked.
 24. Only Chromium was measured. The custom scrollbar and the frosted-glass blur depend on the browser, as they do on the live site.
 
 ## Re-running the checks (optional)
+
+These check the home page against the live-site capture. The blog has its own safety checks inside `npm run build`.
 
 Needs Python with Pillow, Node with `playwright-core` (`npm install playwright-core`, or set `PLAYWRIGHT_CORE` to the path of an existing copy), and the `site-research` capture folder placed next to this one. The capture is not in this repository (about 1.4 GB).
 
