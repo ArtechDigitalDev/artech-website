@@ -25,7 +25,8 @@ export const FOUNDER = {
 export const BLOG_PAGE = {
   kicker: 'From our founder',
   title: 'Blog',
-  intro: 'Posts by Artur Abdullin, Founder & CEO of Artech Digital, first shared on LinkedIn.',
+  // Shown under the heading and used as the page's description in Google results and link previews.
+  intro: 'Insights on AI product development, AI agents and automation from Artur Abdullin, Founder & CEO of Artech Digital.',
   empty: 'New posts are coming soon.',
   legacyLink: 'Browse older articles',
 };

@@ -792,7 +792,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .blog-heading { margin-bottom: var(--space-12); text-align: center; }
 .blog-heading__kicker { margin-bottom: var(--space-3); color: var(--color-accent); font-size: var(--text-md); font-weight: var(--weight-bold); line-height: var(--leading-copy); text-transform: uppercase; }
 .blog-heading__title { margin-bottom: var(--space-4); font-size: var(--text-h2); font-weight: var(--weight-bold); line-height: var(--leading-heading); }
-.blog-heading__intro { max-width: 48.4375rem; margin: 0 auto; font-size: var(--text-md); line-height: var(--leading-copy); opacity: .7; }
+.blog-heading__intro { max-width: 48.4375rem; margin: 0 auto; font-size: var(--text-md); line-height: var(--leading-copy); opacity: .7; text-wrap: balance; }
 
 /* Post card */
 .post-card { display: flex; flex-direction: column; height: 100%; color: var(--color-text); transition: all var(--speed-card); -webkit-user-drag: none; }
