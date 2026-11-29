@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_URL } from './blog/config.mjs';
 import { loadPosts } from './blog/posts.mjs';
-import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts } from './blog/pages.mjs';
+import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts, withHomeSeo } from './blog/pages.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -55,7 +55,7 @@ const write = (file, text) => {
 
 const home = readFileSync(fromRoot('index.html'), 'utf8');
 const chrome = takeChrome(home);
-write('index.html', withHomePosts(home, posts));
+write('index.html', withHomeSeo(withHomePosts(home, posts)));
 write('blog.html', blogIndexPage(posts, chrome));                // served at /blog
 posts.forEach((post, i) => {
   write(`blog/${post.slug}.html`, postPage(post, { newer: posts[i - 1], older: posts[i + 1] }, chrome));

@@ -1,7 +1,7 @@
 // HTML for the blog pages, the 404 page, the home page cards, the sitemap and the RSS feed.
 // The header and footer are taken from the home page itself, so every page shares one copy of them.
 import {
-  BLOG_PAGE, DEFAULT_SHARE_IMAGE, FOUNDER, HOME_POSTS, LEGACY_BLOG_URL, POST_CTA, POSTS_PER_PAGE, SITE_NAME, SITE_URL,
+  BLOG_PAGE, DEFAULT_SHARE_IMAGE, FOUNDER, HOME_PAGE, HOME_POSTS, LEGACY_BLOG_URL, POST_CTA, POSTS_PER_PAGE, SITE_NAME, SITE_URL,
 } from './config.mjs';
 import { escapeHtml as esc } from './posts.mjs';
 
@@ -260,6 +260,28 @@ ${backdrop}
     </div>
   </main>`;
   return layout({ head, chrome, main });
+}
+
+/* ---- home page: description, canonical and sharing tags (all addresses from SITE_URL) -------- */
+export function withHomeSeo(homeHtml) {
+  const title = (/<title>([^<]*)<\/title>/.exec(homeHtml) || [])[1] || SITE_NAME;
+  const img = DEFAULT_SHARE_IMAGE;
+  const tags = [
+    `<meta name="description" content="${esc(HOME_PAGE.description)}">`,
+    `<link rel="canonical" href="${SITE_URL}/">`,
+    `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,
+    '<meta property="og:type" content="website">',
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${esc(HOME_PAGE.description)}">`,
+    `<meta property="og:url" content="${SITE_URL}/">`,
+    `<meta property="og:image" content="${esc(absolute(img.src))}">`,
+    `<meta property="og:image:width" content="${img.width}">`,
+    `<meta property="og:image:height" content="${img.height}">`,
+    `<meta property="og:image:alt" content="${esc(img.alt)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+  ].map((t) => `  ${t}`).join('\n');
+  if (!/<\/title>\n/.test(homeHtml)) throw new Error('index.html: could not find the <title> line');
+  return homeHtml.replace(/(<\/title>\n)/, `$1${tags}\n`);
 }
 
 /* ---- home page: newest posts first in "Our Latest Posts" ------------------------------------- */

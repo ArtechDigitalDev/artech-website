@@ -22,6 +22,11 @@ export const FOUNDER = {
   linkedin: '',
 };
 
+// Home page search and sharing tags. The description is the hero text already on the page.
+export const HOME_PAGE = {
+  description: 'We design and build AI-powered products, agents, and automation systems that increase revenue, reduce manual work, and turn your expertise into scalable software.',
+};
+
 export const BLOG_PAGE = {
   kicker: 'From our founder',
   title: 'Blog',
