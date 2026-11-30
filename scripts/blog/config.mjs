@@ -24,7 +24,7 @@ export const FOUNDER = {
 
 // Home page search and sharing tags. The description is the hero text already on the page.
 export const HOME_PAGE = {
-  description: 'We design and build AI-powered products, agents, and automation systems that increase revenue, reduce manual work, and turn your expertise into scalable software.',
+  description: 'We take non-technical founders from idea to paying users. One team for validation, design, build and launch. Projects from $25K.',
 };
 
 export const BLOG_PAGE = {
@@ -46,7 +46,7 @@ export const DEFAULT_SHARE_IMAGE = { src: '/assets/img/og-default.jpg', width: 1
 
 // Call to action at the end of each post. The heading is the site's existing "Contact" section heading.
 export const POST_CTA = {
-  title: 'Schedule a call today to see if we are the right partner',
+  title: 'Book a 30-minute strategy call. We map your product, timeline and budget.',
   button: 'Book an AI Strategy Call',
   href: '/#Contact',
 };

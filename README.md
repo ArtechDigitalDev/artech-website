@@ -187,6 +187,7 @@ Pixel differences that are not one of the listed fixes:
 
 ### Content changed on request
 
+- **Home page copy** was brought up to date on 1 Dec 2026 with the live site as published on 30 Nov 2026: hero, first counter (“8 weeks”), services subtitle and five service texts, team heading, process section and contact heading. The design did not change. The home page description and the call to action on blog posts use the same new copy.
 - **Team.** "Sabina A, Head Of Delivery" is removed and **"Mos R., FullStack Automation Engineer/VA"** is added, so there are still eight cards. The order was set by the site owner: left column Artur A, Kristina D, Dmytro Z, Dmitry S; right column Dmitry K, Tony B, Mosh H, Mos R. (Kristina D took Sabina's place and the right column moved up one row.) On phones the cards run top to bottom in row order. The new photo was prepared to match the others: the background was rebuilt to the same blue-to-purple gradient (the supplied photo had a duller gradient with a dark patch) and it was cropped to the same 865 × 817 shape. All of this is recorded in `TEAM_REMOVED`, `TEAM_ADDED` and `TEAM_ORDER` in `_tools/build.py`.
 
 ### Changed for speed, privacy or access

@@ -101,8 +101,27 @@ for b, name, alt in zip(data['brands'], BRAND_NAMES, BRAND_ALT):
     ext = os.path.splitext(unquote(b['src']))[1]
     brands.append((copy(b['src'], f'brands/{name}{ext}'), b['n'], alt))
 
-COUNTERS = [('15', 'Industries transformed', 'industries'), ('50', 'Startups launched', 'startups'), ('10,000', 'Active users across our clients', 'users')]
-counter_icons = [copy(u, f'icons/stat-{n[2]}.svg') for u, n in zip(data['counter_icons'], COUNTERS)]
+# number, what follows it, label, icon file name
+COUNTERS = [('8', 'weeks', 'From idea to live MVP', 'industries'), ('50', '+', 'Startups launched', 'startups'), ('10,000', '+', 'Active users across our clients', 'users')]
+counter_icons = [copy(u, f'icons/stat-{n[3]}.svg') for u, n in zip(data['counter_icons'], COUNTERS)]
+# Copy updates made on www.artech-digital.com after the 26 Nov 2026 capture (live version of 30 Nov 2026).
+SERVICE_TEXT = {
+    'MVP Design & Development': 'A working product in front of real users in 8 weeks.',
+    'AI Product Development': 'Assistants, agents and RAG systems that run in production, not in a demo.',
+    'Launch & Growth Support': 'Your first paying users, with onboarding, messaging and outreach set up.',
+    'Client Portals & Internal Tools': 'Hours of manual work replaced by one dashboard.',
+    'Technical Partner for Founders': 'A CTO-level team without hiring a CTO.',
+}
+PROCESS_COPY = [
+    ('Validate and plan', 'We test the idea with real users and lock scope, timeline and budget.'),
+    ('Build with weekly demos', 'You see working software every week. No surprises at the end.'),
+    ('Launch and get users', 'We ship, set up onboarding and stay for the first iterations.'),
+]
+assert set(SERVICE_TEXT) <= {s['title'] for s in data['services']} and len(PROCESS_COPY) == len(data['process'])
+for s in data['services']:
+    s['text'] = SERVICE_TEXT.get(s['title'], s['text'])
+for s, (title, text) in zip(data['process'], PROCESS_COPY):
+    s['title'], s['text'] = title, text
 service_icons = [copy(s['icon'], f'icons/service-{i + 1}.svg') for i, s in enumerate(data['services'])]
 process_icons = [copy(s['icon'], f'icons/process-{i + 1}.svg') for i, s in enumerate(data['process'])]
 # Team changes made after the capture (the live site still shows the old list).
@@ -148,14 +167,14 @@ def brand_group(hidden):
     return f'\n          <ul class="brands__group"{" aria-hidden=" + chr(34) + "true" + chr(34) if hidden else o("div.brands-loop_box")}>{items}\n          </ul>'
 
 def stat(i):
-    num, label, _ = COUNTERS[i]
+    num, suffix, label, _ = COUNTERS[i]
     f = counter_icons[i]
     k = i == 0
     return f'''
           <div class="stat"{o("div.counter-item_box") if k else ""}>
             {img(f[0], f[1], f[2], "stat__icon", key="img.icon-section_counter" if k else None)}
             <div class="stat__text"{o("div.counter-text_box") if k else ""}>
-              <p class="stat__value"{o("div.titlel-item_counter") if k else ""}><span{o("div.counter-text_big.counternumbers") if k else ""}>{num}</span><span>+</span></p>
+              <p class="stat__value"{o("div.titlel-item_counter") if k else ""}><span{o("div.counter-text_big.counternumbers") if k else ""}>{num}</span>{" " if suffix.isalpha() else ""}<span>{suffix}</span></p>
               <p class="stat__label"{o("div.counter-text_description") if k else ""}>{label}</p>
             </div>
           </div>'''
@@ -265,8 +284,8 @@ html = f'''<!DOCTYPE html>
       <section class="hero" id="AI-Solutions"{o("section.section_hero")}>
         <div class="hero__inner"{o("div.container-main.hero")}>
           <div class="hero__copy"{o("div.column-wrapper.is-hero-static")}>
-            <h1 class="hero__title"{o("h1.h1-hero")}>From Business Problem to Production-Ready AI</h1>
-            <p class="hero__lead"{o("div.subtitle-text_hero")}>We design and build AI-powered products, agents, and automation systems that increase revenue, reduce manual work, and turn your expertise into scalable software.</p>
+            <h1 class="hero__title"{o("h1.h1-hero")}>Your AI Product Live in 8 Weeks</h1>
+            <p class="hero__lead"{o("div.subtitle-text_hero")}>We take non-technical founders from idea to paying users. One team for validation, design, build and launch. Projects from $25K.</p>
             <div class="hero__actions"{o("div.align-left.mobile-flex-vertical")}>
               <a class="button" href="#Contact"{o("a.button-main.w-inline-block")}>Book an AI Strategy Call</a>
             </div>
@@ -309,7 +328,7 @@ html = f'''<!DOCTYPE html>
       <div class="services__inner"{o("div.container-main.is-relative")}>
         <header class="section-heading section-heading--raised"{o("div.heading-content_box.mg-down-48px.is-relative")}>
           <h2 class="section-heading__title section-heading__title--compact"{o("h2.title-section_services")}>WHAT WE BUILD</h2>
-          <p class="section-heading__sub"{o("div.subtitle-color_text.is-orange")}>AI THAT SOLVES REAL BUSINESS PROBLEMS</p>
+          <p class="section-heading__sub"{o("div.subtitle-color_text.is-orange")}>EVERYTHING FROM IDEA TO PAYING USERS, IN ONE TEAM</p>
         </header>
         <ul class="services__grid"{o("div.inner-container.is-services")}>{"".join(service(i, s) for i, s in enumerate(data["services"]))}
         </ul>
@@ -341,7 +360,7 @@ html = f'''<!DOCTYPE html>
     <section class="team"{o("section.section_team")}>
       <div class="team__inner">
         <header class="section-heading"{o("div.heading-content_box.mg-bottom-m")}>
-          <h2 class="section-heading__title">Meet the Product Team</h2>
+          <h2 class="section-heading__title">The Team That Builds Your Product</h2>
         </header>
         <ul class="team__grid"{o("div.collection-list-team.w-dyn-items")}>{"".join(member(f, t, i) for i, (f, t) in enumerate(team))}
         </ul>
@@ -352,8 +371,8 @@ html = f'''<!DOCTYPE html>
     <section class="process"{o("section.section_process")}>
       <div class="process__inner">
         <header class="section-heading section-heading--raised">
-          <h2 class="section-heading__title">Our Proven Process for Success</h2>
-          <p class="section-heading__sub section-heading__sub--strong">FROM BUSINESS PROBLEM TO PRODUCTION</p>
+          <h2 class="section-heading__title">From Idea to Launch in 8 Weeks</h2>
+          <p class="section-heading__sub section-heading__sub--strong">VALIDATE FIRST. THEN BUILD. THEN LAUNCH.</p>
         </header>
         <ol class="process__steps"{o("div.process-content-wrap")}>{"".join(step(i, s) for i, s in enumerate(data["process"]))}
         </ol>
@@ -371,7 +390,7 @@ html = f'''<!DOCTYPE html>
     <section class="contact" id="Contact"{o("section.section_call")}>
       <div class="contact__inner"{o("div.container-main.is-call")}>
         <div class="contact__intro"{o("div.column-wrapper.is-call")}>
-          <h2 class="contact__title"{o("h2.title-section_call")}>Schedule a call today to see if we are the right partner</h2>
+          <h2 class="contact__title"{o("h2.title-section_call")}>Book a 30-minute strategy call. We map your product, timeline and budget.</h2>
           <a class="button" href="#booking">Book a Call</a>
         </div>
         <div class="contact__widget"{o("div.column-wrapper.widget")}>
