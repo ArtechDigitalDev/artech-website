@@ -42,7 +42,7 @@ for (const name of names) {
     h: document.documentElement.scrollHeight, w: document.documentElement.scrollWidth,
     broken: [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.getAttribute('src')),
     rects: [...document.querySelectorAll('[data-o]')].map((e) => { const r = e.getBoundingClientRect(); return { key: e.dataset.o, x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height }; }),
-    sections: [...document.querySelectorAll('.site-header, .intro, main > section, .site-footer')].map((e) => { const r = e.getBoundingClientRect(); return { cls: e.className, y: r.y + scrollY, h: r.height }; }),
+    sections: [...document.querySelectorAll('.site-header, .intro, main > section:not(.faq), .site-footer')].map((e) => { const r = e.getBoundingClientRect(); return { cls: e.className, y: r.y + scrollY, h: r.height }; }),
   }));
   const cdp = await ctx.newCDPSession(page);
   const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: vp.w, height: info.h, scale: 1 } });

@@ -243,6 +243,23 @@ def review(i, r):
               </figure>
             </li>'''
 
+# Questions and answers shown above the booking section. The first one starts open.
+FAQ = [
+    ('I’m not technical. Can I still build an AI product?', 'Yes. Non-technical founders are who we work with. We bring the product, design, architecture and engineering, and you see working software every week, so you can make smart decisions without becoming technical.'),
+    ('How much does it cost?', 'It depends on what you need to build. We lock scope, timeline and budget before the build starts, so you know the number before you commit to it.'),
+    ('How long until my product is live?', '8 weeks from idea to live MVP. We validate and plan first, build with weekly demos, then launch.'),
+    ('What if nobody wants my product?', 'That’s why we validate first. We test the idea with real users before the full build, so you find out early, while changing direction is still cheap.'),
+    ('What kind of AI products do you build?', 'AI assistants, agents, document automation and RAG systems, plus the web apps, mobile apps, SaaS, client portals and internal tools around them.'),
+    ('What happens after launch?', 'We set up onboarding, messaging and outreach to help you get your first paying users, and we stay for the first iterations.'),
+    ('How do I know I can trust you with this?', '120+ verified 5-star reviews across Upwork and Fiverr, a 96%+ Job Success Score, Top 1% Expert-Vetted talent on Upwork, and Fiverr Pro status.'),
+]
+def faq_item(i, q, a):
+    return f'''
+          <details class="faq__item" name="faq"{" open" if i == 0 else ""}>
+            <summary class="faq__question"><h3 class="faq__label">{escape(q)}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+            <p class="faq__answer">{escape(a)}</p>
+          </details>'''
+
 # "Our Latest Posts" holds a <!-- native-posts --> marker: at deploy time scripts/build.mjs puts the newest
 # blog posts (content/blog/*.md) there, before the older cards.
 NL = '\n'
@@ -385,6 +402,18 @@ html = f'''<!DOCTYPE html>
           <span class="glow glow--process-3"></span>
         </div>
       </div>
+    </section>
+
+    <section class="faq" id="FAQ">
+      <div class="faq__inner">
+        <header class="section-heading">
+          <h2 class="section-heading__title">Questions Founders Ask First</h2>
+          <p class="section-heading__sub section-heading__sub--strong">STRAIGHT ANSWERS BEFORE YOU BOOK A CALL</p>
+        </header>
+        <div class="faq__list">{"".join(faq_item(i, q, a) for i, (q, a) in enumerate(FAQ))}
+        </div>
+      </div>
+      <div class="faq__backdrop" aria-hidden="true"><span class="glow glow--faq"></span></div>
     </section>
 
     <section class="contact" id="Contact"{o("section.section_call")}>
