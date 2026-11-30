@@ -285,7 +285,7 @@ html = f'''<!DOCTYPE html>
         <div class="hero__inner"{o("div.container-main.hero")}>
           <div class="hero__copy"{o("div.column-wrapper.is-hero-static")}>
             <h1 class="hero__title"{o("h1.h1-hero")}>Your AI Product Live in 8 Weeks</h1>
-            <p class="hero__lead"{o("div.subtitle-text_hero")}>We take non-technical founders from idea to paying users. One team for validation, design, build and launch. Projects from $25K.</p>
+            <p class="hero__lead"{o("div.subtitle-text_hero")}>We take non-technical founders from idea to paying users. One team for validation, design, build and launch.</p>
             <div class="hero__actions"{o("div.align-left.mobile-flex-vertical")}>
               <a class="button" href="#Contact"{o("a.button-main.w-inline-block")}>Book an AI Strategy Call</a>
             </div>

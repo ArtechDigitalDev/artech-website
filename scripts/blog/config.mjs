@@ -24,7 +24,7 @@ export const FOUNDER = {
 
 // Home page search and sharing tags. The description is the hero text already on the page.
 export const HOME_PAGE = {
-  description: 'We take non-technical founders from idea to paying users. One team for validation, design, build and launch. Projects from $25K.',
+  description: 'We take non-technical founders from idea to paying users. One team for validation, design, build and launch.',
 };
 
 export const BLOG_PAGE = {
