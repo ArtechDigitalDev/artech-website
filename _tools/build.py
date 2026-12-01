@@ -310,7 +310,7 @@ def review(i, r):
 # was created for. WEB3FORMS_KEY is that key. It is made to sit in a web page (it can only send to its own
 # inbox), so it is not a secret. While it is empty nothing is sent and the visitor sees the error message
 # with the email address.
-WEB3FORMS_KEY = 'fc27ec9d-c947-4fa7-b4c7-569f84288c01'
+WEB3FORMS_KEY = 'd11d7272-818c-457d-8626-56134d8d240f'
 CONTACT_ENDPOINT = 'https://api.web3forms.com/submit' if WEB3FORMS_KEY else ''
 CONTACT_HIDDEN = {k: v for k, v in {'access_key': WEB3FORMS_KEY, 'subject': 'Contact Form - Home', 'from_name': 'Artech Digital website'}.items() if v}
 CONTACT_EMAIL = 'artur@artech-digital.com'
