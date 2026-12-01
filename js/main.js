@@ -58,7 +58,7 @@
       var step = perView();
       if (kind === 'reviews') {
         /* equal columns, worked out from the whole-pixel width of the viewport */
-        var width = (viewport.clientWidth - gap * (step - 1)) / step;
+        var width = (Math.floor(viewport.getBoundingClientRect().width) - gap * (step - 1)) / step;
         slides.forEach(function (slide) { slide.style.width = width + 'px'; });
       }
       var first = slides[0].getBoundingClientRect().left;
@@ -95,6 +95,7 @@
       fitHeight();
       prev.setAttribute('aria-disabled', String(index === 0));
       next.setAttribute('aria-disabled', String(index === snaps.length - 1));
+      root.classList.toggle('is-static', snaps.length === 1);   /* everything fits: no arrows */
     }
 
     function refresh() {

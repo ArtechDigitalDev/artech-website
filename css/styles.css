@@ -474,7 +474,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .about { position: relative; display: flex; justify-content: center; align-items: center; padding: 5.75rem var(--gutter) 5.5625rem; }
 .about__inner { max-width: 48.4375rem; }
 .about__title { margin-bottom: var(--space-7); padding-bottom: .4rem; font-size: var(--text-about-title); line-height: var(--leading-tight); text-align: center; }
-.about__text { max-width: 48.375rem; margin-bottom: var(--space-10); font-size: var(--text-md); line-height: var(--leading-copy); text-align: center; opacity: .85; }
+.about__text { max-width: 48.375rem; margin-bottom: var(--space-6); font-size: var(--text-md); line-height: var(--leading-copy); text-align: center; text-wrap: balance; opacity: .85; }
+.about__list { display: grid; gap: var(--space-3); width: fit-content; margin: 0 auto var(--space-10); font-size: var(--text-md); line-height: var(--leading-copy); }
+.about__list li { position: relative; padding-left: 1.5rem; }
+.about__list li::before { content: ""; position: absolute; top: calc(.5lh - .25rem); left: 0; width: .5rem; height: .5rem; border-radius: 50%; background-color: var(--color-accent); }
 .about__badges { display: flex; justify-content: center; align-items: center; gap: var(--space-8); }
 .about__badge { max-width: 100%; transition: all var(--speed); }
 .about__badge:hover { opacity: .85; transform: scale(1.1); }
@@ -494,11 +497,14 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .slider--reviews .slider__track { flex: none; width: 100%; transition: transform .3s, height .3s; }
 .review-slide { display: block; width: calc((100% - (var(--per-view) - 1) * var(--slide-gap)) / var(--per-view)); padding-bottom: .25rem; }
 .review { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 100%; padding: var(--space-5) var(--space-6) var(--space-7); border: 1px solid #ffffff29; }
-.review__head { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: var(--space-6); }
+.review__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); width: 100%; margin-bottom: var(--space-6); }
+.review__photo { display: flex; justify-content: center; align-items: center; flex: none; width: 4rem; height: 4rem; border-radius: var(--radius-avatar); background-color: #ffffff1a; object-fit: cover; font-size: 1.15rem; font-weight: var(--weight-medium); }
+.review__author { flex: 1; min-width: 0; }
 .review__name { font-size: 1.15rem; font-weight: var(--weight-medium); }
 .review__role { font-size: .9rem; font-weight: var(--weight-regular); opacity: .5; }
 .review__stars { width: auto; height: auto; max-height: 1.1875rem; }
 .slider-nav--reviews { top: 0; }
+.is-static .slider-nav--reviews { display: none; }
 
 .reviews__backdrop { position: absolute; inset: 0; z-index: -1; display: flex; justify-content: center; align-items: flex-start; }
 .glow--reviews { position: relative; top: 4.625rem; flex: none; width: 66.25rem; height: 46.4375rem; background-color: #1a1b3c; filter: blur(150px); opacity: 1; }
@@ -713,7 +719,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 
   .about { padding-top: 4rem; padding-bottom: 4rem; }
   .about__title { margin-bottom: var(--space-6); font-size: 1.6rem; }
-  .about__text { margin-bottom: var(--space-8); font-size: .9rem; }
+  .about__text, .about__list { font-size: .9rem; }
+  .about__list { margin-bottom: var(--space-8); }
   .about__badges { gap: var(--space-4); }
   .about__badge { padding: 0 1px; }
   .about__badge-image { max-height: 4rem; }

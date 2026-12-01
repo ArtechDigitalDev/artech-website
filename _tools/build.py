@@ -227,17 +227,36 @@ def step(i, s):
             <p class="step__text{size}"{o("div.description-card-process") if k else ""}>{escape(s["text"])}</p>
           </li>'''
 
+# Client testimonials, in order. They replace the six captured from the live site.
+#   photo: a file in assets/img/reviews/ (square, 160x160 or larger); None shows the initials instead
+#   stars: True only where the client gave a 5-star rating (Upwork, Fiverr)
+REVIEWS = [
+    {'name': 'David Gurnett', 'role': 'UK Credit Insurance Brokers', 'photo': None, 'stars': False,
+     'text': 'Before the tool, it took us 30 to 40 minutes to put a client presentation together. Now it takes about two. I drag and drop the documents in and 95% of it is done. It delivers everything we need, and it frees up our time'},
+    {'name': 'Antoine Harvengt', 'role': 'Edwin', 'photo': None, 'stars': False,
+     'text': 'I tried the chatbot with different medical situations. Very good work. The answers are good, the explanations provided are correct and precise. Easy to use.'},
+    {'name': 'April Wilson', 'role': '', 'photo': None, 'stars': False,
+     'text': 'I had the concept and the content, and needed help with the technical side. The pages look great, the colors look nice, and the chat flows more like a conversation. I had a nice chat with it and all works very nicely. The team was patient with me along the way. I am happy to refer them.'},
+]
+
 def review(i, r):
     k = i == 0
+    if r['photo']:
+        photo = img('assets/img/reviews/' + r['photo'], 160, 160, 'review__photo', '')
+    else:
+        photo = f'<span class="review__photo" aria-hidden="true">{escape("".join(w[0] for w in r["name"].split()[:2]))}</span>'
+    role = f'''
+                    <p class="review__role"{o("div.client-position_text") if k else ""}>{escape(r["role"])}</p>''' if r['role'] else ''
+    stars = f'''
+                  {img(ui["stars"][0], 116, 19, "review__stars", "Rated 5 out of 5", key="img.icon_stars" if k else None)}''' if r['stars'] else ''
     return f'''
             <li class="slider__slide review-slide"{o("div.swiper-slide.auto-height-item.w-dyn-item.swiper-slide-active") if k else ""}>
               <figure class="review"{o("div.auto-height_content") if k else ""}>
                 <figcaption class="review__head"{o("div.mg-bottom-24px.swiper") if k else ""}>
+                  {photo}
                   <div class="review__author"{o("div.wrapper_clients-info") if k else ""}>
-                    <p class="review__name"{o("div.client-name_text") if k else ""}>{escape(r["name"])}</p>
-                    <p class="review__role"{o("div.client-position_text") if k else ""}>{escape(r["role"])}</p>
-                  </div>
-                  {img(ui["stars"][0], 116, 19, "review__stars", "Rated 5 out of 5", key="img.icon_stars" if k else None)}
+                    <p class="review__name"{o("div.client-name_text") if k else ""}>{escape(r["name"])}</p>{role}
+                  </div>{stars}
                 </figcaption>
                 <blockquote class="review__text"{o("div.reviews_text") if k else ""}>{escape(r["text"])}</blockquote>
               </figure>
@@ -431,8 +450,13 @@ html = f'''<!DOCTYPE html>
 
     <section class="about" id="About-us"{o("section.section_benefits")}>
       <div class="about__inner"{o("div.limiter-width_benefits")}>
-        <h2 class="about__title"{o("h2.title-section_benefits")}>5-Star Results, Real-World Impact</h2>
-        <p class="about__text"{o("div.text-content_benefits")}>With <strong>120+ verified 5-star reviews</strong> across Upwork and Fiverr, we rank in the <strong>Top 1% of Upwork&#x27;s Expert-Vetted talent</strong> and hold <strong>Top Rated Seller</strong> and <strong>Fiverr Pro</strong> status in AI, Data Science, and Software Development.<br><br>Founders and business owners - from early-stage startups to established companies — work with us because we consistently:<br>- Ship production-ready products on time and on budget<br>- Maintain a <strong>96%+ Job Success Score</strong> with a track record of repeat clients<br>- Pair senior engineering with clear, jargon-free communication<br><br>When you partner with us, you&#x27;re not gambling on a freelancer. You&#x27;re tapping into an agency whose reputation is built one successful launch at a time.</p>
+        <h2 class="about__title"{o("h2.title-section_benefits")}>Proof, not promises</h2>
+        <p class="about__text"{o("div.text-content_benefits")}>Founders come to us with an idea and leave with a product in the market. Our usual time to MVP is 8 weeks.</p>
+        <ul class="about__list">
+          <li><strong>120+ five-star reviews</strong> from founders and business owners</li>
+          <li><strong>96%+ Job Success Score</strong>, with clients who come back for the next build</li>
+          <li><strong>Senior engineers</strong> who explain things in plain words</li>
+        </ul>
         <div class="about__badges"{o("div.wrapper-platform_logos")}>{"".join(f"""
           <a class="about__badge" href="{href}"{o("a.link_platform.w-inline-block") if n == 0 else ""}>{img(f[0], f[1], f[2], "about__badge-image", alt, key="img.icon_benefits" if n == 0 else None)}</a>""" for n, (f, href, alt) in enumerate(platforms))}
         </div>
@@ -447,7 +471,7 @@ html = f'''<!DOCTYPE html>
         <h2 class="reviews__title"{o("h2.title-section_reviews")}>What People Say About Us:</h2>
         <div class="reviews__slider" data-slider="reviews"{o("div.reviews_slider-wrapper")}>
           <div class="slider slider--reviews" data-slider-viewport>
-            <ul class="slider__track" data-slider-track{o("div.swiper-wrapper.auto-height-list.w-dyn-items")}>{"".join(review(i, r) for i, r in enumerate(data["reviews"]))}
+            <ul class="slider__track" data-slider-track{o("div.swiper-wrapper.auto-height-list.w-dyn-items")}>{"".join(review(i, r) for i, r in enumerate(REVIEWS))}
             </ul>
           </div>
           <div class="slider-nav slider-nav--reviews"{o("div.auto-height-buttons-wrapper")}>
