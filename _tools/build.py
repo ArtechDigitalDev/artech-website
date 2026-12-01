@@ -102,28 +102,45 @@ for b, name, alt in zip(data['brands'], BRAND_NAMES, BRAND_ALT):
     brands.append((copy(b['src'], f'brands/{name}{ext}'), b['n'], alt))
 
 # number, what follows it, label, icon file name
-COUNTERS = [('8', 'weeks', 'From idea to live MVP', 'industries'), ('50', '+', 'Startups launched', 'startups'), ('10,000', '+', 'Active users across our clients', 'users')]
+COUNTERS = [('8', 'weeks', 'To a first working version', 'industries'), ('50', '+', 'Startups launched', 'startups'), ('10,000', '+', 'Active users across our clients', 'users')]
 counter_icons = [copy(u, f'icons/stat-{n[3]}.svg') for u, n in zip(data['counter_icons'], COUNTERS)]
-# Copy updates made on www.artech-digital.com after the 26 Nov 2026 capture (live version of 30 Nov 2026).
+# Copy updates made on www.artech-digital.com after the 26 Nov 2026 capture. The texts below are the
+# live version published on 30 Nov 2026 at 22:13 UTC.
 SERVICE_TEXT = {
-    'MVP Design & Development': 'A working product in front of real users in 8 weeks.',
-    'AI Product Development': 'Assistants, agents and RAG systems that run in production, not in a demo.',
-    'Launch & Growth Support': 'Your first paying users, with onboarding, messaging and outreach set up.',
-    'Client Portals & Internal Tools': 'Hours of manual work replaced by one dashboard.',
-    'Technical Partner for Founders': 'A CTO-level team without hiring a CTO.',
+    'Product Discovery & Roadmap': 'Your first step. You get requirements, wireframes, architecture and a clear estimate before any development starts.',
+    'MVP Design & Development': 'We prove the core feature first. Then we build the full product around it.',
+    'AI Product Development': 'AI that works on your knowledge and your rules. Not a ChatGPT wrapper.',
+    'Launch & Growth Support': 'Payments, legal pages, analytics and onboarding set up, ready for your first paying users.',
+    'Client Portals & Internal Tools': 'Hours of manual work replaced by one tool your team uses every day.',
+    'Technical Partner for Founders': "Every technical question handled, from your domain to your marketing team's requests. No CTO needed.",
 }
-PROCESS_COPY = [
-    ('Validate and plan', 'We test the idea with real users and lock scope, timeline and budget.'),
-    ('Build with weekly demos', 'You see working software every week. No surprises at the end.'),
-    ('Launch and get users', 'We ship, set up onboarding and stay for the first iterations.'),
-]
-assert set(SERVICE_TEXT) <= {s['title'] for s in data['services']} and len(PROCESS_COPY) == len(data['process'])
+PROJECT_TEXT = {
+    'Touchbase AI - AI Follow-Up Automation SaaS': 'Our own AI follow-up SaaS. Since we moved our sales onto it, we close 50% more deals — every lead gets a personalized email/SMS cadence, with zero manual sequencing.',
+    'Home Show AI - AI Listing Agent and Chatbot': 'AI listing assistant that builds a full product listing from a photo or video — cutting listing creation time by 90% for Home Show marketplace sellers.',
+}
+assert set(SERVICE_TEXT) <= {s['title'] for s in data['services']} and set(PROJECT_TEXT) <= {p['title'] for p in data['projects']}
 for s in data['services']:
     s['text'] = SERVICE_TEXT.get(s['title'], s['text'])
-for s, (title, text) in zip(data['process'], PROCESS_COPY):
-    s['title'], s['text'] = title, text
+for p in data['projects']:
+    p['text'] = PROJECT_TEXT.get(p['title'], p['text'])
 service_icons = [copy(s['icon'], f'icons/service-{i + 1}.svg') for i, s in enumerate(data['services'])]
-process_icons = [copy(s['icon'], f'icons/process-{i + 1}.svg') for i, s in enumerate(data['process'])]
+
+# Process: five numbered steps, then what happens after launch. The live site rebuilt this section after
+# the capture, so it is written out here. Icons are 61 x 61; four of them are inline drawings on the live
+# site and are kept as ready-made files in assets/img/icons/.
+PROCESS = [
+    # title, text, "You get" line, icon
+    ('Discovery', 'We write the requirements, draw the screens and give you a clear estimate.', 'You get: scope and budget', 'assets/img/icons/process-discovery.svg'),
+    ('Validation', 'We show the screens to real users before any code is written.', 'You get: proof people want it', 'assets/img/icons/process-validation.svg'),
+    ('Pilot', 'We prove the core AI works before you fund the full build.', 'You get: a working core', 'assets/img/icons/process-pilot.svg'),
+    ('MVP', 'We build the full product. You get an update every week.', 'You get: the full product', copy(CDN + '6877b0ddd123d0607d6be3ec_Group 1261153441.svg', 'icons/process-mvp.svg')[0]),
+    ('Launch', 'We ship, set up payments and onboarding, and stay for the next iterations.', 'You get: paying users', copy(CDN + '68791cea9b4d93c2c14f300c_Group 1261153447.svg', 'icons/process-launch.svg')[0]),
+]
+AFTER_LAUNCH = [
+    # label, title, text, icon
+    ('Revenue', 'Go-to-market', 'Messaging, onboarding and outreach to get your first paying users.', 'assets/img/icons/process-revenue.svg'),
+    ('Investment', 'Fundraising', 'When you raise, we help you show the product: a working demo and materials for investors.', copy(CDN + '6877b0dd553f8259aaf3c2fe_Group 1261153444.svg', 'icons/process-fundraising.svg')[0]),
+]
 # Team changes made after the capture (the live site still shows the old list).
 TEAM_REMOVED = {'Sabina A'}
 # New members. The photo is a ready-made file in assets/img/team/: 865 x 817 with the same
@@ -217,15 +234,28 @@ def member(f, t, i):
           </li>'''
 
 def step(i, s):
-    f = process_icons[i]
-    k = i == 0
-    size = {'size-short': ' step__text--short', 'size-l': ' step__text--long'}.get(s['size'], '')
+    title, text, outcome, icon = s
+    last = i == len(PROCESS) - 1
     return f'''
-          <li class="dot-card step"{o("div.content-item_process") if k else ""}>
-            {img(f[0], f[1], f[2], "step__icon", key="img.icon-process" if k else None)}
-            <h3 class="step__title"{o("div.heading-text_process") if k else ""}>{escape(s["title"])}</h3>
-            <p class="step__text{size}"{o("div.description-card-process") if k else ""}>{escape(s["text"])}</p>
-          </li>'''
+            <li class="step{" step--final" if last else ""}">
+              <div class="step__rail" aria-hidden="true"><span class="step__number">{i + 1}</span><span class="step__line"></span></div>
+              <div class="step__card">
+                {img(icon, 61, 61, "step__icon")}
+                <h3 class="step__title">{escape(title)}</h3>
+                <p class="step__text">{escape(text)}</p>
+                <p class="step__outcome">{escape(outcome)}</p>
+              </div>
+            </li>'''
+
+def path_card(p):
+    label, title, text, icon = p
+    return f'''
+            <li class="path">
+              {img(icon, 61, 61, "step__icon")}
+              <p class="path__tag">{escape(label)}</p>
+              <h3 class="step__title">{escape(title)}</h3>
+              <p class="step__text">{escape(text)}</p>
+            </li>'''
 
 # Client testimonials, in order. They replace the six captured from the live site.
 #   photo: a file in assets/img/reviews/ (square, 160x160 or larger); None shows the initials instead
@@ -264,13 +294,14 @@ def review(i, r):
 
 # Questions and answers shown above the booking section. The first one starts open.
 FAQ = [
-    ('I’m not technical. Can I still build an AI product?', 'Yes. Non-technical founders are who we work with. We bring the product, design, architecture and engineering, and you see working software every week, so you can make smart decisions without becoming technical.'),
-    ('How much does it cost?', 'It depends on what you need to build. We lock scope, timeline and budget before the build starts, so you know the number before you commit to it.'),
-    ('How long until my product is live?', '8 weeks from idea to live MVP. We validate and plan first, build with weekly demos, then launch.'),
-    ('What if nobody wants my product?', 'That’s why we validate first. We test the idea with real users before the full build, so you find out early, while changing direction is still cheap.'),
-    ('What kind of AI products do you build?', 'AI assistants, agents, document automation and RAG systems, plus the web apps, mobile apps, SaaS, client portals and internal tools around them.'),
-    ('What happens after launch?', 'We set up onboarding, messaging and outreach to help you get your first paying users, and we stay for the first iterations.'),
-    ('How do I know I can trust you with this?', '120+ verified 5-star reviews across Upwork and Fiverr, a 96%+ Job Success Score, Top 1% Expert-Vetted talent on Upwork, and Fiverr Pro status.'),
+    ('Is the estimate a ceiling?', 'Yes, for the agreed scope. If the same scope takes us longer, we absorb it. New features are scoped and priced before we start them.'),
+    ('How do I pay?', 'In steps. Discovery first. Then a prepaid block of hours or a weekly rate. No large payment upfront.'),
+    ('Can I pause the project?', 'Yes. If work or life gets in the way, we pause the work and the billing. We pick up when you are ready.'),
+    ('Who owns the code and the accounts?', 'You do. The code is yours. We set up accounts like payments and the database under your name.'),
+    ('What if a developer leaves?', 'A team runs your project, not one person. Your project manager and our documentation keep the work moving through a handover.'),
+    ('How is this different from ChatGPT?', 'ChatGPT gives general answers. Your product runs on your knowledge, your rules and your process. It does the full job for your users.'),
+    ('How much of my time do you need?', 'A few hours a week. You give feedback on each update and answer questions about your field.'),
+    ('I am not technical. Is that a problem?', 'No. That is who we work with. We explain things in plain words and make the technical decisions with you.'),
 ]
 def faq_item(i, q, a):
     return f'''
@@ -286,7 +317,7 @@ html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Artech Digital</title>
+  <title>Artech Digital | AI Products for Non-Technical Founders</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -320,10 +351,10 @@ html = f'''<!DOCTYPE html>
       <section class="hero" id="AI-Solutions"{o("section.section_hero")}>
         <div class="hero__inner"{o("div.container-main.hero")}>
           <div class="hero__copy"{o("div.column-wrapper.is-hero-static")}>
-            <h1 class="hero__title"{o("h1.h1-hero")}>Your AI Product Live in 8 Weeks</h1>
-            <p class="hero__lead"{o("div.subtitle-text_hero")}>We take non-technical founders from idea to paying users. One team for validation, design, build and launch.</p>
+            <h1 class="hero__title"{o("h1.h1-hero")}>You Know Your Industry. We Build Your AI Product.</h1>
+            <p class="hero__lead"{o("div.subtitle-text_hero")}>For non-technical founders. We turn your expertise into a working product, with a first version in front of real users in 8 weeks.</p>
             <div class="hero__actions"{o("div.align-left.mobile-flex-vertical")}>
-              <a class="button" href="#Contact"{o("a.button-main.w-inline-block")}>Book an AI Strategy Call</a>
+              <a class="button" href="#Contact"{o("a.button-main.w-inline-block")}>Book a Strategy Call</a>
             </div>
           </div>
           <div class="hero__media"{o("div.column-wrapper.is-hero-img")}>
@@ -349,7 +380,7 @@ html = f'''<!DOCTYPE html>
           <span class="stats__divider"></span>{stat(2)}
         </div>
         <div class="brands">
-          <p class="brands__title"{o("div.subtitle-color_text.bold")}>Trusted by founders and businesses:</p>
+          <p class="brands__title"{o("div.subtitle-color_text.bold")}>Trusted by founders and business owners:</p>
           <div class="brands__viewport"{o("div.brands-loop_wrapper")}>
             <div class="brands__track">{brand_group(False)}{brand_group(True)}{brand_group(True)}
             </div>
@@ -364,7 +395,7 @@ html = f'''<!DOCTYPE html>
       <div class="services__inner"{o("div.container-main.is-relative")}>
         <header class="section-heading section-heading--raised"{o("div.heading-content_box.mg-down-48px.is-relative")}>
           <h2 class="section-heading__title section-heading__title--compact"{o("h2.title-section_services")}>WHAT WE BUILD</h2>
-          <p class="section-heading__sub"{o("div.subtitle-color_text.is-orange")}>EVERYTHING FROM IDEA TO PAYING USERS, IN ONE TEAM</p>
+          <p class="section-heading__sub"{o("div.subtitle-color_text.is-orange")}>EVERYTHING TECHNICAL, FROM IDEA TO PAYING USERS</p>
         </header>
         <ul class="services__grid"{o("div.inner-container.is-services")}>{"".join(service(i, s) for i, s in enumerate(data["services"]))}
         </ul>
@@ -380,7 +411,7 @@ html = f'''<!DOCTYPE html>
       <div class="showcase__inner" data-slider="cards"{o("div.container-main.projects")}>
         <header class="section-heading"{o("div.heading-content_box.mg-down-48px")}>
           <h2 class="section-heading__title"{o("h2.title-section_projects")}>Projects</h2>
-          <p class="section-heading__sub">Explore our case studies</p>
+          <p class="section-heading__sub">Products we built with founders like you</p>
         </header>
         <div class="slider" data-slider-viewport>
           <ul class="slider__track" data-slider-track{o("div.swiper-wrapper.basic-slider-list.w-dyn-items")}>{"".join(card(f, p, i, "project") for i, (f, p) in enumerate(projects))}
@@ -407,13 +438,19 @@ html = f'''<!DOCTYPE html>
     <section class="process"{o("section.section_process")}>
       <div class="process__inner">
         <header class="section-heading section-heading--raised">
-          <h2 class="section-heading__title">From Idea to Launch in 8 Weeks</h2>
-          <p class="section-heading__sub section-heading__sub--strong">VALIDATE FIRST. THEN BUILD. THEN LAUNCH.</p>
+          <h2 class="section-heading__title">From Idea to Launch, One Safe Step at a Time</h2>
+          <p class="section-heading__sub section-heading__sub--strong">DISCOVERY. VALIDATION. PILOT. MVP. LAUNCH.</p>
         </header>
-        <ol class="process__steps"{o("div.process-content-wrap")}>{"".join(step(i, s) for i, s in enumerate(data["process"]))}
-        </ol>
+        <div class="process__flow">
+          <ol class="process__steps">{"".join(step(i, s) for i, s in enumerate(PROCESS))}
+          </ol>
+          <span class="process__stem" aria-hidden="true"></span>
+          <p class="process__pill">After launch, we stay</p>
+          <ul class="process__paths">{"".join(path_card(p) for p in AFTER_LAUNCH)}
+          </ul>
+        </div>
         <div class="process__actions"{o("div.button-wrap_process")}>
-          <a class="button" href="#Contact">Reach out to learn more</a>
+          <a class="button" href="#Contact">Book a Strategy Call</a>
         </div>
         <div class="process__backdrop" aria-hidden="true">
           <span class="glow glow--process-1"></span>
@@ -426,7 +463,7 @@ html = f'''<!DOCTYPE html>
     <section class="faq" id="FAQ">
       <div class="faq__inner">
         <header class="section-heading">
-          <h2 class="section-heading__title">Questions Founders Ask First</h2>
+          <h2 class="section-heading__title">Questions Founders Ask Us</h2>
           <p class="section-heading__sub section-heading__sub--strong">STRAIGHT ANSWERS BEFORE YOU BOOK A CALL</p>
         </header>
         <div class="faq__list">{"".join(faq_item(i, q, a) for i, (q, a) in enumerate(FAQ))}
@@ -438,8 +475,8 @@ html = f'''<!DOCTYPE html>
     <section class="contact" id="Contact"{o("section.section_call")}>
       <div class="contact__inner"{o("div.container-main.is-call")}>
         <div class="contact__intro"{o("div.column-wrapper.is-call")}>
-          <h2 class="contact__title"{o("h2.title-section_call")}>Book a 30-minute strategy call. We map your product, timeline and budget.</h2>
-          <a class="button" href="#booking">Book a Call</a>
+          <h2 class="contact__title"{o("h2.title-section_call")}>Book a 30-minute call. You leave with a clear next step, a rough budget and an honest view of what is possible.</h2>
+          <a class="button" href="#booking">Book a Strategy Call</a>
         </div>
         <div class="contact__widget"{o("div.column-wrapper.widget")}>
           <div class="contact__calendar" id="booking" data-calendly="https://calendly.com/artech-digital/website-intro-call?hide_event_type_details=1&amp;hide_gdpr_banner=1"{o("div.calendly-inline-widget")}></div>
@@ -450,13 +487,12 @@ html = f'''<!DOCTYPE html>
 
     <section class="about" id="About-us"{o("section.section_benefits")}>
       <div class="about__inner"{o("div.limiter-width_benefits")}>
-        <h2 class="about__title"{o("h2.title-section_benefits")}>Proof, not promises</h2>
-        <p class="about__text"{o("div.text-content_benefits")}>Founders come to us with an idea and leave with a product in the market. Our usual time to MVP is 8 weeks.</p>
-        <ul class="about__list">
-          <li><strong>120+ five-star reviews</strong> from founders and business owners</li>
-          <li><strong>96%+ Job Success Score</strong>, with clients who come back for the next build</li>
-          <li><strong>Senior engineers</strong> who explain things in plain words</li>
-        </ul>
+        <h2 class="about__title"{o("h2.title-section_benefits")}>Proof, Not Promises</h2>
+        <div class="about__copy"{o("div.text-content_benefits")}>
+          <p class="about__text">Our clients are experts in their field, not engineers. A construction professional. An HR executive. An insurance broker. They bring the knowledge. We bring the product team.</p>
+          <p class="about__text">You always know the cost. Your estimate is your ceiling for the agreed scope. You can pause when life gets in the way. You own the code and every account.</p>
+          <p class="about__text">Your part is your expertise and feedback every week. Ours is everything else. We are the tech partner who stays after launch.</p>
+        </div>
         <div class="about__badges"{o("div.wrapper-platform_logos")}>{"".join(f"""
           <a class="about__badge" href="{href}"{o("a.link_platform.w-inline-block") if n == 0 else ""}>{img(f[0], f[1], f[2], "about__badge-image", alt, key="img.icon_benefits" if n == 0 else None)}</a>""" for n, (f, href, alt) in enumerate(platforms))}
         </div>
@@ -468,7 +504,7 @@ html = f'''<!DOCTYPE html>
 
     <section class="reviews" id="Reviews"{o("section.section_reviews")}>
       <div class="reviews__inner">
-        <h2 class="reviews__title"{o("h2.title-section_reviews")}>What People Say About Us:</h2>
+        <h2 class="reviews__title"{o("h2.title-section_reviews")}>What Founders Say About Us:</h2>
         <div class="reviews__slider" data-slider="reviews"{o("div.reviews_slider-wrapper")}>
           <div class="slider slider--reviews" data-slider-viewport>
             <ul class="slider__track" data-slider-track{o("div.swiper-wrapper.auto-height-list.w-dyn-items")}>{"".join(review(i, r) for i, r in enumerate(REVIEWS))}
@@ -479,6 +515,7 @@ html = f'''<!DOCTYPE html>
             <button class="round-button round-button--next" type="button" data-slider-next aria-label="Next reviews"></button>
           </div>
         </div>
+        <p class="reviews__verified">120+ verified five-star reviews on <a class="reviews__verified-link" href="https://www.upwork.com/freelancers/aisoftwaredeveloper" rel="noopener">Upwork</a> and <a class="reviews__verified-link" href="https://www.fiverr.com/art_ab" rel="noopener">Fiverr</a></p>
       </div>
       <div class="reviews__backdrop" aria-hidden="true"><span class="glow glow--reviews"></span></div>
     </section>

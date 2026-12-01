@@ -82,7 +82,7 @@ Fields at the top of each post:
 ### What the blog includes
 
 - `/blog`: the newest post as a large card, then the others in a grid (3 columns on desktop, 2 on tablets, 1 on phones), 9 at a time with "Load more posts". "Browse older articles" links to the old blog. With no posts it says "New posts are coming soon."
-- `/blog/<slug>`: title, Artur's photo, name, date and reading time, the cover, the text, tags, "View original post on LinkedIn", share buttons (LinkedIn, X, Copy link), a "Book an AI Strategy Call" panel, and links to the previous and next posts.
+- `/blog/<slug>`: title, Artur's photo, name, date and reading time, the cover, the text, tags, "View original post on LinkedIn", share buttons (LinkedIn, X, Copy link), a "Book a Strategy Call" panel, and links to the previous and next posts.
 - Home page: the 3 newest posts come first in "Our Latest Posts", before the older cards, and a "View all posts" button leads to `/blog`.
 - Search engines and sharing: every page has its own title, description, canonical address, and preview image for LinkedIn, X and others; post pages describe themselves as articles to search engines. `/sitemap.xml` lists the home page, `/blog` and every post. `/blog/rss.xml` is a feed for readers and newsletters.
 - A designed 404 page for any address that does not exist.
@@ -179,7 +179,7 @@ Pixel differences that are not one of the listed fixes:
 1. **Phone footer** read "© 2024 Company Name. All rights reserved." It now reads "© 2026 Artech Digital. All rights reserved." on every screen size.
 2. **Footer links.** The email address is now a mail link (it pointed to `#`). The footer logo goes to the home page. The tagline is plain text (it was a link to nowhere).
 3. **Hero down arrow** goes to the next section (it jumped to Contact).
-4. **"Book a Call"** scrolls to the booking calendar (it linked to the section it was already in). If you would rather open the Calendly page itself, change its `href` in `index.html`.
+4. **The Contact section's button** ("Book a Strategy Call") scrolls to the booking calendar (it linked to the section it was already in). If you would rather open the Calendly page itself, change its `href` in `index.html`.
 5. **Counters** (15+, 50+, 10,000+) now show at weight 900, which the design asked for but the live site never loaded. They look slightly heavier than on the live site.
 6. **Logo row on phones** no longer jumps each time it loops.
 7. **Tablets and small laptops (480–1259px).** On the live site the whole layout shrinks, so text is 8.5px tall at 768px and about 5px at 480px. Now the text stops shrinking at 14px and the layout adapts, as listed under "Screen sizes". This is new design work, not a copy: please look at it on a tablet.
@@ -187,10 +187,11 @@ Pixel differences that are not one of the listed fixes:
 
 ### Content changed on request
 
-- **About section**: heading, text and list replaced by the "Proof, not promises" copy; the platform badges are unchanged.
+- **About section**: "Proof, Not Promises" with the live site's three paragraphs (since the second copy sync, below); the platform badges are unchanged. The live site no longer shows the badges.
 - **Testimonials**: the six from the live site are replaced by the `REVIEWS` list in `_tools/build.py`. Each has a photo from `assets/img/reviews/` (initials until a photo is supplied); stars show only where the client gave a rating.
-- **FAQ section** (not on the live site): seven questions for non-technical founders, between the process section and the booking section. The questions are the `FAQ` list in `_tools/build.py`; the styles are section 18 of `css/styles.css`.
+- **FAQ section**: the live site's eight questions and answers, between the process section and the booking section. Here it is an accordion; the live site added its own FAQ later as a grid of numbered cards after the reviews. The questions are the `FAQ` list in `_tools/build.py`; the styles are section 18 of `css/styles.css`.
 - **Home page copy** was brought up to date on 1 Dec 2026 with the live site as published on 30 Nov 2026: hero, first counter (“8 weeks”), services subtitle and five service texts, team heading, process section and contact heading. The design did not change. The live hero's last sentence, "Projects from $25K.", is left out on request. The home page description and the call to action on blog posts use the same new copy.
+- **Second copy sync, 1 Dec 2026.** The live site was published again on 30 Nov 2026 at 22:13 UTC with new copy in almost every section, and the home page now uses it everywhere: page title and description, hero, first counter label, "Trusted by" line, services subtitle and all six service texts, projects subtitle and two project texts (Touchbase AI, Home Show AI), the process section, FAQ, contact heading and button, About, the reviews heading and the "120+ verified five-star reviews" line under the reviews. The process section was rebuilt to carry the new copy, following the live design: five numbered steps with a "You get" line each, then "After launch, we stay" with two cards (`PROCESS` and `AFTER_LAUNCH` in `_tools/build.py`). Not taken from the live site: its team list (it still shows Sabina A and not Mos R.), its six older testimonials, and the order of its sections. The call to action on blog posts uses the new contact heading and button text.
 - **Team.** "Sabina A, Head Of Delivery" is removed and **"Mos R., FullStack Automation Engineer/VA"** is added, so there are still eight cards. The order was set by the site owner: left column Artur A, Kristina D, Dmytro Z, Dmitry S; right column Dmitry K, Tony B, Mosh H, Mos R. (Kristina D took Sabina's place and the right column moved up one row.) On phones the cards run top to bottom in row order. The new photo was prepared to match the others: the background was rebuilt to the same blue-to-purple gradient (the supplied photo had a duller gradient with a dark patch) and it was cropped to the same 865 × 817 shape. All of this is recorded in `TEAM_REMOVED`, `TEAM_ADDED` and `TEAM_ORDER` in `_tools/build.py`.
 
 ### Changed for speed, privacy or access

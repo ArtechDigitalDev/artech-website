@@ -22,9 +22,9 @@ export const FOUNDER = {
   linkedin: '',
 };
 
-// Home page search and sharing tags. The description is the hero text already on the page.
+// Home page search and sharing tags. The description is the one the live site uses.
 export const HOME_PAGE = {
-  description: 'We take non-technical founders from idea to paying users. One team for validation, design, build and launch.',
+  description: 'You know your industry. We build your AI product. A first working version in front of real users in 8 weeks.',
 };
 
 export const BLOG_PAGE = {
@@ -46,7 +46,7 @@ export const DEFAULT_SHARE_IMAGE = { src: '/assets/img/og-default.jpg', width: 1
 
 // Call to action at the end of each post. The heading is the site's existing "Contact" section heading.
 export const POST_CTA = {
-  title: 'Book a 30-minute strategy call. We map your product, timeline and budget.',
-  button: 'Book an AI Strategy Call',
+  title: 'Book a 30-minute call. You leave with a clear next step, a rough budget and an honest view of what is possible.',
+  button: 'Book a Strategy Call',
   href: '/#Contact',
 };
