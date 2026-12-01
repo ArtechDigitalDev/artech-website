@@ -602,6 +602,44 @@
         <div class="contact__widget">
           <div class="contact__calendar" id="booking" data-calendly="https://calendly.com/artech-digital/website-intro-call?hide_event_type_details=1&amp;hide_gdpr_banner=1"></div>
         </div>
+      </div>
+      <div class="contact__message">
+        <div class="message">
+          <div class="message__aside">
+            <img class="message__icon" src="assets/img/icons/contact-message.svg" width="61" height="61" alt="">
+            <h3 class="message__title">Not ready for a call? Tell us about your idea.</h3>
+            <p class="message__intro">Write a few lines. We reply within one business day.</p>
+          </div>
+          <div class="message__body">
+            <form class="message__form" name="Contact Form - Home" method="post" data-contact-form data-endpoint="https://api.web3forms.com/submit">
+              <input type="hidden" name="access_key" value="fc27ec9d-c947-4fa7-b4c7-569f84288c01">
+              <input type="hidden" name="subject" value="Contact Form - Home">
+              <input type="hidden" name="from_name" value="Artech Digital website">
+              <div class="message__row">
+                <label class="field"><span class="field__label">Name</span><input class="field__input" type="text" name="name" autocomplete="name" maxlength="256" required></label>
+                <label class="field"><span class="field__label">Email</span><input class="field__input" type="email" name="email" autocomplete="email" maxlength="256" required></label>
+              </div>
+              <label class="field"><span class="field__label">What do you want to build?</span><textarea class="field__input field__input--area" name="message" rows="5" maxlength="5000" required></textarea></label>
+              <label class="field"><span class="field__label">Budget range</span>
+                <select class="field__input field__input--select" name="budget" required>
+                  <option value="" disabled selected hidden>Select a range</option>
+                  <option>Not sure yet</option>
+                  <option>Under $10K</option>
+                  <option>$10K - $25K</option>
+                  <option>$25K - $50K</option>
+                  <option>$50K+</option>
+                </select>
+              </label>
+              <div class="message__trap" aria-hidden="true"><label>Leave this box unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+              <button class="button message__submit" type="submit" data-sending="Sending…">Send message</button>
+              <p class="message__error" role="alert" data-contact-error hidden>Something went wrong. Please email <a class="message__link" href="mailto:artur@artech-digital.com">artur@artech-digital.com</a>.</p>
+            </form>
+            <div class="message__done" role="status" tabindex="-1" data-contact-done hidden>
+              <img class="message__icon" src="assets/img/icons/contact-sent.svg" width="61" height="61" alt="">
+              <p class="message__thanks">Thank you. We got your message and will reply within one business day.</p>
+            </div>
+          </div>
+        </div>
         <span class="rule rule--contact" aria-hidden="true"><span class="rule__line"></span></span>
       </div>
     </section>

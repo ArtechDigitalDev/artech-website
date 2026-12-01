@@ -2,7 +2,8 @@
    1. Menu drop-down (tablet and phone)
    2. Sliders (projects, reviews, latest posts)
    3. Calendly booking widget, loaded only when the visitor gets near it
-   4. Subscribe form */
+   4. Subscribe form
+   5. Contact form */
 (function () {
   'use strict';
 
@@ -202,6 +203,63 @@
       event.preventDefault();
       form.querySelector('.subscribe__row').hidden = true;
       form.querySelector('.subscribe__message').hidden = false;
+    });
+  }
+
+  /* 5. Contact form ---------------------------------------------------------
+     Posts the fields as JSON to the address in data-endpoint. On success the form
+     gives way to the thank-you message; on any failure the error line (with the
+     email address) shows and the visitor's text stays in the fields.
+     Spam: a hidden box that people never tick, and nothing is sent in the first
+     three seconds after the page opens. Both show the error line, never a false
+     "sent", so a real person caught by mistake still gets the email address. */
+  var contact = document.querySelector('[data-contact-form]');
+  if (contact) {
+    var opened = Date.now();
+    var sendButton = contact.querySelector('[type="submit"]');
+    var sendLabel = sendButton.textContent;
+    var sendError = contact.querySelector('[data-contact-error]');
+    var sendDone = document.querySelector('[data-contact-done]');
+
+    /* From the first try to send, fields that still need an answer are outlined (see the stylesheet). */
+    sendButton.addEventListener('click', function () { contact.classList.add('is-checked'); });
+
+    contact.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (sendButton.disabled) return;
+      sendError.hidden = true;
+      var endpoint = contact.getAttribute('data-endpoint');
+
+      var data = {};
+      var trapped = Date.now() - opened < 3000;
+      Array.prototype.forEach.call(contact.elements, function (field) {
+        if (!field.name) return;
+        if (field.type === 'checkbox') { if (field.checked) trapped = true; return; }
+        data[field.name] = field.value.trim();
+      });
+      if (trapped || !endpoint) { sendError.hidden = false; return; }
+
+      sendButton.disabled = true;
+      sendButton.textContent = sendButton.getAttribute('data-sending') || sendLabel;
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json().catch(function () { return {}; });
+      }).then(function (result) {
+        if (result && result.success === false) throw new Error('rejected');
+        sendDone.style.minHeight = contact.offsetHeight + 'px';   /* the panel keeps its height */
+        contact.hidden = true;
+        sendDone.hidden = false;
+        sendDone.focus();
+      }).catch(function () {
+        sendError.hidden = false;
+      }).then(function () {
+        sendButton.disabled = false;
+        sendButton.textContent = sendLabel;
+      });
     });
   }
 })();

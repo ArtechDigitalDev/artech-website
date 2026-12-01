@@ -305,6 +305,17 @@ def review(i, r):
               </figure>
             </li>'''
 
+# Contact form under the booking calendar ("Contact Form - Home"), delivered by Web3Forms (web3forms.com):
+# js/main.js posts the fields as JSON to its address and Web3Forms emails them to the inbox the access key
+# was created for. WEB3FORMS_KEY is that key. It is made to sit in a web page (it can only send to its own
+# inbox), so it is not a secret. While it is empty nothing is sent and the visitor sees the error message
+# with the email address.
+WEB3FORMS_KEY = 'fc27ec9d-c947-4fa7-b4c7-569f84288c01'
+CONTACT_ENDPOINT = 'https://api.web3forms.com/submit' if WEB3FORMS_KEY else ''
+CONTACT_HIDDEN = {k: v for k, v in {'access_key': WEB3FORMS_KEY, 'subject': 'Contact Form - Home', 'from_name': 'Artech Digital website'}.items() if v}
+CONTACT_EMAIL = 'artur@artech-digital.com'
+BUDGETS = ['Not sure yet', 'Under $10K', '$10K - $25K', '$25K - $50K', '$50K+']
+
 # Questions and answers shown above the booking section. The first one starts open.
 FAQ = [
     ('Is the estimate a ceiling?', 'Yes, for the agreed scope. If the same scope takes us longer, we absorb it. New features are scoped and priced before we start them.'),
@@ -493,6 +504,38 @@ html = f'''<!DOCTYPE html>
         </div>
         <div class="contact__widget"{o("div.column-wrapper.widget")}>
           <div class="contact__calendar" id="booking" data-calendly="https://calendly.com/artech-digital/website-intro-call?hide_event_type_details=1&amp;hide_gdpr_banner=1"{o("div.calendly-inline-widget")}></div>
+        </div>
+      </div>
+      <div class="contact__message">
+        <div class="message">
+          <div class="message__aside">
+            <img class="message__icon" src="assets/img/icons/contact-message.svg" width="61" height="61" alt="">
+            <h3 class="message__title">Not ready for a call? Tell us about your idea.</h3>
+            <p class="message__intro">Write a few lines. We reply within one business day.</p>
+          </div>
+          <div class="message__body">
+            <form class="message__form" name="Contact Form - Home" method="post" data-contact-form data-endpoint="{escape(CONTACT_ENDPOINT)}">{"".join(f"""
+              <input type="hidden" name="{escape(k)}" value="{escape(v)}">""" for k, v in CONTACT_HIDDEN.items())}
+              <div class="message__row">
+                <label class="field"><span class="field__label">Name</span><input class="field__input" type="text" name="name" autocomplete="name" maxlength="256" required></label>
+                <label class="field"><span class="field__label">Email</span><input class="field__input" type="email" name="email" autocomplete="email" maxlength="256" required></label>
+              </div>
+              <label class="field"><span class="field__label">What do you want to build?</span><textarea class="field__input field__input--area" name="message" rows="5" maxlength="5000" required></textarea></label>
+              <label class="field"><span class="field__label">Budget range</span>
+                <select class="field__input field__input--select" name="budget" required>
+                  <option value="" disabled selected hidden>Select a range</option>{"".join(f"""
+                  <option>{escape(b)}</option>""" for b in BUDGETS)}
+                </select>
+              </label>
+              <div class="message__trap" aria-hidden="true"><label>Leave this box unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+              <button class="button message__submit" type="submit" data-sending="Sending…">Send message</button>
+              <p class="message__error" role="alert" data-contact-error hidden>Something went wrong. Please email <a class="message__link" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+            </form>
+            <div class="message__done" role="status" tabindex="-1" data-contact-done hidden>
+              <img class="message__icon" src="assets/img/icons/contact-sent.svg" width="61" height="61" alt="">
+              <p class="message__thanks">Thank you. We got your message and will reply within one business day.</p>
+            </div>
+          </div>
         </div>
         <span class="rule rule--contact" aria-hidden="true"><span class="rule__line"></span></span>
       </div>
