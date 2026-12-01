@@ -257,7 +257,7 @@ def path_card(p):
               <p class="step__text">{escape(text)}</p>
             </li>'''
 
-# Client testimonials, in order. They replace the six captured from the live site.
+# Client testimonials, in order: the three supplied on 1 Dec 2026 first, then the six shown on the live site.
 #   photo: a file in assets/img/reviews/ (square, 160x160 or larger); None shows the initials instead
 #   stars: True only where the client gave a 5-star rating (Upwork, Fiverr)
 REVIEWS = [
@@ -267,6 +267,18 @@ REVIEWS = [
      'text': 'I tried the chatbot with different medical situations. Very good work. The answers are good, the explanations provided are correct and precise. Easy to use.'},
     {'name': 'April Wilson', 'role': '', 'photo': None, 'stars': False,
      'text': 'I had the concept and the content, and needed help with the technical side. The pages look great, the colors look nice, and the chat flows more like a conversation. I had a nice chat with it and all works very nicely. The team was patient with me along the way. I am happy to refer them.'},
+    {'name': 'Monica', 'role': 'Founder - Klimt Creations', 'photo': None, 'stars': True,
+     'text': 'We had an excellent AI bot integrated into our web app, which was delivered promptly and performs superbly. This agency gets a perfect score of 10 out of 10!'},
+    {'name': 'Luka', 'role': 'Founder - Perimeter', 'photo': None, 'stars': True,
+     'text': 'The quality of the work I received was absolutely extraordinary. I genuinely feel like I paid less than what their services are worth. Such incredible talent team. They posed very important questions and customized the final product to suit my preferences perfectly.'},
+    {'name': 'Damiano', 'role': 'Chief Growth Officer - BrandButterMe', 'photo': None, 'stars': True,
+     'text': "Absolutely phenomenal work, I would highly recommend this agency. They have been one of the best I've ever hired. Very high quality process and deliverables."},
+    {'name': 'Christian', 'role': 'Founder - Prime Digital UK', 'photo': None, 'stars': True,
+     'text': 'Really great. My official partner for AI'},
+    {'name': 'Paras', 'role': 'Founder - PNdigital', 'photo': None, 'stars': True,
+     'text': 'Extremely quick and supportive in finding a viable way forward. Highly recommend!'},
+    {'name': 'Miro Goshev', 'role': 'Founder - madmedia.io', 'photo': None, 'stars': True,
+     'text': 'Arthur and his team exemplify professionalism in their field. They possess outstanding technical skills and demonstrate considerable patience in attending to customer needs. I highly recommend them to all.'},
 ]
 
 def review(i, r):
@@ -277,16 +289,17 @@ def review(i, r):
         photo = f'<span class="review__photo" aria-hidden="true">{escape("".join(w[0] for w in r["name"].split()[:2]))}</span>'
     role = f'''
                     <p class="review__role"{o("div.client-position_text") if k else ""}>{escape(r["role"])}</p>''' if r['role'] else ''
+    # Under the role, not beside it: next to the photo and name there is no room for a third column.
     stars = f'''
-                  {img(ui["stars"][0], 116, 19, "review__stars", "Rated 5 out of 5", key="img.icon_stars" if k else None)}''' if r['stars'] else ''
+                    {img(ui["stars"][0], 116, 19, "review__stars", "Rated 5 out of 5", key="img.icon_stars" if k else None)}''' if r['stars'] else ''
     return f'''
             <li class="slider__slide review-slide"{o("div.swiper-slide.auto-height-item.w-dyn-item.swiper-slide-active") if k else ""}>
               <figure class="review"{o("div.auto-height_content") if k else ""}>
                 <figcaption class="review__head"{o("div.mg-bottom-24px.swiper") if k else ""}>
                   {photo}
                   <div class="review__author"{o("div.wrapper_clients-info") if k else ""}>
-                    <p class="review__name"{o("div.client-name_text") if k else ""}>{escape(r["name"])}</p>{role}
-                  </div>{stars}
+                    <p class="review__name"{o("div.client-name_text") if k else ""}>{escape(r["name"])}</p>{role}{stars}
+                  </div>
                 </figcaption>
                 <blockquote class="review__text"{o("div.reviews_text") if k else ""}>{escape(r["text"])}</blockquote>
               </figure>

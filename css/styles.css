@@ -504,7 +504,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .review__author { flex: 1; min-width: 0; }
 .review__name { font-size: 1.15rem; font-weight: var(--weight-medium); }
 .review__role { font-size: .9rem; font-weight: var(--weight-regular); opacity: .5; }
-.review__stars { width: auto; height: auto; max-height: 1.1875rem; }
+.review__stars { display: block; width: auto; height: auto; max-height: 1rem; margin-top: .4rem; border-radius: 0; }
 .slider-nav--reviews { top: 0; }
 .is-static .slider-nav--reviews { display: none; }
 .reviews__verified { margin-top: 1.75rem; font-size: .9375rem; line-height: var(--leading-copy); text-align: center; opacity: .7; }
