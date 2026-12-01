@@ -262,11 +262,11 @@ def path_card(p):
 #   stars: True shows five stars under the role. All nine show them (the first three on request, 1 Dec 2026)
 REVIEWS = [
     {'name': 'David Gurnett', 'role': 'UK Credit Insurance Brokers', 'photo': 'david-gurnett.webp', 'stars': True,
-     'text': 'Before the tool, it took us 30 to 40 minutes to put a client presentation together. Now it takes about two. I drag and drop the documents in and 95% of it is done. It delivers everything we need, and it frees up our time'},
-    {'name': 'Antoine Harvengt', 'role': 'Edwin', 'photo': None, 'stars': True,
-     'text': 'I tried the chatbot with different medical situations. Very good work. The answers are good, the explanations provided are correct and precise. Easy to use.'},
-    {'name': 'April Wilson', 'role': '', 'photo': 'april-wilson.webp', 'stars': True,
-     'text': 'I had the concept and the content, and needed help with the technical side. The pages look great, the colors look nice, and the chat flows more like a conversation. I had a nice chat with it and all works very nicely. The team was patient with me along the way. I am happy to refer them.'},
+     'text': 'Before we were using the tool, it would probably take us 30 to 40 minutes to put the presentation together. Now it probably takes two minutes. I drag and drop my bits in and 95% of it is done.'},
+    {'name': 'Antoine Harvengt', 'role': 'HappyDoc', 'photo': None, 'stars': True,
+     'text': 'I just tried the chatbot with different medical situations. Very good work, the answers are good, the explanations provided are correct and precise.'},
+    {'name': 'April Whitson', 'role': 'Leadership coach and author', 'photo': 'april-whitson.webp', 'stars': True,
+     'text': 'The app and chatbot is looking great. I had a nice chat with it today and all works very nicely.'},
     {'name': 'Monica', 'role': 'Founder - Klimt Creations', 'photo': None, 'stars': True,
      'text': 'We had an excellent AI bot integrated into our web app, which was delivered promptly and performs superbly. This agency gets a perfect score of 10 out of 10!'},
     {'name': 'Luka', 'role': 'Founder - Perimeter', 'photo': None, 'stars': True,
