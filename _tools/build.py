@@ -258,14 +258,14 @@ def path_card(p):
             </li>'''
 
 # Client testimonials, in order: the three supplied on 1 Dec 2026 first, then the six shown on the live site.
-#   photo: a file in assets/img/reviews/ (square, 160x160 or larger); None shows the initials instead
+#   photo: a file in assets/img/reviews/ (square, 160x160 or larger; it is shown as a circle); None shows the initials instead
 #   stars: True shows five stars under the role. All nine show them (the first three on request, 1 Dec 2026)
 REVIEWS = [
-    {'name': 'David Gurnett', 'role': 'UK Credit Insurance Brokers', 'photo': None, 'stars': True,
+    {'name': 'David Gurnett', 'role': 'UK Credit Insurance Brokers', 'photo': 'david-gurnett.webp', 'stars': True,
      'text': 'Before the tool, it took us 30 to 40 minutes to put a client presentation together. Now it takes about two. I drag and drop the documents in and 95% of it is done. It delivers everything we need, and it frees up our time'},
     {'name': 'Antoine Harvengt', 'role': 'Edwin', 'photo': None, 'stars': True,
      'text': 'I tried the chatbot with different medical situations. Very good work. The answers are good, the explanations provided are correct and precise. Easy to use.'},
-    {'name': 'April Wilson', 'role': '', 'photo': None, 'stars': True,
+    {'name': 'April Wilson', 'role': '', 'photo': 'april-wilson.webp', 'stars': True,
      'text': 'I had the concept and the content, and needed help with the technical side. The pages look great, the colors look nice, and the chat flows more like a conversation. I had a nice chat with it and all works very nicely. The team was patient with me along the way. I am happy to refer them.'},
     {'name': 'Monica', 'role': 'Founder - Klimt Creations', 'photo': None, 'stars': True,
      'text': 'We had an excellent AI bot integrated into our web app, which was delivered promptly and performs superbly. This agency gets a perfect score of 10 out of 10!'},
