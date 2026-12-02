@@ -8,6 +8,11 @@ import { BASE_PATH, MENU_LABEL, countTodos, inline, plain, splitLead } from './i
 export const industryPath = (page) => `${BASE_PATH}/${page.slug}`;
 const CONTACT = '/#Contact';
 const PROCESS_ICONS = ['discovery', 'validation', 'pilot', 'mvp', 'launch'];      // the home page's five step icons
+// True once the site is served from the company's own domain. Until then it is the preview site, where the
+// menu also lists pages that are still in review, so the team can reach them. On the real domain the menu
+// lists published pages only: an unfinished page is never offered to visitors there.
+const ON_LIVE_DOMAIN = /(^|\.)artech-digital\.com$/i.test(new URL(SITE_URL).hostname);
+const inMenu = (page) => page.status === 'published' || (page.status === 'review' && !ON_LIVE_DOMAIN);
 
 const figure = (image, { lazy = true } = {}) => (image
   ? `
@@ -190,7 +195,7 @@ export function industryPage(page, pages, chrome) {
 
   const review = isPublic ? '' : `
       <aside class="review-note" aria-label="Note for reviewers">
-        <p><strong>${page.status === 'waiting' ? 'Waiting page, not on the live site.' : 'Draft for review, not public.'}</strong> Search engines, the menu and the sitemap do not show this page. ${page.todos
+        <p><strong>${page.status === 'waiting' ? 'Waiting page, not on the live site.' : 'Draft for review, not public.'}</strong> Search engines and the sitemap do not show this page${page.status === 'review' && !ON_LIVE_DOMAIN ? ', and the menu lists it only on this preview site' : ''}. ${page.todos
     ? `${page.todos} missing ${page.todos === 1 ? 'fact is' : 'facts are'} marked like <mark class="todo">[THIS]</mark>.`
     : 'No facts are missing.'}</p>
       </aside>`;
@@ -221,10 +226,12 @@ ${page.blocks.map((b) => render[b.type](b, page)).join('\n')}${related.length ? 
   return layout({ head, chrome, main });
 }
 
-/* ---- top menu: "Industries" with the published pages under it ----------------------------------- */
-// Added to the home page's header, which every other page then copies. With no published page there is no item.
+/* ---- top menu: "Industries" with the pages under it ------------------------------------------------ */
+// Added to the home page's header, which every other page then copies. Published pages are always listed;
+// pages in review are listed too, marked "Draft", but only on the preview site (see ON_LIVE_DOMAIN).
+// With nothing to list there is no item.
 export function withIndustryMenu(homeHtml, pages) {
-  const published = pages.filter((p) => p.status === 'published');
+  const published = pages.filter(inMenu);
   if (!published.length) return homeHtml;
   const anchor = '<a class="site-nav__link" href="#Projects">Projects</a>';
   if (!homeHtml.includes(anchor)) throw new Error('index.html: could not find the "Projects" link in the top menu to put "Industries" after');
@@ -232,7 +239,7 @@ export function withIndustryMenu(homeHtml, pages) {
           <div class="site-nav__group" data-nav-group>
             <button class="site-nav__link site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-industries">${esc(MENU_LABEL)}</button>
             <ul class="site-nav__menu" id="nav-industries">${published.map((p) => `
-              <li><a class="site-nav__menu-link" href="${industryPath(p)}">${esc(p.name)}</a></li>`).join('')}
+              <li><a class="site-nav__menu-link" href="${industryPath(p)}">${esc(p.name)}${p.status === 'published' ? '' : ' <span class="site-nav__badge">Draft</span>'}</a></li>`).join('')}
             </ul>
           </div>`;
   return homeHtml.replace(anchor, menu);

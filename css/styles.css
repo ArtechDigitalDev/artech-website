@@ -313,10 +313,12 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .site-nav__toggle::after { content: ""; width: .4rem; height: .4rem; margin-top: -.2rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--speed-card); }
 .site-nav__toggle[aria-expanded="true"]::after { margin-top: .15rem; transform: rotate(-135deg); }
 .site-nav__toggle:focus-visible, .site-nav__menu-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-.site-nav__menu { position: absolute; top: calc(100% + .875rem); left: 50%; z-index: 10; display: none; min-width: 16rem; padding: var(--space-2); border: 1px solid #ffffff29; border-radius: .75rem; background-color: #0d1030; box-shadow: 0 1.25rem 2.5rem #00000080; transform: translateX(-50%); }
+.site-nav__menu { position: absolute; top: calc(100% + .875rem); left: 50%; z-index: 10; display: none; min-width: 16rem; white-space: nowrap; padding: var(--space-2); border: 1px solid #ffffff29; border-radius: .75rem; background-color: #0d1030; box-shadow: 0 1.25rem 2.5rem #00000080; transform: translateX(-50%); }
 .site-nav__group.is-open .site-nav__menu { display: block; }
 .site-nav__menu-link { display: block; padding: var(--space-3) var(--space-4); border-radius: .5rem; color: var(--color-text); line-height: var(--leading-base); transition: background-color var(--speed-card); }
 .site-nav__menu-link:hover { background-color: #ffffff14; }
+/* Marks a page that is still in review (shown in the menu on the preview site only) */
+.site-nav__badge { margin-left: .5rem; padding: .1rem .45rem; border: 1px dashed #f4bd30b3; border-radius: .25rem; color: var(--color-accent); font-size: .6875rem; font-weight: var(--weight-medium); letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
 .menu-toggle { display: none; }
 
 /* 5. Hero ------------------------------------------------------------------ */
@@ -688,7 +690,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .site-nav__group { flex-direction: column; align-items: flex-start; }
   .site-nav__toggle { cursor: default; pointer-events: none; }
   .site-nav__toggle::after { display: none; }
-  .site-nav__menu { position: static; display: block; min-width: 0; margin-top: var(--space-2); padding: 0 0 0 var(--space-4); border: 0; border-left: 1px solid #ffffff4d; border-radius: 0; background: none; box-shadow: none; transform: none; }
+  .site-nav__menu { position: static; display: block; min-width: 0; margin-top: var(--space-2); white-space: normal; padding: 0 0 0 var(--space-4); border: 0; border-left: 1px solid #ffffff4d; border-radius: 0; background: none; box-shadow: none; transform: none; }
   .site-nav__menu-link { padding: var(--space-2) 0; font-size: var(--text-base); }
 
   .round-button--prev:hover,
