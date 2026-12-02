@@ -1,0 +1,211 @@
+// Reads content/industries/*.md: one industry ("vertical") landing page per file.
+//
+// A file is front matter plus blocks. Each block starts with "## <block name>" and may hold one
+// "### <heading>", "- " bullets, "1. " steps and plain paragraphs:
+//
+//   ## The problem                 heading + bullets
+//   ## What we build               heading + bullets written "**Lead.** text"
+//   ## How it works in practice    heading + numbered steps
+//   ## A real project              heading + paragraphs and bullets   (also "## Real projects")
+//   ## How we work                 heading + five steps written "1. **Name.** text"
+//   ## FAQ                         each "### question" followed by its answer
+//   ## Final call to action        heading + one paragraph
+//
+// Text in [SQUARE BRACKETS] is a fact that is still missing. Following the page SOP, a page with brackets
+// can be built for review but cannot be published: the build stops if one is marked "status: published".
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { Marked } from 'marked';
+import { imageSize } from '../blog/image-size.mjs';
+import { escapeHtml, parseFrontMatter } from '../blog/posts.mjs';
+
+// Where the pages live. The SOP still has this open ("/industries/" in the copy doc, "/solutions/" in the
+// SEO plan): to switch, change BASE_PATH and MENU_LABEL here; nothing else holds the address.
+export const BASE_PATH = '/industries';
+export const MENU_LABEL = 'Industries';
+
+const TITLE_MAX = 60;            // from the SOP's checklist: page title under 60 characters,
+const DESCRIPTION_MAX = 155;     // description under 155
+const IMAGE_MAX_KB = 200;        // images under 200 KB, the hero under 300 KB
+const HERO_MAX_KB = 300;
+
+const IMAGES = ['hero', 'steps', 'project', 'share'];
+const FIELDS = new Set(['title', 'description', 'slug', 'name', 'order', 'status', 'h1', 'lead', 'button', 'caseStudy', 'related',
+  ...IMAGES.flatMap((k) => [`${k}Image`, `${k}Alt`, `${k}Caption`])]);
+const REQUIRED = ['title', 'description', 'slug', 'name', 'status', 'h1', 'lead', 'button'];
+const STATUSES = new Set(['review', 'published', 'waiting']);
+const BLOCKS = {
+  'the problem': 'problem', 'what we build': 'build', 'how it works in practice': 'steps', 'a real project': 'project',
+  'real projects': 'project', 'how we work': 'process', faq: 'faq', 'final call to action': 'cta',
+};
+const TODO = /\[[^\]\n]+\](?!\()/g;                 // [MISSING FACT]; a Markdown link is [text](address)
+const LEAD = /^\*\*(.+?)\*\*\s*(.*)$/;              // "**Lead.** text"
+
+const marked = new Marked({ gfm: true });
+marked.use({ renderer: { html(token) { return escapeHtml(token.text); } } });
+
+export const countTodos = (text) => (String(text).match(TODO) || []).length;
+/** Inline Markdown to HTML. Missing facts are highlighted so a reviewer can see what is still open. */
+export function inline(text) {
+  return marked.parseInline(text).replace(/\[[^\]\n<]+\]/g, (m) => `<mark class="todo">${m}</mark>`);
+}
+/** The same text with no markup at all, for search engines' structured data. */
+export function plain(text) {
+  return marked.parseInline(text).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
+/** "**Reads the quote documents.** The tool…" -> { lead: "Reads the quote documents", text: "The tool…" } */
+export function splitLead(text) {
+  const m = LEAD.exec(text);
+  return m ? { lead: m[1].replace(/\.$/, ''), text: m[2] } : { lead: '', text };
+}
+
+function parseBlocks(body, problems) {
+  const blocks = [];
+  let block = null;
+  for (const raw of body.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    let m = /^## (.+)$/.exec(line);
+    if (m) {
+      const type = BLOCKS[m[1].trim().toLowerCase()];
+      if (!type) problems.error(`unknown block "## ${m[1]}"; use one of: ${Object.keys(BLOCKS).join(', ')}`);
+      block = { type: type || 'unknown', name: m[1].trim(), heading: '', items: [] };
+      blocks.push(block);
+      continue;
+    }
+    if (!block) { problems.error(`text before the first "## " block: ${line.slice(0, 60)}`); continue; }
+    m = /^### (.+)$/.exec(line);
+    if (m) {
+      if (block.type === 'faq') block.items.push({ kind: 'qa', question: m[1].trim(), answer: [] });
+      else if (!block.heading) block.heading = m[1].trim();
+      else problems.error(`block "${block.name}" has a second heading: ${m[1]}`);
+      continue;
+    }
+    if (block.type === 'faq') {
+      const qa = block.items[block.items.length - 1];
+      if (!qa) problems.error(`FAQ text before the first "### question": ${line.slice(0, 60)}`);
+      else qa.answer.push(line);
+      continue;
+    }
+    if ((m = /^- (.+)$/.exec(line))) block.items.push({ kind: 'bullet', text: m[1] });
+    else if ((m = /^\d+\. (.+)$/.exec(line))) block.items.push({ kind: 'step', text: m[1] });
+    else if (/^\[[^\]]+\]$/.test(line)) block.items.push({ kind: 'todo', text: line });
+    else block.items.push({ kind: 'text', text: line });
+  }
+  return blocks;
+}
+
+function checkBlocks(blocks, problems) {
+  const seen = new Set();
+  for (const b of blocks) {
+    if (b.type === 'unknown') continue;
+    if (seen.has(b.type)) problems.error(`block "${b.name}" appears twice`);
+    seen.add(b.type);
+    const count = (kind) => b.items.filter((i) => i.kind === kind).length;
+    if (b.type !== 'faq' && !b.heading) problems.error(`block "${b.name}" needs a "### heading"`);
+    if (b.type === 'problem' && !count('bullet')) problems.error('"The problem" needs "- " bullets');
+    if (b.type === 'build' && (!count('bullet') || b.items.some((i) => i.kind === 'bullet' && !LEAD.test(i.text)))) problems.error('"What we build" needs bullets written "- **Lead.** text"');
+    if (b.type === 'steps' && !count('step')) problems.error('"How it works in practice" needs numbered steps');
+    if (b.type === 'process' && (count('step') !== 5 || b.items.some((i) => i.kind === 'step' && !LEAD.test(i.text)))) problems.error('"How we work" needs five steps written "1. **Name.** text"');
+    if (b.type === 'faq' && (!b.items.length || b.items.some((i) => !i.answer.length))) problems.error('every FAQ "### question" needs an answer under it');
+    if (b.type === 'cta' && !count('text')) problems.error('"Final call to action" needs a line of text under its heading');
+  }
+  for (const need of ['problem', 'build', 'project', 'process', 'faq', 'cta']) {
+    if (!seen.has(need)) problems.error(`the "${Object.keys(BLOCKS).find((k) => BLOCKS[k] === need)}" block is missing`);
+  }
+}
+
+function checkImage(data, key, { slug, publicDir, problems }) {
+  const src = data[`${key}Image`];
+  if (!src) return null;
+  const folder = `${'/assets/img/industries/'}${slug}/`;
+  if (typeof src !== 'string' || !src.startsWith(folder) || !/\.(webp|avif|jpe?g|png)$/i.test(src)) {
+    problems.error(`${key}Image "${src}" must be an image inside ${folder} (put the file in public${folder})`);
+    return null;
+  }
+  const file = path.join(publicDir, decodeURI(src));
+  if (!existsSync(file)) { problems.error(`${key}Image "${src}" was not found (expected public${decodeURI(src)})`); return null; }
+  const alt = typeof data[`${key}Alt`] === 'string' ? data[`${key}Alt`] : '';
+  if (!alt) problems.error(`${key}Alt is missing: one sentence that says what the image shows`);
+  const size = imageSize(file);
+  if (!size) { problems.error(`${key}Image "${src}" could not be read`); return null; }
+  if (key !== 'share' && !/\.webp$/i.test(src)) problems.warn(`${key}Image "${src}" should be a WebP file`);
+  const kb = Math.round(statSync(file).size / 1024);
+  const limit = key === 'hero' ? HERO_MAX_KB : IMAGE_MAX_KB;
+  if (kb > limit) problems.warn(`${key}Image "${src}" is ${kb} KB; the limit is ${limit} KB`);
+  if ((key === 'steps' || key === 'project') && !data[`${key}Caption`]) problems.warn(`${key}Caption is missing: one short line under the screenshot`);
+  return { src, ...size, alt, caption: typeof data[`${key}Caption`] === 'string' ? data[`${key}Caption`] : '' };
+}
+
+// includeWaiting: also build pages marked "status: waiting" (local checks only, never on the live site).
+export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
+  const errors = [];
+  const warnings = [];
+  const pages = [];
+  let waiting = 0;
+  if (!existsSync(contentDir)) return { pages, errors, warnings, waiting };
+
+  const files = readdirSync(contentDir).filter((f) => f.endsWith('.md') && !f.startsWith('_') && !f.startsWith('.')).sort();
+  for (const file of files) {
+    const where = `content/industries/${file}`;
+    const problems = {
+      error: (msg) => errors.push(`${where}: ${msg}`),
+      warn: (msg) => warnings.push(`${where}: ${msg}`),
+    };
+    const { data, body } = parseFrontMatter(readFileSync(path.join(contentDir, file), 'utf8'), problems, FIELDS);
+
+    for (const key of REQUIRED) if (!data[key] || typeof data[key] !== 'string') problems.error(`"${key}" is missing`);
+    const status = typeof data.status === 'string' ? data.status : '';
+    if (status && !STATUSES.has(status)) problems.error(`status "${status}" must be review, published or waiting`);
+    if (status === 'waiting') { waiting += 1; if (!includeWaiting) continue; }
+
+    const slug = typeof data.slug === 'string' ? data.slug : '';
+    const fileSlug = file.replace(/\.md$/, '');
+    if (slug && slug !== fileSlug) problems.error(`slug "${slug}" must match the file name (${fileSlug}.md)`);
+    if (slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) problems.error(`slug "${slug}" may use only lowercase letters, numbers and single hyphens`);
+    const order = Number(data.order);
+    if (data.order !== undefined && !Number.isFinite(order)) problems.error(`order "${data.order}" must be a number (1 comes first)`);
+    if (data.related !== undefined && data.related !== '' && !Array.isArray(data.related)) problems.error('related must be a list of two page slugs, e.g. related: [healthcare, law-firms]');
+    if (data.caseStudy && !/^\/projects\/[^/\s]+$/.test(data.caseStudy)) problems.error(`caseStudy "${data.caseStudy}" must be a project page address such as /projects/name`);
+
+    const blocks = parseBlocks(body, problems);
+    checkBlocks(blocks, problems);
+
+    const todos = countTodos(body) + countTodos(data.h1 || '') + countTodos(data.lead || '') + countTodos(data.title || '') + countTodos(data.description || '');
+    if (status === 'published' && todos) {
+      problems.error(`cannot be published: ${todos} [SQUARE BRACKETS] ${todos === 1 ? 'is' : 'are'} still open. Fill them in or remove them, or set "status: review".`);
+    }
+    const title = data.title || '';
+    const description = data.description || '';
+    if ([...title].length > TITLE_MAX) problems.warn(`title is ${[...title].length} characters; the SOP asks for under ${TITLE_MAX}`);
+    if ([...description].length > DESCRIPTION_MAX) problems.warn(`description is ${[...description].length} characters; the SOP asks for under ${DESCRIPTION_MAX}`);
+    if (/\$\s?\d/.test(body)) problems.warn('the text contains a price; the SOP says no prices on these pages');
+
+    const images = Object.fromEntries(IMAGES.map((key) => [key, checkImage(data, key, { slug, publicDir, problems })]));
+    pages.push({
+      file: where, slug, status, title, description,
+      name: data.name || '',
+      order: Number.isFinite(order) ? order : Number.MAX_SAFE_INTEGER,
+      h1: data.h1 || '', lead: data.lead || '', button: data.button || '',
+      caseStudy: typeof data.caseStudy === 'string' ? data.caseStudy : '',
+      related: Array.isArray(data.related) ? data.related : [],
+      blocks, todos, images,
+    });
+  }
+
+  const bySlug = new Map();
+  for (const page of pages) {
+    if (bySlug.has(page.slug)) errors.push(`${page.file}: slug "${page.slug}" is also used by ${bySlug.get(page.slug).file}`);
+    bySlug.set(page.slug, page);
+  }
+  for (const page of pages) {
+    for (const slug of page.related) {
+      const other = bySlug.get(slug);
+      if (!other || slug === page.slug) errors.push(`${page.file}: related page "${slug}" does not exist${includeWaiting ? '' : ' or is waiting'}`);
+      else if (page.status === 'published' && other.status !== 'published') warnings.push(`${page.file}: related page "${slug}" is not published yet, so its link is left out until it is`);
+    }
+    if (page.related.length !== 2) warnings.push(`${page.file}: the SOP asks for links to two other industry pages; "related" has ${page.related.length}`);
+  }
+  pages.sort((a, b) => (a.order - b.order) || a.slug.localeCompare(b.slug));
+  return { pages, errors, warnings, waiting };
+}

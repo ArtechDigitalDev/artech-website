@@ -295,13 +295,14 @@ export function withHomePosts(homeHtml, posts) {
 }
 
 /* ---- sitemap.xml and blog/rss.xml ------------------------------------------------------------- */
-export function sitemap(posts, projects = []) {
+export function sitemap(posts, projects = [], extra = []) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: `${SITE_URL}/`, lastmod: today },
     { loc: `${SITE_URL}/blog`, lastmod: posts[0]?.date || today },
     ...posts.map((p) => ({ loc: `${SITE_URL}${postPath(p)}`, lastmod: p.date })),
     ...projects.map((p) => ({ loc: `${SITE_URL}/projects/${p.slug}`, lastmod: p.date || today })),
+    ...extra,
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

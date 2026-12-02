@@ -307,6 +307,16 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   transition: all var(--speed-card);
 }
 .site-nav__link:hover { opacity: .85; transform: scale(.95); }
+/* A menu item with a list under it ("Industries") */
+.site-nav__group { position: relative; display: flex; }
+.site-nav__toggle { gap: .4rem; font: inherit; cursor: pointer; }
+.site-nav__toggle::after { content: ""; width: .4rem; height: .4rem; margin-top: -.2rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--speed-card); }
+.site-nav__toggle[aria-expanded="true"]::after { margin-top: .15rem; transform: rotate(-135deg); }
+.site-nav__toggle:focus-visible, .site-nav__menu-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.site-nav__menu { position: absolute; top: calc(100% + .875rem); left: 50%; z-index: 10; display: none; min-width: 16rem; padding: var(--space-2); border: 1px solid #ffffff29; border-radius: .75rem; background-color: #0d1030; box-shadow: 0 1.25rem 2.5rem #00000080; transform: translateX(-50%); }
+.site-nav__group.is-open .site-nav__menu { display: block; }
+.site-nav__menu-link { display: block; padding: var(--space-3) var(--space-4); border-radius: .5rem; color: var(--color-text); line-height: var(--leading-base); transition: background-color var(--speed-card); }
+.site-nav__menu-link:hover { background-color: #ffffff14; }
 .menu-toggle { display: none; }
 
 /* 5. Hero ------------------------------------------------------------------ */
@@ -674,6 +684,12 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .site-header.is-menu-open .site-nav { visibility: visible; pointer-events: auto; transition-delay: 0s; }
   .site-header.is-menu-open .site-nav__panel { transform: none; }
   .site-nav__link { align-self: flex-start; font-size: 1.2rem; }
+  /* In the drop-down menu the list is always open, indented under its item */
+  .site-nav__group { flex-direction: column; align-items: flex-start; }
+  .site-nav__toggle { cursor: default; pointer-events: none; }
+  .site-nav__toggle::after { display: none; }
+  .site-nav__menu { position: static; display: block; min-width: 0; margin-top: var(--space-2); padding: 0 0 0 var(--space-4); border: 0; border-left: 1px solid #ffffff4d; border-radius: 0; background: none; box-shadow: none; transform: none; }
+  .site-nav__menu-link { padding: var(--space-2) 0; font-size: var(--text-base); }
 
   .round-button--prev:hover,
   .round-button--next:hover { background-position: 50%; }
@@ -1001,7 +1017,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .project__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-5); font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: var(--leading-copy); }
 .project__client { opacity: .8; }
 .project__time { color: var(--color-accent); }
-.project__summary { margin-bottom: var(--space-10); font-size: var(--text-lead); line-height: var(--leading-copy); opacity: .8; }
+.project__summary { margin-bottom: var(--space-6); font-size: var(--text-lead); line-height: var(--leading-copy); opacity: .8; }
+.project__summary:last-child, .project__industry { margin-bottom: var(--space-10); }
 .project .prose h2 { color: var(--color-accent); font-size: var(--text-h3); }
 .project .prose ul { display: grid; gap: var(--space-3); padding: var(--space-6); border: 1px solid #ffffff1f; border-radius: 1rem; background-image: linear-gradient(#6ea8e71f, #6ea8e705); list-style: none; }
 .project .prose li { margin: 0; line-height: var(--leading-copy); }
@@ -1053,6 +1070,97 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .post-card, .post-card__more-label, .post-card__more-icon { transition: none; }
   .post-card:hover, .post-card--featured:hover { transform: none; }
+}
+
+/* 19. Industry pages (/industries/<slug>) --------------------------------------
+   One template for every industry: hero, the problem, what we build, how it works,
+   a real project, how we work, FAQ, call to action, two more industries.
+   "How we work" reuses the home page's step cards (section 10), the FAQ its
+   accordion (section 18), the call to action the blog's panel (section 17). */
+.industry { position: relative; padding-bottom: var(--space-section); overflow: hidden; }
+.industry-hero { position: relative; padding: calc(var(--space-section) + var(--space-12)) var(--gutter) var(--space-15); }
+.industry-hero__inner { position: relative; max-width: 58rem; margin: 0 auto; }
+.industry-hero__copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.industry-hero__kicker { margin-bottom: var(--space-6); padding: .5625rem 1.125rem; border: 1px solid #f4bd308c; border-radius: var(--radius-pill); color: var(--color-accent); font-size: .8125rem; line-height: var(--leading-base); letter-spacing: .08em; text-transform: uppercase; }
+.industry-hero__title { margin-bottom: var(--space-6); font-size: 3.25rem; font-weight: var(--weight-bold); line-height: 1.12; text-wrap: balance; }
+.industry-hero__lead { max-width: 44rem; margin-bottom: var(--space-10); font-size: var(--text-lead); font-weight: var(--weight-light); line-height: var(--leading-lead); text-wrap: balance; opacity: .8; }
+/* With a product screenshot the hero becomes two columns: words left, screenshot right */
+.industry-hero--media .industry-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-15); max-width: var(--container); }
+.industry-hero--media .industry-hero__copy { align-items: flex-start; text-align: left; }
+.industry-hero__media img { display: block; width: 100%; height: auto; border: 1px solid #ffffff1f; border-radius: 1rem; }
+
+.industry-block { padding: var(--space-15) var(--gutter); }
+.industry-block__inner { position: relative; max-width: var(--container); margin: 0 auto; }
+.industry-block__title { max-width: 48rem; margin: 0 auto var(--space-10); font-size: var(--text-about-title); line-height: var(--leading-heading); text-align: center; text-wrap: balance; }
+
+/* The problem: the reader's own complaints, each on a glass strip */
+.industry-problem__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); max-width: 62rem; margin: 0 auto; }
+.industry-problem__item { position: relative; padding: var(--space-5) var(--space-6) var(--space-5) 3.5rem; border: var(--border-hairline) solid var(--color-glass-border); border-radius: 1rem; background-color: var(--color-glass); font-size: var(--text-md); line-height: var(--leading-copy); }
+.industry-problem__item::before { content: ""; position: absolute; top: calc(var(--space-5) + .75em - 1px); left: var(--space-6); width: 1rem; height: 2px; background-color: var(--color-accent); }
+
+/* What we build: cards */
+.industry-build__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); max-width: 62rem; margin: 0 auto; }
+.industry-card { padding: var(--space-6); border: 1px solid #ffffff1f; border-radius: 1rem; background-image: linear-gradient(#6ea8e71f, #6ea8e705); }
+.industry-card__title { margin-bottom: .625rem; font-size: 1.3125rem; font-weight: 600; line-height: 1.25; }
+.industry-card__text { line-height: 1.55; opacity: .75; }
+
+/* How it works in practice: numbered steps, then the screenshot */
+.industry-steps__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.industry-steps__item { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); border: 1px dashed #f4bd3073; border-radius: 1rem; background-color: #f4bd300a; }
+.industry-steps__text { font-size: var(--text-md); line-height: var(--leading-copy); }
+.industry-figure { max-width: 62rem; margin: var(--space-10) auto 0; }
+.industry-figure img { display: block; width: 100%; height: auto; border: 1px solid #ffffff1f; border-radius: 1rem; }
+.industry-figure figcaption { margin-top: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-copy); text-align: center; opacity: .7; }
+
+/* A real project: one panel over the site's blue glow */
+.industry-project__panel { max-width: 62rem; margin: 0 auto; padding: var(--space-12); border: var(--border-hairline) solid var(--color-glass-border); border-radius: var(--radius-card); background: radial-gradient(34rem 26rem at 0% 100%, #3138a880, transparent 70%), linear-gradient(#6ea8e714, #6ea8e705); }
+.industry-project__title { margin-bottom: var(--space-6); font-size: 2rem; line-height: var(--leading-heading); text-wrap: balance; }
+.industry-project__body { font-size: var(--text-md); line-height: 1.6; }
+.industry-project__body > * + * { margin-top: var(--space-4); }
+.industry-project__list { display: grid; gap: var(--space-4); }
+.industry-project__list li { position: relative; padding-left: 1.5rem; }
+.industry-project__list li::before { content: ""; position: absolute; top: calc(.8em - .25rem); left: 0; width: .5rem; height: .5rem; border-radius: 50%; background-color: var(--color-accent); }
+.industry-project__body a:not(.button) { display: inline; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.industry-project__body a:not(.button):hover { color: var(--color-accent); }
+.industry-project__more { margin-top: var(--space-8); }
+
+.industry-faq__list { max-width: 60rem; margin: 0 auto; }
+.industry-block--cta { padding-top: var(--space-10); }
+.industry-cta { margin-top: 0; }
+.industry-cta .post-cta__title { max-width: 44rem; margin-bottom: var(--space-4); }
+.industry-cta__text { max-width: 42rem; margin: 0 auto var(--space-8); font-size: var(--text-md); line-height: var(--leading-copy); text-wrap: balance; opacity: .8; }
+.industry-block--related { padding-top: 0; padding-bottom: 0; }
+.industry-block--related .post-nav { margin-top: 0; }
+.industry a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+/* For reviewers only: the note on a page that is not public yet, and each fact that is still missing */
+.review-note { position: relative; max-width: 58rem; margin: 0 auto var(--space-10); padding: var(--space-3) var(--space-5); border: 1px dashed var(--color-accent); border-radius: .75rem; background-color: #f4bd3014; font-size: var(--text-sm); line-height: var(--leading-copy); text-align: center; }
+mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25rem; background-color: #f4bd3026; color: var(--color-accent); font-size: .85em; font-weight: var(--weight-medium); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.industry-todo { max-width: 62rem; margin: var(--space-8) auto 0; line-height: 1.9; text-align: center; }
+.industry-project__body .industry-todo { text-align: left; }
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .industry-hero__title { font-size: 2.75rem; }
+  .industry-hero--media .industry-hero__inner { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 767px) {
+  .industry { padding-bottom: 4rem; }
+  .industry-hero { padding-top: 7.5rem; padding-bottom: var(--space-10); }
+  .industry-hero__title { font-size: 2rem; }
+  .industry-hero__lead { margin-bottom: var(--space-8); font-size: 1.1rem; }
+  .industry-hero--media .industry-hero__inner { grid-template-columns: 1fr; gap: var(--space-10); }
+  .industry-hero .button { width: 100%; min-width: 0; }
+  .industry-block { padding-top: var(--space-10); padding-bottom: var(--space-10); }
+  .industry-block__title { margin-bottom: var(--space-6); font-size: 1.625rem; }
+  .industry-problem__list, .industry-build__grid, .industry-steps__list { grid-template-columns: 1fr; }
+  .industry-problem__item { padding: var(--space-4) var(--space-5) var(--space-4) 3rem; font-size: var(--text-base); }
+  .industry-problem__item::before { top: calc(var(--space-4) + .75em - 1px); left: var(--space-5); }
+  .industry-steps__text { font-size: var(--text-base); }
+  .industry-project__panel { padding: var(--space-6) var(--space-5); border-radius: 1rem; }
+  .industry-project__title { font-size: 1.5rem; }
+  .industry-project__body { font-size: var(--text-base); }
+  .industry-cta__text { font-size: var(--text-base); }
+  .review-note { margin-bottom: var(--space-6); }
 }
 
 /* 18. FAQ ---------------------------------------------------------------------

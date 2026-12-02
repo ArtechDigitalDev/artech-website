@@ -32,6 +32,21 @@
     window.matchMedia('(min-width: 992px)').addEventListener('change', function () { setMenu(false); });
   }
 
+  /* A menu item with a list under it ("Industries"): the button opens and closes the list; a click
+     elsewhere or Escape closes it. On phones the list simply sits inside the open menu. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-nav-group]'), function (group) {
+    var button = group.querySelector('.site-nav__toggle');
+    var setGroup = function (open) { group.classList.toggle('is-open', open); button.setAttribute('aria-expanded', String(open)); };
+    button.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setGroup(button.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('click', function (event) { if (!group.contains(event.target)) setGroup(false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setGroup(false); button.focus(); }
+    });
+  });
+
   /* 2. Sliders ----------------------------------------------------------
      Markup: [data-slider="cards|reviews"] wraps a [data-slider-viewport], its
      [data-slider-track] and the [data-slider-prev] / [data-slider-next] buttons.

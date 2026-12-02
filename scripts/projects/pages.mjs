@@ -8,7 +8,7 @@ const HOME_MARKER = '<!-- native-projects -->';
 const projectPath = (project) => `/projects/${project.slug}`;
 
 /* ---- /projects/<slug> ------------------------------------------------------------------------ */
-export function projectPage(project, { previous, next }, chrome) {
+export function projectPage(project, { previous, next, industry }, chrome) {
   const url = `${SITE_URL}${projectPath(project)}`;
   const image = project.cover ? { src: project.cover.src, width: project.cover.width, height: project.cover.height, alt: project.cover.alt } : null;
   const article = {
@@ -52,7 +52,8 @@ ${backdrop}
       <header class="post__header">
         <p class="project__meta"><span class="card__tag">${esc(project.category)}</span>${client}<span class="project__time">${project.minutes} min read</span></p>
         <h1 class="post__title">${esc(project.title)}</h1>
-        <p class="project__summary">${esc(project.summary)}</p>
+        <p class="project__summary">${esc(project.summary)}</p>${industry ? `
+        <p class="project__industry"><a class="button button--outline" href="${esc(industry.href)}">What we build for: ${esc(industry.name)}</a></p>` : ''}
       </header>
       <div class="post__body prose">
 ${project.html.trim()}

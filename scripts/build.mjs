@@ -4,8 +4,9 @@
 //   npm run build:drafts      also builds draft posts, for checking them locally (never on Vercel production)
 //
 // Steps: copy the static home page files, copy public/ (blog and case study images) on top, then write the
-// blog pages, the case study pages (content/projects), the 404 page, sitemap.xml and blog/rss.xml, and put
-// the newest posts and the case studies first in the home page sliders.
+// blog pages, the case study pages (content/projects), the industry pages (content/industries), the 404 page,
+// sitemap.xml and blog/rss.xml, and put the newest posts and the case studies first in the home page sliders.
+// Industry pages marked "review" are built but hidden; "waiting" ones are built only with --drafts.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +15,8 @@ import { loadPosts } from './blog/posts.mjs';
 import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts, withHomeSeo } from './blog/pages.mjs';
 import { loadProjects } from './projects/projects.mjs';
 import { projectPage, withHomeProjects } from './projects/pages.mjs';
+import { BASE_PATH, loadIndustries } from './industries/industries.mjs';
+import { industryPage, industryPath, industryUrls, withIndustryMenu } from './industries/pages.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -23,6 +26,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => {
 const fromRoot = (p) => path.resolve(ROOT, p);
 const CONTENT = fromRoot(args.content || 'content/blog');     // --content=… and --public=… are for tests
 const PROJECTS = fromRoot(args.projects || 'content/projects');
+const INDUSTRIES = fromRoot(args.industries || 'content/industries');
 const PUBLIC = fromRoot(args.public || 'public');
 const OUT = fromRoot(args.out || 'dist');
 const STATIC = ['index.html', 'css', 'js', 'assets'];          // the hand-built home page
@@ -48,6 +52,10 @@ const loaded = loadProjects({ contentDir: PROJECTS, publicDir: PUBLIC, legacySlu
 const { projects } = loaded;
 warnings.push(...loaded.warnings);
 errors.push(...loaded.errors);
+const verticals = loadIndustries({ contentDir: INDUSTRIES, publicDir: PUBLIC, includeWaiting: includeDrafts });
+const industries = verticals.pages;
+warnings.push(...verticals.warnings);
+errors.push(...verticals.errors);
 for (const w of warnings) console.warn(`warning  ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`error    ${e}`);
@@ -67,7 +75,7 @@ const write = (file, text) => {
   writeFileSync(target, text);
 };
 
-const home = readFileSync(fromRoot('index.html'), 'utf8');
+const home = withIndustryMenu(readFileSync(fromRoot('index.html'), 'utf8'), industries);    // the menu item reaches every page through the header
 const chrome = takeChrome(home);
 write('index.html', withHomeSeo(withHomeProjects(withHomePosts(home, posts), projects)));
 write('blog.html', blogIndexPage(posts, chrome));                // served at /blog
@@ -75,13 +83,21 @@ posts.forEach((post, i) => {
   write(`blog/${post.slug}.html`, postPage(post, { newer: posts[i - 1], older: posts[i + 1] }, chrome));
 });
 projects.forEach((project, i) => {
-  write(`projects/${project.slug}.html`, projectPage(project, { previous: projects[i - 1], next: projects[i + 1] }, chrome));
+  // A case study links to the industry page built on it, once that page is public.
+  const vertical = industries.find((p) => p.status === 'published' && p.caseStudy === `/projects/${project.slug}`);
+  const industry = vertical ? { href: industryPath(vertical), name: vertical.name } : null;
+  write(`projects/${project.slug}.html`, projectPage(project, { previous: projects[i - 1], next: projects[i + 1], industry }, chrome));
 });
+for (const page of industries) write(`${BASE_PATH.slice(1)}/${page.slug}.html`, industryPage(page, industries, chrome));
 write('404.html', notFoundPage(chrome));
-write('sitemap.xml', sitemap(posts, projects));
+write('sitemap.xml', sitemap(posts, projects, industryUrls(industries)));
 write('blog/rss.xml', rss(posts));
 
 const skipped = includeDrafts ? 0 : drafts;
 console.log(`Built ${posts.length} post${posts.length === 1 ? '' : 's'}${includeDrafts && drafts ? ` (including ${drafts} draft${drafts === 1 ? '' : 's'})` : ''}`
   + `${skipped ? `, left out ${skipped} draft${skipped === 1 ? '' : 's'}` : ''}`
-  + ` and ${projects.length} case stud${projects.length === 1 ? 'y' : 'ies'} -> ${path.relative(ROOT, OUT)}/ (site address ${SITE_URL})`);
+  + `, ${projects.length} case stud${projects.length === 1 ? 'y' : 'ies'}`
+  + ` and ${industries.length} industry page${industries.length === 1 ? '' : 's'}`
+  + ` (${industries.filter((p) => p.status === 'published').length} public, ${industries.filter((p) => p.status !== 'published').length} hidden for review`
+  + `${verticals.waiting && !includeDrafts ? `, ${verticals.waiting} waiting and not built` : ''})`
+  + ` -> ${path.relative(ROOT, OUT)}/ (site address ${SITE_URL})`);
