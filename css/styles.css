@@ -378,6 +378,9 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .brands__logo--10 { max-height: 4.3125rem; }
 .brands__logo--11 { max-height: 3rem; }
 .brands__logo--12 { max-height: 3.5rem; }
+.brands__logo--13 { max-height: 1.75rem; }
+.brands__logo--14 { max-height: 3rem; }
+.brands__logo--15 { max-height: 2rem; }
 @keyframes brands-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @media (max-width: 767px) { .brands__group { animation-duration: 20s; } }
 @media (prefers-reduced-motion: reduce) { .brands__group { animation-play-state: paused; } }
@@ -768,6 +771,9 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .brands__logo--4, .brands__logo--5, .brands__logo--6 { max-height: 2rem; }
   .brands__logo--8 { max-height: 1.5rem; }
   .brands__logo--9, .brands__logo--10, .brands__logo--11, .brands__logo--12 { max-height: 2rem; }
+  .brands__logo--13 { max-height: 1rem; }
+  .brands__logo--14 { max-height: 1.75rem; }
+  .brands__logo--15 { max-height: 1.25rem; }
 
   .section-heading--blog { margin-bottom: var(--space-7); }
   .section-heading__title--compact { font-size: 1.8rem; }

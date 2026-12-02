@@ -100,6 +100,12 @@ brands = []
 for b, name, alt in zip(data['brands'], BRAND_NAMES, BRAND_ALT):
     ext = os.path.splitext(unquote(b['src']))[1]
     brands.append((copy(b['src'], f'brands/{name}{ext}'), b['n'], alt))
+# Logos added after the live site was copied, at the end so the others keep their places.
+# Enhanced from screenshots; the sources and the enhanced PNGs are in "H:\Artech Website\Logo sources".
+for file, w, h, n, alt in [('nalo.svg', 310, 40, 13, 'NALO'),
+                           ('uk-credit-insurance-brokers.webp', 520, 128, 14, 'UK Credit Insurance Brokers'),
+                           ('urbanview.webp', 548, 82, 15, 'UrbanView')]:
+    brands.append((('assets/img/brands/' + file, w, h), n, alt))
 
 # number, what follows it, label, icon file name
 COUNTERS = [('8', 'weeks', 'To a first working version', 'industries'), ('50', '+', 'Startups launched', 'startups'), ('10,000', '+', 'Active users across our clients', 'users')]
