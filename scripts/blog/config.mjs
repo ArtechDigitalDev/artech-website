@@ -6,8 +6,11 @@ export const SITE_NAME = 'Artech Digital';
 
 // Used for canonical links, sharing links, the sitemap and the RSS feed. On Vercel this follows the
 // project's production address automatically (a custom domain once one is added); set SITE_URL to override.
+// Vercel reports the shortest custom domain, which would be the bare artech-digital.com; the old site's
+// address, the one Google has indexed, is www.artech-digital.com, so that one is used.
+const productionHost = (env.VERCEL_PROJECT_PRODUCTION_URL || '').replace(/^artech-digital\.com$/, 'www.artech-digital.com');
 export const SITE_URL = (env.SITE_URL
-  || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://artechwebsite.vercel.app')
+  || (productionHost ? `https://${productionHost}` : 'https://artechwebsite.vercel.app')
 ).replace(/\/+$/, '');
 
 export const FOUNDER = {

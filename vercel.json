@@ -7,7 +7,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    {"source": "/projects", "destination": "/#Projects", "permanent": false},
+    {"source": "/projects", "destination": "/#Projects", "statusCode": 301},
     {"source": "/blog/10-ways-ai-chatbots-are-transforming-customer-service-in-2025", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/10-ways-ai-chatbots-are-transforming-customer-service-in-2025", "permanent": false},
     {"source": "/blog/5-ai-cost-optimization-strategies-for-businesses", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/5-ai-cost-optimization-strategies-for-businesses", "permanent": false},
     {"source": "/blog/5-ai-personalization-strategies-for-revenue-growth", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/5-ai-personalization-strategies-for-revenue-growth", "permanent": false},
