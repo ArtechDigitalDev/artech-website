@@ -331,7 +331,8 @@ def faq_item(i, q, a):
           </details>'''
 
 # "Our Latest Posts" holds a <!-- native-posts --> marker: at deploy time scripts/build.mjs puts the newest
-# blog posts (content/blog/*.md) there, before the older cards.
+# blog posts (content/blog/*.md) there, before the older cards. "Projects" holds <!-- native-projects --> in
+# the same way: the case studies in content/projects/*.md go there, before the 22 older project cards.
 NL = '\n'
 html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -434,7 +435,7 @@ html = f'''<!DOCTYPE html>
           <p class="section-heading__sub">Products we built with founders like you</p>
         </header>
         <div class="slider" data-slider-viewport>
-          <ul class="slider__track" data-slider-track{o("div.swiper-wrapper.basic-slider-list.w-dyn-items")}>{"".join(card(f, p, i, "project") for i, (f, p) in enumerate(projects))}
+          <ul class="slider__track" data-slider-track{o("div.swiper-wrapper.basic-slider-list.w-dyn-items")}><!-- native-projects -->{"".join(card(f, p, i, "project") for i, (f, p) in enumerate(projects))}
           </ul>
         </div>
         <div class="slider-nav"{o("div.swiper-arrow-wrapper")}>

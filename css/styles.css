@@ -996,6 +996,16 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .post-nav__label { color: var(--color-accent); font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: var(--leading-copy); }
 .post-nav__title { font-weight: var(--weight-bold); line-height: var(--leading-h3); overflow-wrap: anywhere; }
 
+/* Case study page (/projects/<slug>): the post layout, with a line of labels above the title, a one-line
+   summary under it, and a boxed list for the tech stack at the end */
+.project__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-5); font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: var(--leading-copy); }
+.project__client { opacity: .8; }
+.project__time { color: var(--color-accent); }
+.project__summary { margin-bottom: var(--space-10); font-size: var(--text-lead); line-height: var(--leading-copy); opacity: .8; }
+.project .prose h2 { color: var(--color-accent); font-size: var(--text-h3); }
+.project .prose ul { display: grid; gap: var(--space-3); padding: var(--space-6); border: 1px solid #ffffff1f; border-radius: 1rem; background-image: linear-gradient(#6ea8e71f, #6ea8e705); list-style: none; }
+.project .prose li { margin: 0; line-height: var(--leading-copy); }
+
 /* 404 page */
 .not-found { padding: var(--space-12) 0; }
 .not-found__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-4); }

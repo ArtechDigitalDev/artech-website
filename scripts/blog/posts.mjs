@@ -35,7 +35,7 @@ function parseValue(raw) {
   return unquote(v);
 }
 
-function parseFrontMatter(text, problems) {
+export function parseFrontMatter(text, problems, fields = FIELDS) {
   const match = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/.exec(text);
   if (!match) {
     problems.error('the file must start with front matter between two "---" lines');
@@ -49,7 +49,7 @@ function parseFrontMatter(text, problems) {
     const kv = /^([A-Za-z][\w-]*)[ \t]*:(.*)$/.exec(line);
     if (!kv) { problems.error(`front matter line ${i + 2} is not "name: value": ${line.trim()}`); continue; }
     const [, key, rest] = kv;
-    if (!FIELDS.has(key)) problems.warn(`unknown front matter field "${key}" is ignored`);
+    if (!fields.has(key)) problems.warn(`unknown front matter field "${key}" is ignored`);
     if (rest.trim() === '') {
       const items = [];                                   // block list:  tags:\n  - AI\n  - Automation
       while (i + 1 < lines.length && /^\s*-\s+/.test(lines[i + 1])) items.push(unquote(lines[(i += 1)].replace(/^\s*-\s+/, '')));
@@ -128,7 +128,7 @@ function renderMarkdown(markdown, context) {
   return marked.parse(markdown);
 }
 
-function readingMinutes(html) {
+export function readingMinutes(html) {
   const words = html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }

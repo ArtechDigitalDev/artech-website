@@ -3,14 +3,17 @@
 //   npm run build             the live site: draft posts are left out
 //   npm run build:drafts      also builds draft posts, for checking them locally (never on Vercel production)
 //
-// Steps: copy the static home page files, copy public/ (blog images) on top, then write the blog pages,
-// the 404 page, sitemap.xml and blog/rss.xml, and put the newest posts first in the home page slider.
+// Steps: copy the static home page files, copy public/ (blog and case study images) on top, then write the
+// blog pages, the case study pages (content/projects), the 404 page, sitemap.xml and blog/rss.xml, and put
+// the newest posts and the case studies first in the home page sliders.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_URL } from './blog/config.mjs';
 import { loadPosts } from './blog/posts.mjs';
 import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts, withHomeSeo } from './blog/pages.mjs';
+import { loadProjects } from './projects/projects.mjs';
+import { projectPage, withHomeProjects } from './projects/pages.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -19,6 +22,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => {
 }));
 const fromRoot = (p) => path.resolve(ROOT, p);
 const CONTENT = fromRoot(args.content || 'content/blog');     // --content=… and --public=… are for tests
+const PROJECTS = fromRoot(args.projects || 'content/projects');
 const PUBLIC = fromRoot(args.public || 'public');
 const OUT = fromRoot(args.out || 'dist');
 const STATIC = ['index.html', 'css', 'js', 'assets'];          // the hand-built home page
@@ -33,11 +37,21 @@ const legacySlugs = new Set((vercel.redirects || [])
   .filter(Boolean)
   .map((m) => m[1]));
 
+// The same for older project pages: their addresses still forward to the old site, one by one.
+const legacyProjectSlugs = new Set((vercel.redirects || [])
+  .map((r) => /^\/projects\/([^/:*()]+)$/.exec(r.source))
+  .filter(Boolean)
+  .map((m) => m[1]));
+
 const { posts, errors, warnings, drafts } = loadPosts({ contentDir: CONTENT, publicDir: PUBLIC, includeDrafts, legacySlugs });
+const loaded = loadProjects({ contentDir: PROJECTS, publicDir: PUBLIC, legacySlugs: legacyProjectSlugs });
+const { projects } = loaded;
+warnings.push(...loaded.warnings);
+errors.push(...loaded.errors);
 for (const w of warnings) console.warn(`warning  ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`error    ${e}`);
-  console.error(`\nBuild stopped: ${errors.length} problem${errors.length === 1 ? '' : 's'} to fix in the posts above. The live site was not changed.`);
+  console.error(`\nBuild stopped: ${errors.length} problem${errors.length === 1 ? '' : 's'} to fix in the files above. The live site was not changed.`);
   process.exit(1);
 }
 
@@ -55,15 +69,19 @@ const write = (file, text) => {
 
 const home = readFileSync(fromRoot('index.html'), 'utf8');
 const chrome = takeChrome(home);
-write('index.html', withHomeSeo(withHomePosts(home, posts)));
+write('index.html', withHomeSeo(withHomeProjects(withHomePosts(home, posts), projects)));
 write('blog.html', blogIndexPage(posts, chrome));                // served at /blog
 posts.forEach((post, i) => {
   write(`blog/${post.slug}.html`, postPage(post, { newer: posts[i - 1], older: posts[i + 1] }, chrome));
 });
+projects.forEach((project, i) => {
+  write(`projects/${project.slug}.html`, projectPage(project, { previous: projects[i - 1], next: projects[i + 1] }, chrome));
+});
 write('404.html', notFoundPage(chrome));
-write('sitemap.xml', sitemap(posts));
+write('sitemap.xml', sitemap(posts, projects));
 write('blog/rss.xml', rss(posts));
 
 const skipped = includeDrafts ? 0 : drafts;
 console.log(`Built ${posts.length} post${posts.length === 1 ? '' : 's'}${includeDrafts && drafts ? ` (including ${drafts} draft${drafts === 1 ? '' : 's'})` : ''}`
-  + `${skipped ? `, left out ${skipped} draft${skipped === 1 ? '' : 's'}` : ''} -> ${path.relative(ROOT, OUT)}/ (site address ${SITE_URL})`);
+  + `${skipped ? `, left out ${skipped} draft${skipped === 1 ? '' : 's'}` : ''}`
+  + ` and ${projects.length} case stud${projects.length === 1 ? 'y' : 'ies'} -> ${path.relative(ROOT, OUT)}/ (site address ${SITE_URL})`);

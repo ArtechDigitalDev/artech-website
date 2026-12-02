@@ -7,17 +7,29 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    {
-      "source": "/projects/:path*",
-      "missing": [
-        {
-          "type": "host",
-          "value": "(www\\.)?artech-digital\\.com"
-        }
-      ],
-      "destination": "https://www.artech-digital.com/projects/:path*",
-      "permanent": false
-    },
+    {"source": "/projects", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects", "permanent": false},
+    {"source": "/projects/follow-up-agent", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/follow-up-agent", "permanent": false},
+    {"source": "/projects/intent2lead---leadership-platform", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/intent2lead---leadership-platform", "permanent": false},
+    {"source": "/projects/ai-listing-agent-and-chatbot---home-show-ai", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/ai-listing-agent-and-chatbot---home-show-ai", "permanent": false},
+    {"source": "/projects/intake-agent--medical-paperwork-automation", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/intake-agent--medical-paperwork-automation", "permanent": false},
+    {"source": "/projects/medical-app-ai-chatbot--happy-diab", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/medical-app-ai-chatbot--happy-diab", "permanent": false},
+    {"source": "/projects/lead-gen-ai-tracking-app", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/lead-gen-ai-tracking-app", "permanent": false},
+    {"source": "/projects/ai-threat-assessment-tool---risk-rater", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/ai-threat-assessment-tool---risk-rater", "permanent": false},
+    {"source": "/projects/fine-tuned-llm-for-qatar-court-case-law", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/fine-tuned-llm-for-qatar-court-case-law", "permanent": false},
+    {"source": "/projects/ai-document-generation-system--advisor-armor", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/ai-document-generation-system--advisor-armor", "permanent": false},
+    {"source": "/projects/ai-procurement-agent", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/ai-procurement-agent", "permanent": false},
+    {"source": "/projects/sovereign-memory-stack", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/sovereign-memory-stack", "permanent": false},
+    {"source": "/projects/psychology-today---automation-platform", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/psychology-today---automation-platform", "permanent": false},
+    {"source": "/projects/cerascreen---health-diagnostics-platform", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/cerascreen---health-diagnostics-platform", "permanent": false},
+    {"source": "/projects/qumata--ai-web-platform-for-health-risk-prediction", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/qumata--ai-web-platform-for-health-risk-prediction", "permanent": false},
+    {"source": "/projects/shiftrx---medical-shift-optimization-platform", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/shiftrx---medical-shift-optimization-platform", "permanent": false},
+    {"source": "/projects/healthread---social-network-for-health-interests", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/healthread---social-network-for-health-interests", "permanent": false},
+    {"source": "/projects/mccarthy-tetrault---client-interaction-chatbot", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/mccarthy-tetrault---client-interaction-chatbot", "permanent": false},
+    {"source": "/projects/ai-powered-legal-services-platform", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/ai-powered-legal-services-platform", "permanent": false},
+    {"source": "/projects/ingredientai---smart-ingredients-ai-platform-saas", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/ingredientai---smart-ingredients-ai-platform-saas", "permanent": false},
+    {"source": "/projects/vr-pathways---ai-emergency-training-saas-platform", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/vr-pathways---ai-emergency-training-saas-platform", "permanent": false},
+    {"source": "/projects/cj-analytics-suite---interview-survey-analytics-platform", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/cj-analytics-suite---interview-survey-analytics-platform", "permanent": false},
+    {"source": "/projects/therapypath-ai---neurodiverse-childrens-therapy-saas-platform", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/projects/therapypath-ai---neurodiverse-childrens-therapy-saas-platform", "permanent": false},
     {
       "source": "/privacy",
       "missing": [

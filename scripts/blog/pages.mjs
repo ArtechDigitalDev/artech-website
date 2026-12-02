@@ -6,11 +6,11 @@ import {
 import { escapeHtml as esc } from './posts.mjs';
 
 const HOME_MARKER = '<!-- native-posts -->';
-const absolute = (p) => (/^https?:\/\//.test(p) ? p : `${SITE_URL}${p}`);
+export const absolute = (p) => (/^https?:\/\//.test(p) ? p : `${SITE_URL}${p}`);
 const postPath = (post) => `/blog/${post.slug}`;
 const shortDate = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const formatDate = (iso) => shortDate.format(new Date(`${iso}T00:00:00Z`));
-const jsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+export const jsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
 /* ---- header and footer, copied from the home page ------------------------------------------ */
 export function takeChrome(homeHtml) {
@@ -24,7 +24,7 @@ export function takeChrome(homeHtml) {
   return { header: forSubpage(header[0]), footer: forSubpage(footer[0]) };
 }
 
-function layout({ head, chrome, main, current }) {
+export function layout({ head, chrome, main, current }) {
   const header = current === 'blog'
     ? chrome.header.replace('<a class="site-nav__link" href="/blog">', '<a class="site-nav__link" href="/blog" aria-current="page">')
     : chrome.header;
@@ -53,7 +53,7 @@ ${main}
 `;
 }
 
-function seoHead({ title, description, url, image, type = 'website', published, extra = '' }) {
+export function seoHead({ title, description, url, image, type = 'website', published, extra = '' }) {
   const img = image || DEFAULT_SHARE_IMAGE;
   const lines = [
     `<title>${esc(title)}</title>`,
@@ -79,7 +79,7 @@ function seoHead({ title, description, url, image, type = 'website', published, 
   return [...lines.filter(Boolean), extra].filter(Boolean).map((l) => `  ${l}`).join('\n');
 }
 
-const backdrop = `  <div class="blog-page__backdrop" aria-hidden="true">
+export const backdrop = `  <div class="blog-page__backdrop" aria-hidden="true">
     <span class="glow glow--hero-2"></span>
     <span class="glow glow--hero-3"></span>
   </div>`;
@@ -295,12 +295,13 @@ export function withHomePosts(homeHtml, posts) {
 }
 
 /* ---- sitemap.xml and blog/rss.xml ------------------------------------------------------------- */
-export function sitemap(posts) {
+export function sitemap(posts, projects = []) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: `${SITE_URL}/`, lastmod: today },
     { loc: `${SITE_URL}/blog`, lastmod: posts[0]?.date || today },
     ...posts.map((p) => ({ loc: `${SITE_URL}${postPath(p)}`, lastmod: p.date })),
+    ...projects.map((p) => ({ loc: `${SITE_URL}/projects/${p.slug}`, lastmod: p.date || today })),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
