@@ -10,9 +10,6 @@ export const SITE_URL = (env.SITE_URL
   || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://artechwebsite.vercel.app')
 ).replace(/\/+$/, '');
 
-// The old Webflow blog. "Browse older articles" links here.
-export const LEGACY_BLOG_URL = 'https://www.artech-digital.com/blog';
-
 export const FOUNDER = {
   name: 'Artur Abdullin',
   title: 'Founder & CEO',
@@ -20,6 +17,17 @@ export const FOUNDER = {
   // Artur's LinkedIn profile, e.g. 'https://www.linkedin.com/in/...'. Left empty because it was not
   // supplied. When filled in, his name on post pages links here and search engines are told about it.
   linkedin: '',
+};
+
+// The company, as the home page describes it to search engines and AI assistants (Organization data).
+// The email and address are the ones in the site footer (_tools/build.py): change both places together.
+export const COMPANY = {
+  logo: '/assets/img/apple-touch-icon.png',
+  email: 'artur@artech-digital.com',
+  address: { street: '2900 W Anderson Lane, Ste C 200 PMB 1063', city: 'Austin', region: 'TX', postalCode: '78757', country: 'US' },
+  // Public profiles of the company. Upwork and Fiverr are the links on the home page. The LinkedIn
+  // company page was not supplied: add its address to this list when it is known.
+  profiles: ['https://www.upwork.com/freelancers/aisoftwaredeveloper', 'https://www.fiverr.com/art_ab'],
 };
 
 // Home page search and sharing tags. The description is the one the live site uses.
@@ -33,7 +41,6 @@ export const BLOG_PAGE = {
   // Shown under the heading and used as the page's description in Google results and link previews.
   intro: 'Insights on AI product development, AI agents and automation from Artur Abdullin, Founder & CEO of Artech Digital.',
   empty: 'New posts are coming soon.',
-  legacyLink: 'Browse older articles',
 };
 
 export const POSTS_PER_PAGE = 9;     // grid cards shown before "Load more posts" (the featured post is extra)

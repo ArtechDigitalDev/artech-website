@@ -4,6 +4,10 @@
 //   website: https://example.com/         the product's own site; shown as a "Visit example.com" button
 //   images:                                screenshots, one per line, written  path | alt text | caption
 //     - /assets/img/projects/<slug>/name.webp | What the image shows, in one sentence | One short line
+//   moved: true                          a page moved from the old Webflow site as it was: its address keeps the
+//                                        old spelling (repeated hyphens), its link may start with http://, images
+//                                        need no caption, and the home page already has its card (_tools/build.py)
+//   minutes: 5                           reading time to show instead of the counted one
 // The first image leads the page (up to 1600 px wide, 300 KB); the rest follow the text (1200 px, 200 KB).
 // Works like the blog posts (see ../blog/posts.mjs): problems are collected and any error stops the build.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -12,11 +16,11 @@ import { Marked } from 'marked';
 import { imageSize } from '../blog/image-size.mjs';
 import { escapeHtml, parseFrontMatter, readingMinutes } from '../blog/posts.mjs';
 
-const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date', 'website', 'images']);
+const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date', 'website', 'images', 'moved', 'minutes']);
 const REQUIRED = ['title', 'slug', 'category', 'summary', 'cover', 'coverAlt'];
 const IMAGE = /\.(webp|avif|jpe?g|png)$/i;
 
-function renderMarkdown(markdown) {
+export function renderMarkdown(markdown) {
   const marked = new Marked({ gfm: true });
   marked.use({
     renderer: {
@@ -33,7 +37,8 @@ function renderMarkdown(markdown) {
 }
 
 // legacySlugs: project addresses that still forward to the old site (vercel.json); a new case study may not reuse one.
-export function loadProjects({ contentDir, publicDir, legacySlugs }) {
+// siteDir: the folder with the home page's own assets; a cover may be one of the card images kept there.
+export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
   const errors = [];
   const warnings = [];
   const projects = [];
@@ -52,18 +57,22 @@ export function loadProjects({ contentDir, publicDir, legacySlugs }) {
     const slug = typeof data.slug === 'string' ? data.slug : '';
     const fileSlug = file.replace(/\.md$/, '');
     if (slug && slug !== fileSlug) problems.error(`slug "${slug}" must match the file name (${fileSlug}.md)`);
-    if (slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) problems.error(`slug "${slug}" may use only lowercase letters, numbers and single hyphens`);
+    const moved = data.moved === true;
+    if (data.moved !== undefined && typeof data.moved !== 'boolean') problems.error('moved must be true or false');
+    if (slug && !(moved ? /^[a-z0-9]+(?:-+[a-z0-9]+)*$/ : /^[a-z0-9]+(?:-[a-z0-9]+)*$/).test(slug)) problems.error(`slug "${slug}" may use only lowercase letters, numbers and single hyphens`);
     if (legacySlugs.has(slug)) problems.error(`slug "${slug}" belongs to an older project page that forwards to the old site (see vercel.json); choose another`);
     const order = Number(data.order);
     if (data.order !== undefined && !Number.isFinite(order)) problems.error(`order "${data.order}" must be a number (1 comes first)`);
     if (data.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) problems.error(`date "${data.date}" must be written YYYY-MM-DD`);
+    const minutes = Number(data.minutes);
+    if (data.minutes !== undefined && !(Number.isInteger(minutes) && minutes > 0)) problems.error(`minutes "${data.minutes}" must be a whole number above 0`);
 
     let cover = null;
     if (typeof data.cover === 'string' && data.cover) {
       const folder = '/assets/img/projects/';
-      const file2 = path.join(publicDir, decodeURI(data.cover));
+      const file2 = [publicDir, siteDir].filter(Boolean).map((dir) => path.join(dir, decodeURI(data.cover))).find(existsSync) || '';
       if (!data.cover.startsWith(folder) || !IMAGE.test(data.cover)) problems.error(`cover "${data.cover}" must be an image inside ${folder} (put the file in public${folder})`);
-      else if (!existsSync(file2)) problems.error(`cover "${data.cover}" was not found (expected public${decodeURI(data.cover)})`);
+      else if (!file2) problems.error(`cover "${data.cover}" was not found (expected public${decodeURI(data.cover)})`);
       else {
         const size = imageSize(file2);
         if (!size) problems.error(`cover "${data.cover}" could not be read`);
@@ -72,7 +81,7 @@ export function loadProjects({ contentDir, publicDir, legacySlugs }) {
     }
 
     const website = typeof data.website === 'string' ? data.website : '';
-    if (website && !/^https:\/\/[^\s/]+\.[^\s]+$/.test(website)) problems.error(`website "${website}" must be a full address starting with https://`);
+    if (website && !(moved ? /^https?:\/\/[^\s/]+\.[^\s]+$/ : /^https:\/\/[^\s/]+\.[^\s]+$/).test(website)) problems.error(`website "${website}" must be a full address starting with https://`);
     if (data.images !== undefined && data.images !== '' && !Array.isArray(data.images)) problems.error('images must be a list, one "- path | alt text | caption" per line');
     const images = [];
     (Array.isArray(data.images) ? data.images : []).forEach((line, n) => {
@@ -88,7 +97,7 @@ export function loadProjects({ contentDir, publicDir, legacySlugs }) {
       const kb = Math.round(statSync(file2).size / 1024);
       const limit = n === 0 ? 300 : 200;
       if (kb > limit) problems.warn(`image "${src}" is ${kb} KB; the limit is ${limit} KB`);
-      if (!caption) problems.warn(`image "${src}" has no caption: add one short line after the alt text`);
+      if (!caption && !moved) problems.warn(`image "${src}" has no caption: add one short line after the alt text`);
       images.push({ src, ...size, alt, caption });
     });
 
@@ -106,7 +115,8 @@ export function loadProjects({ contentDir, publicDir, legacySlugs }) {
       images,
       date: typeof data.date === 'string' ? data.date : '',
       html,
-      minutes: readingMinutes(html),
+      minutes: Number.isInteger(minutes) && minutes > 0 ? minutes : readingMinutes(html),
+      moved,
     });
   }
 

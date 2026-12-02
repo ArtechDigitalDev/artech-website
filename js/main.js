@@ -3,7 +3,8 @@
    2. Sliders (projects, reviews, latest posts)
    3. Calendly booking widget, loaded only when the visitor gets near it
    4. Subscribe form
-   5. Contact form */
+   5. Contact form
+   6. Analytics (only on artech-digital.com) */
 (function () {
   'use strict';
 
@@ -80,6 +81,8 @@
       var first = slides[0].getBoundingClientRect().left;
       var end = slides[slides.length - 1].getBoundingClientRect().right;
       var max = Math.max(0, end - first - viewport.clientWidth);
+      /* few cards on a wide window: the last card is already fully on screen, so there is nothing to slide */
+      if (end + offset <= document.documentElement.clientWidth) max = 0;
       snaps = [];
       for (var i = 0; i < slides.length; i += step) {
         var x = slides[i].getBoundingClientRect().left - first;
@@ -275,6 +278,28 @@
         sendButton.disabled = false;
         sendButton.textContent = sendLabel;
       });
+    });
+  }
+
+  /* 6. Analytics --------------------------------------------------------------
+     Google Analytics 4, the property the Webflow site used. It loads only on
+     artech-digital.com, so preview and test addresses send nothing.
+     A booking made in the Calendly calendar is reported as the event
+     "calendly_booking". To count it as a conversion, mark that event as a key
+     event in Google Analytics (Admin > Events). */
+  var ANALYTICS_ID = 'G-P224QRCRFW';
+  if (/(^|\.)artech-digital\.com$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ANALYTICS_ID);
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ANALYTICS_ID;
+    document.head.appendChild(tag);
+    window.addEventListener('message', function (event) {
+      if (!/^https:\/\/([a-z0-9-]+\.)?calendly\.com$/.test(event.origin)) return;
+      if (event.data && event.data.event === 'calendly.event_scheduled') window.gtag('event', 'calendly_booking');
     });
   }
 })();

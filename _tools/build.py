@@ -168,13 +168,13 @@ for name in os.listdir(os.path.join(IMG, 'team')):      # drop photos of people 
     if name not in shown:
         os.remove(os.path.join(IMG, 'team', name))
 platforms = [(copy(p['img'], f'{n}.avif'), p['href'], alt) for p, n, alt in zip(data['platforms'], ['fiverr-pro', 'upwork-expert-vetted'], ['Fiverr Pro', 'Upwork Expert-Vetted'])]
-projects = [(webp(p['img'], f"projects/{p['href'].rsplit('/', 1)[1]}.webp", max_w=800, q=86), p) for p in data['projects']]
-POSTS_ON_HOME = 12      # the live site lists 100 here (Webflow's default limit); newest first
-posts = [(webp(p['img'], f"blog/{p['href'].rsplit('/', 1)[1]}.webp", max_w=832, q=82), p) for p in data['posts'][:POSTS_ON_HOME]]
-used = {os.path.basename(f[0]) for f, _ in posts}
-for name in os.listdir(os.path.join(IMG, 'blog')):      # drop covers of posts that are no longer shown
-    if name not in used:
-        os.remove(os.path.join(IMG, 'blog', name))
+# One card's text on the live site is a placeholder ("AI-powered legal services platform using GPT").
+# This is the summary its page uses (content/projects/ai-powered-legal-services-platform.md): keep the two the same.
+PROJECT_TEXT = {
+    'ai-powered-legal-services-platform': 'A legal services platform built on GPT. It reviews contracts, drafts legal documents and answers legal questions in a chat, for individuals, startups and small businesses.',
+}
+projects = [(webp(p['img'], f"projects/{p['href'].rsplit('/', 1)[1]}.webp", max_w=800, q=86),
+             {**p, 'text': PROJECT_TEXT.get(p['href'].rsplit('/', 1)[1], p['text'])}) for p in data['projects']]
 
 # ---------------------------------------------------------------- repeating blocks
 def brand_group(hidden):
@@ -331,7 +331,7 @@ def faq_item(i, q, a):
           </details>'''
 
 # "Our Latest Posts" holds a <!-- native-posts --> marker: at deploy time scripts/build.mjs puts the newest
-# blog posts (content/blog/*.md) there, before the older cards. "Projects" holds <!-- native-projects --> in
+# blog posts (content/blog/*.md) there. The block shows only those: the old Webflow posts are not listed. "Projects" holds <!-- native-projects --> in
 # the same way: the case studies in content/projects/*.md go there, before the 22 older project cards.
 NL = '\n'
 html = f'''<!DOCTYPE html>
@@ -524,7 +524,7 @@ html = f'''<!DOCTYPE html>
                   <option>{escape(b)}</option>""" for b in BUDGETS)}
                 </select>
               </label>
-              <div class="message__trap" aria-hidden="true"><label>Leave this box unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+              <div class="message__trap" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
               <button class="button message__submit" type="submit" data-sending="Sending…">Send message</button>
               <p class="message__error" role="alert" data-contact-error hidden>Something went wrong. Please email <a class="message__link" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
             </form>
@@ -579,7 +579,7 @@ html = f'''<!DOCTYPE html>
           <h2 class="section-heading__title">Our Latest Posts</h2>
         </header>
         <div class="slider" data-slider-viewport>
-          <ul class="slider__track" data-slider-track><!-- native-posts -->{"".join(card(f, p, i, "post") for i, (f, p) in enumerate(posts))}
+          <ul class="slider__track" data-slider-track><!-- native-posts -->
           </ul>
         </div>
         <div class="slider-nav">

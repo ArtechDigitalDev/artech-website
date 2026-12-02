@@ -1,7 +1,7 @@
 // HTML for the blog pages, the 404 page, the home page cards, the sitemap and the RSS feed.
 // The header and footer are taken from the home page itself, so every page shares one copy of them.
 import {
-  BLOG_PAGE, DEFAULT_SHARE_IMAGE, FOUNDER, HOME_PAGE, HOME_POSTS, LEGACY_BLOG_URL, POST_CTA, POSTS_PER_PAGE, SITE_NAME, SITE_URL,
+  BLOG_PAGE, COMPANY, DEFAULT_SHARE_IMAGE, FOUNDER, HOME_PAGE, HOME_POSTS, POST_CTA, POSTS_PER_PAGE, SITE_NAME, SITE_URL,
 } from './config.mjs';
 import { escapeHtml as esc } from './posts.mjs';
 
@@ -147,7 +147,6 @@ ${backdrop}
     <div class="blog-page__inner">
       ${heading}
       ${content}
-      <p class="blog-index__legacy"><a class="blog-index__legacy-link" href="${esc(LEGACY_BLOG_URL)}">${esc(BLOG_PAGE.legacyLink)}</a></p>
     </div>
   </main>`;
   return layout({ head, chrome, main, current: 'blog' });
@@ -263,6 +262,37 @@ ${backdrop}
 }
 
 /* ---- home page: description, canonical and sharing tags (all addresses from SITE_URL) -------- */
+// Organization data (who the company is) and FAQ data. The questions and answers are read from the
+// page's own FAQ block, so the data always says what a visitor sees.
+const unescapeHtml = (text) => text.replace(/&(amp|lt|gt|quot|#x27|#39);/g, (_, name) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#x27': "'", '#39': "'" })[name]);
+function homeData(homeHtml) {
+  const organization = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    logo: absolute(COMPANY.logo),
+    description: HOME_PAGE.description,
+    email: COMPANY.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: COMPANY.address.street,
+      addressLocality: COMPANY.address.city,
+      addressRegion: COMPANY.address.region,
+      postalCode: COMPANY.address.postalCode,
+      addressCountry: COMPANY.address.country,
+    },
+    founder: { '@type': 'Person', name: FOUNDER.name, ...(FOUNDER.linkedin ? { sameAs: [FOUNDER.linkedin] } : {}) },
+    sameAs: COMPANY.profiles,
+  };
+  const text = (html) => unescapeHtml(html.replace(/<[^>]+>/g, '')).trim();
+  const questions = [...homeHtml.matchAll(/<h3 class="faq__label">([\s\S]*?)<\/h3>[\s\S]*?<p class="faq__answer">([\s\S]*?)<\/p>/g)]
+    .map(([, question, answer]) => ({ '@type': 'Question', name: text(question), acceptedAnswer: { '@type': 'Answer', text: text(answer) } }));
+  const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions };
+  return [organization, ...(questions.length ? [faq] : [])];
+}
+
 export function withHomeSeo(homeHtml) {
   const title = (/<title>([^<]*)<\/title>/.exec(homeHtml) || [])[1] || SITE_NAME;
   const img = DEFAULT_SHARE_IMAGE;
@@ -279,6 +309,7 @@ export function withHomeSeo(homeHtml) {
     `<meta property="og:image:height" content="${img.height}">`,
     `<meta property="og:image:alt" content="${esc(img.alt)}">`,
     '<meta name="twitter:card" content="summary_large_image">',
+    ...homeData(homeHtml).map((data) => `<script type="application/ld+json">${jsonLd(data)}</script>`),
   ].map((t) => `  ${t}`).join('\n');
   if (!/<\/title>\n/.test(homeHtml)) throw new Error('index.html: could not find the <title> line');
   return homeHtml.replace(/(<\/title>\n)/, `$1${tags}\n`);

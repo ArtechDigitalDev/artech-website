@@ -17,6 +17,7 @@ import { loadProjects } from './projects/projects.mjs';
 import { projectPage, withHomeProjects } from './projects/pages.mjs';
 import { BASE_PATH, loadIndustries } from './industries/industries.mjs';
 import { industryPage, industryPath, industryUrls, withIndustryMenu } from './industries/pages.mjs';
+import { loadPages, pageUrls, textPage } from './pages/pages.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -27,6 +28,7 @@ const fromRoot = (p) => path.resolve(ROOT, p);
 const CONTENT = fromRoot(args.content || 'content/blog');     // --content=… and --public=… are for tests
 const PROJECTS = fromRoot(args.projects || 'content/projects');
 const INDUSTRIES = fromRoot(args.industries || 'content/industries');
+const PAGES = fromRoot(args.pages || 'content/pages');
 const PUBLIC = fromRoot(args.public || 'public');
 const OUT = fromRoot(args.out || 'dist');
 const STATIC = ['index.html', 'css', 'js', 'assets'];          // the hand-built home page
@@ -48,7 +50,7 @@ const legacyProjectSlugs = new Set((vercel.redirects || [])
   .map((m) => m[1]));
 
 const { posts, errors, warnings, drafts } = loadPosts({ contentDir: CONTENT, publicDir: PUBLIC, includeDrafts, legacySlugs });
-const loaded = loadProjects({ contentDir: PROJECTS, publicDir: PUBLIC, legacySlugs: legacyProjectSlugs });
+const loaded = loadProjects({ contentDir: PROJECTS, publicDir: PUBLIC, siteDir: ROOT, legacySlugs: legacyProjectSlugs });
 const { projects } = loaded;
 warnings.push(...loaded.warnings);
 errors.push(...loaded.errors);
@@ -56,6 +58,9 @@ const verticals = loadIndustries({ contentDir: INDUSTRIES, publicDir: PUBLIC, in
 const industries = verticals.pages;
 warnings.push(...verticals.warnings);
 errors.push(...verticals.errors);
+const plain = loadPages({ contentDir: PAGES });       // text pages such as /privacy
+warnings.push(...plain.warnings);
+errors.push(...plain.errors);
 for (const w of warnings) console.warn(`warning  ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`error    ${e}`);
@@ -89,8 +94,11 @@ projects.forEach((project, i) => {
   write(`projects/${project.slug}.html`, projectPage(project, { previous: projects[i - 1], next: projects[i + 1], industry }, chrome));
 });
 for (const page of industries) write(`${BASE_PATH.slice(1)}/${page.slug}.html`, industryPage(page, industries, chrome));
+for (const page of plain.pages) write(`${page.slug}.html`, textPage(page, chrome));
 write('404.html', notFoundPage(chrome));
-write('sitemap.xml', sitemap(posts, projects, industryUrls(industries)));
+write('sitemap.xml', sitemap(posts, projects, [...industryUrls(industries), ...pageUrls(plain.pages)]));
+// Every crawler may read every page (search engines and AI assistants alike), and is told where the sitemap is.
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 write('blog/rss.xml', rss(posts));
 
 const skipped = includeDrafts ? 0 : drafts;

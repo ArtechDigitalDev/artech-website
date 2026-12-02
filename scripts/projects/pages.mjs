@@ -99,7 +99,8 @@ function projectCard(project) {
             </li>`;
 }
 
+// Pages moved from the old site are left out here: the home page already has their cards, after the marker.
 export function withHomeProjects(homeHtml, projects) {
   if (!homeHtml.includes(HOME_MARKER)) throw new Error(`index.html: the "${HOME_MARKER}" marker is missing from "Projects"`);
-  return homeHtml.replace(HOME_MARKER, projects.map(projectCard).join(''));
+  return homeHtml.replace(HOME_MARKER, projects.filter((project) => !project.moved).map(projectCard).join(''));
 }

@@ -591,7 +591,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .review__role { font-size: .9rem; font-weight: var(--weight-regular); opacity: .5; }
 .review__stars { display: block; width: auto; height: auto; max-height: 1rem; margin-top: .4rem; border-radius: 0; }
 .slider-nav--reviews { top: 0; }
-.is-static .slider-nav--reviews { display: none; }
+.is-static .slider-nav { display: none; }
 .reviews__verified { margin-top: 1.75rem; font-size: .9375rem; line-height: var(--leading-copy); text-align: center; opacity: .7; }
 .reviews__verified-link { display: inline; color: inherit; text-decoration: underline; }
 .reviews__verified-link:hover { color: var(--color-accent); }
@@ -959,9 +959,6 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .post-grid__item { display: flex; }
 .blog-index__more { display: flex; justify-content: center; margin-top: var(--space-12); }
 .blog-empty { max-width: var(--container-narrow); margin: 0 auto; padding: var(--space-15) var(--space-6); border: var(--border-hairline) solid var(--color-glass-border); border-radius: var(--radius-panel); background-color: var(--color-glass); font-size: var(--text-md); line-height: var(--leading-copy); text-align: center; }
-.blog-index__legacy { margin-top: var(--space-15); text-align: center; }
-.blog-index__legacy-link { color: var(--color-text); font-size: var(--text-md); text-decoration: underline; text-underline-offset: .2em; transition: opacity var(--speed); }
-.blog-index__legacy-link:hover { opacity: .65; }
 
 /* Post page */
 .post { max-width: var(--measure-prose); margin: 0 auto; font-size: max(var(--text-md), 18px); }
