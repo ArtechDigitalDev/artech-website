@@ -11,3 +11,6 @@ Thumbs.db
 
 # Built site (npm run build)
 dist/
+
+# PNG renders made by _tools/blog_images.mjs (the WebP/JPEG results are in public/)
+_tools/blog-images-png/

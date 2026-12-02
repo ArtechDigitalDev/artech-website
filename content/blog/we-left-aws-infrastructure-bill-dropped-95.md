@@ -3,8 +3,8 @@ title: 'We left AWS. Our infrastructure bill dropped 95%.'
 slug: we-left-aws-infrastructure-bill-dropped-95
 date: 2026-05-19
 excerpt: 'Last month, our entire production infrastructure cost us $34.86. Not per server. Not per project. Total.'
-cover: /assets/img/blog/we-left-aws-infrastructure-bill-dropped-95/cover.webp
-coverAlt: 'A Hetzner data center building with the Hetzner logo on its front.'
+cover: /assets/img/blog/we-left-aws-infrastructure-bill-dropped-95/we-left-aws-infrastructure-bill-dropped-95-cover.webp
+coverAlt: 'Article cover with the title "We left AWS. Our infrastructure bill dropped 95%." and the Artech Digital logo.'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_we-left-aws-our-infrastructure-bill-dropped-activity-7462515233388019712-Ac1T
 tags: []
 draft: false
@@ -15,6 +15,8 @@ Not per server. Not per project. Total.
 
 The whole bill from Hetzner: $34.86. 🧾
 For context, a single t3.medium on AWS in the same month would have cost us more than that by itself.
+
+![A Hetzner data center building with the Hetzner logo on its front](/assets/img/blog/we-left-aws-infrastructure-bill-dropped-95/hetzner-data-center.webp "Hetzner now hosts all four of our production products.")
 
 Here's the part most agencies don't want to talk about.
 For years, we ran client and internal infrastructure on AWS and Azure because that's what "serious" companies were supposed to do.

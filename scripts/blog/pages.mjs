@@ -187,7 +187,8 @@ export function postPage(post, { newer, older }, chrome) {
     </nav>`
     : '';
 
-  const image = post.cover ? { src: post.cover.src, width: post.cover.width, height: post.cover.height, alt: post.cover.alt } : null;
+  const shared = post.cover && (post.cover.share || post.cover);
+  const image = shared ? { src: shared.src, width: shared.width, height: shared.height, alt: post.cover.alt } : null;
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',

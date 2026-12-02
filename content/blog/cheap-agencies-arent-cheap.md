@@ -3,8 +3,8 @@ title: 'Cheap agencies aren''t cheap. You just pay later.'
 slug: cheap-agencies-arent-cheap
 date: 2026-06-16
 excerpt: 'The most expensive shortcut in software? Skipping discovery. I keep meeting founders who paid twice for the same product.'
-cover: /assets/img/blog/cheap-agencies-arent-cheap/cover.webp
-coverAlt: 'Infographic: skipping discovery means paying twice; the fix is to write it down, draw wireframes, let an architect estimate, then build once.'
+cover: /assets/img/blog/cheap-agencies-arent-cheap/cheap-agencies-arent-cheap-cover.webp
+coverAlt: 'Article cover with the title "Cheap agencies aren''t cheap. You just pay later." and the Artech Digital logo.'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_cheap-agencies-arent-cheap-you-just-pay-activity-7472679848306622465-csje
 tags: []
 draft: false
@@ -19,6 +19,8 @@ A few months later they got... something. It kind of works. But nobody can actua
 Money gone. Time gone. Now they're looking for a serious team to redo everything from scratch.
 And here's the thing: the developers usually aren't the problem.
 The problem is that everyone started coding before anyone agreed on what they were building.
+
+![Infographic: skipping discovery means paying twice; the fix is to write it down, draw wireframes, let an architect estimate, then build once](/assets/img/blog/cheap-agencies-arent-cheap/skip-discovery-and-pay-twice.webp "Skip discovery and you pay twice. Three steps before the build prevent it.")
 
 This is what discovery is for. It's simple:
 1. Write everything down first.

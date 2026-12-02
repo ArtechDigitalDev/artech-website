@@ -994,6 +994,9 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .prose li > ul, .prose li > ol { margin-top: .4em; }
 .prose blockquote { padding-left: var(--space-5); border-left: 3px solid var(--color-accent); font-style: italic; }
 .prose img { display: block; width: 100%; height: auto; margin: .5em 0; }
+.prose__figure { margin-block: 1.8em; }
+.prose__figure img { margin: 0; border: 1px solid #ffffff1f; border-radius: var(--radius-image); }
+.prose__figure figcaption { margin-top: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-copy); text-align: center; opacity: .7; }
 .prose code { padding: .1em .35em; border-radius: var(--radius-small); background-color: var(--color-glass); font-size: .9em; }
 .prose pre { overflow-x: auto; padding: var(--space-4); border-radius: var(--radius-image); background-color: var(--color-glass); line-height: var(--leading-copy); }
 .prose pre code { padding: 0; background: none; }

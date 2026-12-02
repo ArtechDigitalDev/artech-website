@@ -3,8 +3,8 @@ title: '$50K mistake: building the full product before anyone said "I''d pay for
 slug: 50k-mistake-building-the-full-product
 date: 2026-06-18
 excerpt: "Founders burn $40K–$100K building products nobody asked for. There's a much cheaper way to find out if you're right."
-cover:
-coverAlt:
+cover: /assets/img/blog/50k-mistake-building-the-full-product/50k-mistake-building-the-full-product-cover.webp
+coverAlt: 'Article cover with the title "$50K mistake: building the full product before anyone said I''d pay for that" and the Artech Digital logo.'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_50k-mistake-building-the-full-product-before-activity-7473404633038643200-XaO-
 tags: []
 draft: false
@@ -15,6 +15,8 @@ A founder commits to the full project right away. 1000–2000 hours of developme
 
 Months later, the product is ready. And then comes the painful part: users don't want it.
 Now they're rebuilding half of it. Everything takes twice as long. The money is already gone.
+
+![Diagram of five steps from idea to MVP: discovery, clickable prototype, pilot, iterate, MVP](/assets/img/blog/50k-mistake-building-the-full-product/five-steps-from-idea-to-mvp.webp "Five steps that test the idea before the full build.")
 
 There's a much cheaper way to find out if you're right.
 Step 1: Discovery. Requirements, user flows, wireframes. Everything on paper first.

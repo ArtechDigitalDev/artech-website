@@ -98,7 +98,7 @@ function checkImage(src, { slug, publicDir, problems, what }) {
   if (!ANY_IMAGE.test(src)) { problems.error(`${what} "${src}" is not a WebP, AVIF, JPEG, PNG or GIF file`); return null; }
   const file = path.join(publicDir, decodeURI(src));
   if (!existsSync(file)) { problems.error(`${what} "${src}" was not found (expected public${decodeURI(src)})`); return null; }
-  if (!MODERN_IMAGE.test(src)) problems.warn(`${what} "${src}" would load faster as WebP or AVIF`);
+  if (!MODERN_IMAGE.test(src) && what !== 'cover share copy') problems.warn(`${what} "${src}" would load faster as WebP or AVIF`);
   const size = imageSize(file);
   if (!size) { problems.error(`${what} "${src}" could not be read`); return null; }
   return { src, ...size };
@@ -122,6 +122,19 @@ function renderMarkdown(markdown, context) {
         if (!img) return '';
         const title = token.title ? ` title="${escapeHtml(token.title)}"` : '';
         return `<img src="${escapeHtml(img.src)}" alt="${escapeHtml(token.text)}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async"${title}>`;
+      },
+      // An image on a line of its own becomes a figure. Text in quotes after the address is its caption:
+      // ![what the image shows](/assets/img/blog/slug/file.webp "What the reader is looking at")
+      paragraph(token) {
+        const parts = token.tokens.filter((t) => !(t.type === 'text' && !t.text.trim()) && t.type !== 'br');
+        if (parts.length === 1 && parts[0].type === 'image') {
+          const image = parts[0];
+          const caption = image.title;
+          const img = this.parser.parseInline([{ ...image, title: null }]);
+          if (!img) return '';
+          return `<figure class="prose__figure">${img}${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}</figure>\n`;
+        }
+        return `<p>${this.parser.parseInline(token.tokens)}</p>\n`;
       },
     },
   });
@@ -181,6 +194,12 @@ export function loadPosts({ contentDir, publicDir, includeDrafts, legacySlugs })
       if (!data.coverAlt) problems.error('coverAlt is missing: describe the cover image for people who cannot see it');
       cover = checkImage(data.cover, { slug, publicDir, problems, what: 'cover' });
       if (cover) cover.alt = typeof data.coverAlt === 'string' ? data.coverAlt : '';
+      // A JPEG copy next to a WebP/AVIF cover (same name, .jpg) is what social networks are given:
+      // not every network reads WebP or AVIF.
+      const jpeg = cover && data.cover.replace(/\.(webp|avif)$/i, '.jpg');
+      if (jpeg && jpeg !== data.cover && existsSync(path.join(publicDir, decodeURI(jpeg)))) {
+        cover.share = checkImage(jpeg, { slug, publicDir, problems, what: 'cover share copy' });
+      }
     }
 
     const { body: text, tags: hashtags } = takeTrailingHashtags(body);

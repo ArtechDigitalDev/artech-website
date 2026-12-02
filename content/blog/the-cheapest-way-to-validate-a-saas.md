@@ -3,8 +3,8 @@ title: 'The cheapest way to validate a SaaS? Don''t build one.'
 slug: the-cheapest-way-to-validate-a-saas
 date: 2026-06-10
 excerpt: 'Before building SaaS, validate the workflow manually or with an AI agent. Here''s exactly how we did it.'
-cover: /assets/img/blog/the-cheapest-way-to-validate-a-saas/cover.webp
-coverAlt: 'Infographic: from duct tape to product. Week 1, an n8n agent built in 7 days for $0; month 2, the SaaS product. Validated first, built second.'
+cover: /assets/img/blog/the-cheapest-way-to-validate-a-saas/the-cheapest-way-to-validate-a-saas-cover.webp
+coverAlt: 'Article cover with the title "The cheapest way to validate a SaaS? Don''t build one." and the Artech Digital logo.'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_the-cheapest-way-to-validate-a-saas-dont-activity-7470410048033390592-8_3x
 tags: []
 draft: false
@@ -24,7 +24,7 @@ A client was "thinking about it" and asked us to follow up in a month.
 
 Every one of those moments was a leak in the pipeline. The agent plugged them (You can see the actual n8n workflow in the image below 👇)
 
-![The n8n workflow behind the follow-up agent](/assets/img/blog/the-cheapest-way-to-validate-a-saas/n8n-workflow.webp)
+![The n8n workflow behind the follow-up agent](/assets/img/blog/the-cheapest-way-to-validate-a-saas/n8n-workflow.webp "The actual n8n workflow: one branch for each moment where a deal could go quiet.")
 
 Why didn't we build the SaaS right away?
 Because we didn't need a product yet. We needed proof.
@@ -35,7 +35,7 @@ It did.
 But then a new problem appeared: we were constantly customizing the agent. New scenarios, new edge cases, new tweaks every week.
 That's when we knew it was time to turn it into a SaaS.
 
-![The finished SaaS: its Sequences screen listing follow-up sequences for each lead](/assets/img/blog/the-cheapest-way-to-validate-a-saas/saas-dashboard.webp)
+![The finished SaaS: its Sequences screen listing follow-up sequences for each lead](/assets/img/blog/the-cheapest-way-to-validate-a-saas/saas-dashboard.webp "The SaaS product: one follow-up sequence per lead. Lead names are blurred.")
 
 Even then, we didn't rush to market.
 I tested the SaaS myself. I sent updates to the developer. We iterated like this for a month or two.
@@ -44,6 +44,8 @@ Only after that did I start inviting friends and people I know. People who run t
 
 This method is far more effective than jumping straight into building a SaaS.
 Validating with an AI agent is dramatically cheaper. One week of building vs. months of development.
+
+![Infographic: from duct tape to product. Week 1, an n8n agent built in 7 days for $0; month 2, the SaaS product. Validated first, built second](/assets/img/blog/the-cheapest-way-to-validate-a-saas/from-n8n-agent-to-saas-product.webp "Week 1, the agent. Month 2, the product.")
 
 The lesson is simple:
 Don't build the product first. Build the workflow, prove it works, then productize it.
