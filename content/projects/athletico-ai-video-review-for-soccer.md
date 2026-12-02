@@ -8,6 +8,9 @@ summary: 'A web app that gives referees in small soccer leagues low-cost video r
 cover: /assets/img/projects/athletico-ai-video-review-for-soccer.webp
 coverAlt: 'Title card: Athletico - AI Video Review for Soccer. Client: Sports Tech Startup.'
 date: 2026-12-02
+images:
+  - /assets/img/projects/athletico-ai-video-review-for-soccer/athletico-league-admin-dashboard.webp | League admin dashboard with counts of leagues, teams, matches and users, a list of upcoming matches, quick actions and the three user roles | The league admin dashboard
+  - /assets/img/projects/athletico-ai-video-review-for-soccer/athletico-league-details-form.webp | League details form with fields for league name, season label, default time zone and status | Setting up a league
 ---
 ## Client & The Problem
 
