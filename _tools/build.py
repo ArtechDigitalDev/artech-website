@@ -257,9 +257,10 @@ def path_card(p):
               <p class="step__text">{escape(text)}</p>
             </li>'''
 
-# Client testimonials, in order: the three supplied on 1 Dec 2026 first, then the six shown on the live site.
+# Client testimonials, in order. The first three (supplied on 1 Dec 2026) fill the first view and stay in place;
+# new ones go after them. The six that the live site shows were removed on request on 2 Dec 2026.
 #   photo: a file in assets/img/reviews/ (square, 160x160 or larger; it is shown as a circle); None shows the initials instead
-#   stars: True shows five stars under the role. All nine show them (the first three on request, 1 Dec 2026)
+#   stars: True shows five stars under the role (the first three show them on request, 1 Dec 2026)
 REVIEWS = [
     {'name': 'David Gurnett', 'role': 'UK Credit Insurance Brokers', 'photo': 'david-gurnett.webp', 'stars': True,
      'text': 'Before we were using the tool, it would probably take us 30 to 40 minutes to put the presentation together. Now it probably takes two minutes. I drag and drop my bits in and 95% of it is done.'},
@@ -267,18 +268,6 @@ REVIEWS = [
      'text': 'I just tried the chatbot with different medical situations. Very good work, the answers are good, the explanations provided are correct and precise.'},
     {'name': 'April Whitson', 'role': 'Leadership coach and author', 'photo': 'april-whitson.webp', 'stars': True,
      'text': 'The app and chatbot is looking great. I had a nice chat with it today and all works very nicely.'},
-    {'name': 'Monica', 'role': 'Founder - Klimt Creations', 'photo': None, 'stars': True,
-     'text': 'We had an excellent AI bot integrated into our web app, which was delivered promptly and performs superbly. This agency gets a perfect score of 10 out of 10!'},
-    {'name': 'Luka', 'role': 'Founder - Perimeter', 'photo': None, 'stars': True,
-     'text': 'The quality of the work I received was absolutely extraordinary. I genuinely feel like I paid less than what their services are worth. Such incredible talent team. They posed very important questions and customized the final product to suit my preferences perfectly.'},
-    {'name': 'Damiano', 'role': 'Chief Growth Officer - BrandButterMe', 'photo': None, 'stars': True,
-     'text': "Absolutely phenomenal work, I would highly recommend this agency. They have been one of the best I've ever hired. Very high quality process and deliverables."},
-    {'name': 'Christian', 'role': 'Founder - Prime Digital UK', 'photo': None, 'stars': True,
-     'text': 'Really great. My official partner for AI'},
-    {'name': 'Paras', 'role': 'Founder - PNdigital', 'photo': None, 'stars': True,
-     'text': 'Extremely quick and supportive in finding a viable way forward. Highly recommend!'},
-    {'name': 'Miro Goshev', 'role': 'Founder - madmedia.io', 'photo': None, 'stars': True,
-     'text': 'Arthur and his team exemplify professionalism in their field. They possess outstanding technical skills and demonstrate considerable patience in attending to customer needs. I highly recommend them to all.'},
 ]
 
 def review(i, r):
