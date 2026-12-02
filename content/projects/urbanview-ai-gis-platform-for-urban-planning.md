@@ -8,6 +8,10 @@ summary: 'A public web map of Podgorica that shows what can be built on any plot
 cover: /assets/img/projects/urbanview-ai-gis-platform-for-urban-planning.webp
 coverAlt: 'Title card: UrbanView - AI GIS Platform for Urban Planning. Client: Real Estate Startup.'
 date: 2026-12-02
+website: https://urbanview.io/
+images:
+  - /assets/img/projects/urbanview-ai-gis-platform-for-urban-planning/urbanview-parcel-planning-rules.webp | UrbanView map of Podgorica with one parcel selected and its planning parameters shown in a side panel | A parcel selected on the map, with its planning parameters
+  - /assets/img/projects/urbanview-ai-gis-platform-for-urban-planning/urbanview-map-pick-a-parcel.webp | UrbanView map of Podgorica with the urban parcels a user can click | The map before a parcel is picked
 ---
 ## Client & The Problem
 

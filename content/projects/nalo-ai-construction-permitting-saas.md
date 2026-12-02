@@ -8,6 +8,12 @@ summary: 'An AI SaaS that turns an address, a guided form and site photos into a
 cover: /assets/img/projects/nalo-ai-construction-permitting-saas.webp
 coverAlt: 'Title card: NALO - AI Construction Permitting SaaS. Client: Startup Founder.'
 date: 2026-12-02
+website: https://www.nalohq.com/
+images:
+  - /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-home-page.webp | NALO home page with the headline: Plans for your home project. Within a few hours. | NALO's home page
+  - /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-how-it-works.webp | The four steps in NALO: enter your address, answer a few questions, upload your files, download your plans | Four steps from an address to a set of plans
+  - /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-permit-plans-and-3d-renders.webp | NALO's three products: Permit Plan, Permit Plan with 3D Design, and 3D Design | Permit plans, 3D renders, or both
+  - /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-sign-in.webp | NALO sign-in screen | The sign-in screen
 ---
 ## Client & The Problem
 

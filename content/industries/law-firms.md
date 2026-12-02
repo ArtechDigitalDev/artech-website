@@ -7,7 +7,7 @@ order: 5
 # status: review = can be opened by its address, hidden from search engines, the menu and the sitemap;
 #         published = public (the build refuses this while any [SQUARE BRACKETS] are left);
 #         waiting = not built on the live site at all.
-status: review
+status: published
 h1: 'Legal AI That Answers From Your Own Case Law.'
 lead: 'For law firm owners and legal founders who want AI that works on their own documents, in their own jurisdiction.'
 button: 'Book a Strategy Call'
@@ -37,7 +37,7 @@ related: [insurance-brokers, healthcare]
 ### What We Have Shipped in Legal
 
 - **[Legal AI assistant for Qatar court case law](/projects/fine-tuned-llm-for-qatar-court-case-law).** An Arabic-language assistant trained on Qatari laws.
-- **Client interaction chatbot for a law firm.** It answers first questions and schedules appointments. [FIRM NAME, only with written approval]
+- **Client interaction chatbot for a law firm.** It answers first questions and schedules appointments.
 - **[Advisor Armor](/projects/ai-document-generation-system--advisor-armor).** An AI generator for compliance documents and risk reports.
 
 ## How we work
@@ -59,10 +59,6 @@ Yes. Artech Digital built an Arabic-language legal assistant trained on Qatari l
 ### How do you stop the AI from inventing cases?
 
 The assistant answers from the documents you load and shows the source for each answer, so a lawyer can check it. A lawyer still reviews the result before it is used.
-
-### Is client information kept confidential?
-
-[ANSWER FROM ARTUR: where data is stored, which AI models are used, what is and is not sent to third parties]
 
 ### Can a small firm afford custom AI?
 

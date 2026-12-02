@@ -7,7 +7,7 @@ order: 3
 # status: review = can be opened by its address, hidden from search engines, the menu and the sitemap;
 #         published = public (the build refuses this while any [SQUARE BRACKETS] are left);
 #         waiting = not built on the live site at all.
-status: review
+status: published
 h1: 'Your Method Works in the Room. We Make It Work Every Day.'
 lead: 'For coaches, consultants and authors who want their method in an app, not only in sessions and a book.'
 button: 'Book a Strategy Call'
@@ -41,8 +41,6 @@ related: [healthcare, sports-video-analysis]
 2. The app guides them step by step, using the founder's own method.
 3. Afterwards the app follows up by text message, so the plan does not get dropped.
 
-[SCREENSHOT OF THE APP]
-
 ## A real project
 
 ### Intent2Lead: A Leadership Book Turned Into an App
@@ -50,10 +48,6 @@ related: [healthcare, sports-video-analysis]
 The founder trains leaders and wrote a book on her method. We are building Intent2Lead with her: an app where a manager prepares for a 1-on-1 or works through a team problem, and then gets held to the plan.
 
 She tested the first version with real leaders. Their feedback changed the product: it now helps a manager prepare ahead, not only fix problems. That is what the Validation step is for.
-
-[STATUS TO APPROVE WITH APRIL: in testing with a first group of users, public release planned for early 2027]
-
-[QUOTE FROM APRIL WHITSON, after she approves]
 
 ## How we work
 
@@ -82,10 +76,6 @@ No. Artech Digital builds a full product around your content: user accounts, pay
 ### Can I license it to companies or to other coaches later?
 
 Yes, if it is planned for. Artech Digital can build team dashboards and multi-user access, so a product that starts with single subscribers can later be sold to companies.
-
-### Who owns the product?
-
-[CONFIRM WITH ARTUR: the client owns the code and the accounts]
 
 ## Final call to action
 

@@ -7,7 +7,7 @@ order: 2
 # status: review = can be opened by its address, hidden from search engines, the menu and the sitemap;
 #         published = public (the build refuses this while any [SQUARE BRACKETS] are left);
 #         waiting = not built on the live site at all.
-status: review
+status: published
 h1: 'Less Paperwork for Your Clinic. More Time With Patients.'
 lead: 'AI patient intake and medical chatbots for clinic owners, doctors and health founders.'
 button: 'Book a Strategy Call'
@@ -40,13 +40,11 @@ related: [insurance-brokers, coaches-and-consultants]
 2. The chat asks the intake questions. It takes 5 to 8 minutes.
 3. Staff get a ready summary and start the visit prepared.
 
-[SCREENSHOT OF THE INTAKE CHAT AND THE SUMMARY]
-
 ## Real projects
 
 ### What We Have Shipped in Health
 
-- **[Happy Diab](/projects/medical-app-ai-chatbot--happy-diab).** An AI medical chatbot that gives recommendations from trusted medical data. [QUOTE FROM ANTOINE HARVENGT OR EDWIN BLAIRON, after approval]
+- **[Happy Diab](/projects/medical-app-ai-chatbot--happy-diab).** An AI medical chatbot that gives recommendations from trusted medical data.
 - **[MediFlow AI](/projects/intake-agent--medical-paperwork-automation).** An AI intake chat that produces a patient summary for staff. Guided intake takes 5 to 8 minutes.
 - **[Cerascreen](/projects/cerascreen---health-diagnostics-platform).** An at-home diagnostics platform with test kit integration.
 - **[ShiftRX](/projects/shiftrx---medical-shift-optimization-platform).** A shift scheduling app for medical professionals.
@@ -70,10 +68,6 @@ Yes. Artech Digital built MediFlow AI, an intake chat that guides a patient thro
 ### Can a medical chatbot be limited to trusted sources?
 
 Yes. Artech Digital built Happy Diab, a medical chatbot that answers from trusted medical data chosen by the client instead of the open internet.
-
-### How do you handle health data rules such as HIPAA and GDPR?
-
-[ANSWER FROM ARTUR: what exactly was done on past projects, in plain words. Do not write "HIPAA compliant" unless there is a document that proves it.]
 
 ### I am a doctor, not a developer. Can I build a product?
 

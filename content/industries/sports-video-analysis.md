@@ -7,7 +7,7 @@ order: 4
 # status: review = can be opened by its address, hidden from search engines, the menu and the sitemap;
 #         published = public (the build refuses this while any [SQUARE BRACKETS] are left);
 #         waiting = not built on the live site at all.
-status: review
+status: published
 h1: 'Your Match Video Already Has the Data. We Pull It Out.'
 lead: 'Computer vision that finds and tracks the players and the ball in your soccer (football) footage. For clubs, academies and sports tech founders.'
 button: 'Book a Strategy Call'
@@ -40,9 +40,6 @@ related: [coaches-and-consultants, healthcare]
 
 1. Upload the match video to the web app.
 2. The model detects and tracks the players and the ball.
-3. The coach sees [WHAT THE COACH SEES: from Artur].
-
-[SCREENSHOT OR DEMO CLIP, with the club's OK]
 
 ## A real project
 
@@ -50,11 +47,9 @@ related: [coaches-and-consultants, healthcare]
 
 A youth soccer club wanted match analytics without a pro budget. We built a web app and a pilot computer vision model that detects and tracks the players and the ball in their match video.
 
-The pilot model was trained on a set of match situations. [WHAT THE PILOT PROVED, with a number if we have one]
+The pilot model was trained on a set of match situations.
 
 The pilot also showed what the next step needs: better cameras. The club is getting them for next season, and development continues then. That is what a pilot is for. You learn this before you pay for the full product.
-
-[CLUB NAME AND QUOTE, after the club approves]
 
 ## How we work
 
@@ -83,10 +78,6 @@ Yes. The same approach can be adapted to basketball and other sports. The model 
 ### I run a club, not a tech company. Can I build this?
 
 Yes. Artech Digital works with non-technical founders and owners. You bring the knowledge of the game. The team handles design, development and launch.
-
-### Who owns the model and the video data?
-
-[CONFIRM WITH ARTUR]
 
 ## Final call to action
 

@@ -1,12 +1,18 @@
 // Reads content/projects/*.md, checks every case study and turns its Markdown into HTML.
+//
+// Optional front matter:
+//   website: https://example.com/         the product's own site; shown as a "Visit example.com" button
+//   images:                                screenshots, one per line, written  path | alt text | caption
+//     - /assets/img/projects/<slug>/name.webp | What the image shows, in one sentence | One short line
+// The first image leads the page (up to 1600 px wide, 300 KB); the rest follow the text (1200 px, 200 KB).
 // Works like the blog posts (see ../blog/posts.mjs): problems are collected and any error stops the build.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { Marked } from 'marked';
 import { imageSize } from '../blog/image-size.mjs';
 import { escapeHtml, parseFrontMatter, readingMinutes } from '../blog/posts.mjs';
 
-const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date']);
+const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date', 'website', 'images']);
 const REQUIRED = ['title', 'slug', 'category', 'summary', 'cover', 'coverAlt'];
 const IMAGE = /\.(webp|avif|jpe?g|png)$/i;
 
@@ -65,6 +71,27 @@ export function loadProjects({ contentDir, publicDir, legacySlugs }) {
       }
     }
 
+    const website = typeof data.website === 'string' ? data.website : '';
+    if (website && !/^https:\/\/[^\s/]+\.[^\s]+$/.test(website)) problems.error(`website "${website}" must be a full address starting with https://`);
+    if (data.images !== undefined && data.images !== '' && !Array.isArray(data.images)) problems.error('images must be a list, one "- path | alt text | caption" per line');
+    const images = [];
+    (Array.isArray(data.images) ? data.images : []).forEach((line, n) => {
+      const [src = '', alt = '', caption = ''] = String(line).split(' | ').map((part) => part.trim());
+      const folder = `/assets/img/projects/${slug}/`;
+      const file2 = path.join(publicDir, decodeURI(src));
+      if (!src.startsWith(folder) || !IMAGE.test(src)) { problems.error(`image "${src}" must be inside ${folder} (put the file in public${folder})`); return; }
+      if (!existsSync(file2)) { problems.error(`image "${src}" was not found (expected public${decodeURI(src)})`); return; }
+      if (!alt) problems.error(`image "${src}" has no alt text: write it as  path | what the image shows | caption`);
+      const size = imageSize(file2);
+      if (!size) { problems.error(`image "${src}" could not be read`); return; }
+      if (!/\.webp$/i.test(src)) problems.warn(`image "${src}" should be a WebP file`);
+      const kb = Math.round(statSync(file2).size / 1024);
+      const limit = n === 0 ? 300 : 200;
+      if (kb > limit) problems.warn(`image "${src}" is ${kb} KB; the limit is ${limit} KB`);
+      if (!caption) problems.warn(`image "${src}" has no caption: add one short line after the alt text`);
+      images.push({ src, ...size, alt, caption });
+    });
+
     const html = renderMarkdown(body);
     projects.push({
       file: where,
@@ -75,6 +102,8 @@ export function loadProjects({ contentDir, publicDir, legacySlugs }) {
       client: typeof data.client === 'string' ? data.client : '',
       summary: data.summary || '',
       cover,
+      website,
+      images,
       date: typeof data.date === 'string' ? data.date : '',
       html,
       minutes: readingMinutes(html),

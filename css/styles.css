@@ -1020,7 +1020,21 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .project__client { opacity: .8; }
 .project__time { color: var(--color-accent); }
 .project__summary { margin-bottom: var(--space-6); font-size: var(--text-lead); line-height: var(--leading-copy); opacity: .8; }
-.project__summary:last-child, .project__industry { margin-bottom: var(--space-10); }
+.project__summary:last-child { margin-bottom: var(--space-10); }
+.project__links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-10); }
+/* Screenshots are wider than the column of text: the first leads the page, the rest follow the text */
+.project__wide { position: relative; left: 50%; width: min(64rem, calc(100vw - 2 * var(--gutter) - 1rem)); transform: translateX(-50%); }
+.project__shot { margin: 0; }
+.project__shot--lead { margin-bottom: var(--space-12); }
+.project__shot img { display: block; width: 100%; height: auto; border: 1px solid #ffffff1f; border-radius: 1rem; }
+.project__shot figcaption { margin-top: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-copy); text-align: center; opacity: .7; }
+.project__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); margin-top: var(--space-12); }
+.project__gallery--single { grid-template-columns: minmax(0, 1fr); }
+@media screen and (max-width: 767px) {
+  .project__shot--lead { margin-bottom: var(--space-8); }
+  .project__shot img { border-radius: .75rem; }
+  .project__gallery { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); margin-top: var(--space-8); }
+}
 .project .prose h2 { color: var(--color-accent); font-size: var(--text-h3); }
 .project .prose ul { display: grid; gap: var(--space-3); padding: var(--space-6); border: 1px solid #ffffff1f; border-radius: 1rem; background-image: linear-gradient(#6ea8e71f, #6ea8e705); list-style: none; }
 .project .prose li { margin: 0; line-height: var(--leading-copy); }
@@ -1107,7 +1121,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .industry-card__text { line-height: 1.55; opacity: .75; }
 
 /* How it works in practice: numbered steps, then the screenshot */
-.industry-steps__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.industry-steps__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-5); }      /* two steps share the row as well as three do */
 .industry-steps__item { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); border: 1px dashed #f4bd3073; border-radius: 1rem; background-color: #f4bd300a; }
 .industry-steps__text { font-size: var(--text-md); line-height: var(--leading-copy); }
 .industry-figure { max-width: 62rem; margin: var(--space-10) auto 0; }

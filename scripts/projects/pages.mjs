@@ -34,6 +34,16 @@ export function projectPage(project, { previous, next, industry }, chrome) {
   });
 
   const client = project.client ? `<span class="project__client">Client: ${esc(project.client)}</span>` : '';
+  // Buttons under the summary: the industry page built on this project, and the product's own site.
+  const links = [
+    industry ? `<a class="button button--outline" href="${esc(industry.href)}">What we build for: ${esc(industry.name)}</a>` : '',
+    project.website ? `<a class="button button--outline" href="${esc(project.website)}" target="_blank" rel="noopener">Visit ${esc(new URL(project.website).hostname.replace(/^www\./, ''))}<span class="visually-hidden"> (opens in a new tab)</span></a>` : '',
+  ].filter(Boolean);
+  const shot = (image, lead) => `<figure class="project__shot${lead ? ' project__shot--lead project__wide' : ''}">
+          <img src="${esc(image.src)}" width="${image.width}" height="${image.height}" alt="${esc(image.alt)}"${lead ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">${image.caption ? `
+          <figcaption>${esc(image.caption)}</figcaption>` : ''}
+        </figure>`;
+  const [leadImage, ...moreImages] = project.images;
   const navLink = (target, rel, label) => (target
     ? `<a class="post-nav__link post-nav__link--${rel}" href="${projectPath(target)}" rel="${rel}"><span class="post-nav__label">${label}</span><span class="post-nav__title">${esc(target.title)}</span></a>`
     : '');
@@ -52,12 +62,16 @@ ${backdrop}
       <header class="post__header">
         <p class="project__meta"><span class="card__tag">${esc(project.category)}</span>${client}<span class="project__time">${project.minutes} min read</span></p>
         <h1 class="post__title">${esc(project.title)}</h1>
-        <p class="project__summary">${esc(project.summary)}</p>${industry ? `
-        <p class="project__industry"><a class="button button--outline" href="${esc(industry.href)}">What we build for: ${esc(industry.name)}</a></p>` : ''}
-      </header>
+        <p class="project__summary">${esc(project.summary)}</p>${links.length ? `
+        <p class="project__links">${links.join('')}</p>` : ''}
+      </header>${leadImage ? `
+      ${shot(leadImage, true)}` : ''}
       <div class="post__body prose">
 ${project.html.trim()}
-      </div>
+      </div>${moreImages.length ? `
+      <div class="project__gallery project__wide${moreImages.length === 1 ? ' project__gallery--single' : ''}">
+        ${moreImages.map((image) => shot(image, false)).join('\n        ')}
+      </div>` : ''}
     </article>
     <section class="post-cta" aria-labelledby="post-cta-title">
       <h2 class="post-cta__title" id="post-cta-title">${esc(POST_CTA.title)}</h2>

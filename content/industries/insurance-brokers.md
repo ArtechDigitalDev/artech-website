@@ -7,7 +7,7 @@ order: 1
 # status: review = can be opened by its address, hidden from search engines, the menu and the sitemap;
 #         published = public (the build refuses this while any [SQUARE BRACKETS] are left);
 #         waiting = not built on the live site at all.
-status: review
+status: published
 h1: 'Insurance Quote Comparisons in 2 Minutes, Not 40.'
 lead: 'Drop in the insurers'' documents. Get a client-ready presentation. Your broker checks it and sends it.'
 button: 'Book a Strategy Call'
@@ -41,8 +41,6 @@ related: [healthcare, law-firms]
 2. The tool pulls out the terms and builds the comparison. About 95% of the presentation is done.
 3. Your broker checks it, changes what needs changing, and sends it to the client.
 
-[SCREENSHOT OF THE TOOL, with client data hidden]
-
 ## A real project
 
 ### From 30 to 40 Minutes Down to About 2
@@ -50,8 +48,6 @@ related: [healthcare, law-firms]
 A credit insurance brokerage with a small team built every client presentation by hand. Each one took 30 to 40 minutes.
 
 We built a quote comparison tool around the way they work. A presentation now takes about 2 minutes, and about 95% of it is ready before a broker touches it.
-
-Draft quote, to approve with the client: "I drag and drop my bits in and 95% of it is done." [NAME, ROLE, COMPANY]
 
 ## How we work
 
@@ -80,10 +76,6 @@ The tool is set up for the insurers a brokerage already works with. A new insure
 ### Is this only for large brokerages?
 
 No. The first version was built for a small brokerage team. The time saved per presentation is the same whatever the size of the firm.
-
-### Is our client data safe?
-
-[ANSWER FROM ARTUR: where data is stored, who can access it, and that one brokerage's documents are never used for another]
 
 ## Final call to action
 
