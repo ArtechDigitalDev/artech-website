@@ -264,10 +264,17 @@ def path_card(p):
 REVIEWS = [
     {'name': 'David Gurnett', 'role': 'UK Credit Insurance Brokers', 'photo': 'david-gurnett.webp', 'stars': True,
      'text': 'Before we were using the tool, it would probably take us 30 to 40 minutes to put the presentation together. Now it probably takes two minutes. I drag and drop my bits in and 95% of it is done.'},
-    {'name': 'Antoine Harvengt', 'role': 'HappyDoc', 'photo': None, 'stars': True,
+    {'name': 'Antoine Harvengt', 'role': 'HappyDoc', 'photo': 'antoine-harvengt.webp', 'stars': True,
      'text': 'I just tried the chatbot with different medical situations. Very good work, the answers are good, the explanations provided are correct and precise.'},
     {'name': 'April Whitson', 'role': 'Leadership coach and author', 'photo': 'april-whitson.webp', 'stars': True,
      'text': 'The app and chatbot is looking great. I had a nice chat with it today and all works very nicely.'},
+    # Added 2 Dec 2026 from the launch checklist (task 6), after the site owner confirmed the clients' approval.
+    {'name': 'Karol Djana', 'role': 'Founder, Silver Arc', 'photo': 'karol-djana.webp', 'stars': True,
+     'text': 'Artur and Artech were amazing to work with. The AI agent they built now automates about 90% of our customer support ..super impressed!'},
+    {'name': 'Talal Abulshamat', 'role': 'Founder, TAS', 'photo': 'talal-abulshamat.webp', 'stars': True,
+     'text': 'They seamlessly built our HIPAA-compliant EHR integration, configured our AWS with HIPAA architecture, created a vector based on our docs, and created a medical document pipeline. Highly responsive, on time, and very satisfied!'},
+    {'name': 'Nicolas Løkken', 'role': 'Founder, Nystrom Digital', 'photo': 'nicolas-lokken.webp', 'stars': True,
+     'text': "Artur's team built our prototype fast, cut maintenance costs by 80%, and gave us great go-to-market tips. We'll definitely work with them in the future."},
 ]
 
 def review(i, r):
@@ -275,7 +282,7 @@ def review(i, r):
     if r['photo']:
         photo = img('assets/img/reviews/' + r['photo'], 160, 160, 'review__photo', '')
     else:
-        photo = f'<span class="review__photo" aria-hidden="true">{escape("".join(w[0] for w in r["name"].split()[:2]))}</span>'
+        photo = f'<span class="review__photo" aria-hidden="true">{escape("".join(w[0] for w in r["name"].split()[:2]).upper())}</span>'
     role = f'''
                     <p class="review__role"{o("div.client-position_text") if k else ""}>{escape(r["role"])}</p>''' if r['role'] else ''
     # Under the role, not beside it: next to the photo and name there is no room for a third column.
