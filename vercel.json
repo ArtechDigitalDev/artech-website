@@ -7,121 +7,351 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    {"source": "/projects", "destination": "/#Projects", "statusCode": 301},
-    {"source": "/blog/10-ways-ai-chatbots-are-transforming-customer-service-in-2025", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/10-ways-ai-chatbots-are-transforming-customer-service-in-2025", "permanent": false},
-    {"source": "/blog/5-ai-cost-optimization-strategies-for-businesses", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/5-ai-cost-optimization-strategies-for-businesses", "permanent": false},
-    {"source": "/blog/5-ai-personalization-strategies-for-revenue-growth", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/5-ai-personalization-strategies-for-revenue-growth", "permanent": false},
-    {"source": "/blog/5-real-estate-ai-tools-that-boost-property-management", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/5-real-estate-ai-tools-that-boost-property-management", "permanent": false},
-    {"source": "/blog/5-steps-for-building-an-ai-implementation-roadmap", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/5-steps-for-building-an-ai-implementation-roadmap", "permanent": false},
-    {"source": "/blog/5-steps-to-build-feedback-loops-for-ai-models", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/5-steps-to-build-feedback-loops-for-ai-models", "permanent": false},
-    {"source": "/blog/5-steps-to-integrate-ai-agents-with-legacy-systems", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/5-steps-to-integrate-ai-agents-with-legacy-systems", "permanent": false},
-    {"source": "/blog/advances-in-self-supervised-nlp-algorithms", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/advances-in-self-supervised-nlp-algorithms", "permanent": false},
-    {"source": "/blog/ai-change-management-case-studies", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-change-management-case-studies", "permanent": false},
-    {"source": "/blog/ai-credit-scoring-in-fintech-success-stories", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-credit-scoring-in-fintech-success-stories", "permanent": false},
-    {"source": "/blog/ai-cross-selling-success-case-studies", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-cross-selling-success-case-studies", "permanent": false},
-    {"source": "/blog/ai-driven-revenue-growth-hospitality-insights", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-driven-revenue-growth-hospitality-insights", "permanent": false},
-    {"source": "/blog/ai-implementation-cost-estimator-tool", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-implementation-cost-estimator-tool", "permanent": false},
-    {"source": "/blog/ai-in-fraud-detection-case-study-insights", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-in-fraud-detection-case-study-insights", "permanent": false},
-    {"source": "/blog/ai-in-last-mile-delivery-7-customer-benefits", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-in-last-mile-delivery-7-customer-benefits", "permanent": false},
-    {"source": "/blog/ai-in-mobile-banking-case-studies", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-in-mobile-banking-case-studies", "permanent": false},
-    {"source": "/blog/ai-in-mobile-banking-real-time-recommendations", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-in-mobile-banking-real-time-recommendations", "permanent": false},
-    {"source": "/blog/ai-in-order-picking-case-studies", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-in-order-picking-case-studies", "permanent": false},
-    {"source": "/blog/ai-integration-checklist-8-steps-for-successful-implementation", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-integration-checklist-8-steps-for-successful-implementation", "permanent": false},
-    {"source": "/blog/ai-integration-complexity-checker", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-integration-complexity-checker", "permanent": false},
-    {"source": "/blog/ai-integration-cost-calculator-for-budgeting", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-integration-cost-calculator-for-budgeting", "permanent": false},
-    {"source": "/blog/ai-model-comparison-tool-for-smart-choices", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-model-comparison-tool-for-smart-choices", "permanent": false},
-    {"source": "/blog/ai-powered-compliance-case-studies-in-finance", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-powered-compliance-case-studies-in-finance", "permanent": false},
-    {"source": "/blog/ai-powered-story-apps-case-studies", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-powered-story-apps-case-studies", "permanent": false},
-    {"source": "/blog/ai-resource-allocation-vs-traditional-methods", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-resource-allocation-vs-traditional-methods", "permanent": false},
-    {"source": "/blog/ai-revenue-growth-lessons-case-studies", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-revenue-growth-lessons-case-studies", "permanent": false},
-    {"source": "/blog/ai-roi-calculator-smart-investments", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-roi-calculator-smart-investments", "permanent": false},
-    {"source": "/blog/ai-security-standards-global-organizations", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-security-standards-global-organizations", "permanent": false},
-    {"source": "/blog/ai-solution-comparison-tool", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-solution-comparison-tool", "permanent": false},
-    {"source": "/blog/ai-tech-stack-key-components-explained", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-tech-stack-key-components-explained", "permanent": false},
-    {"source": "/blog/ai-transforms-business-decision-making", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-transforms-business-decision-making", "permanent": false},
-    {"source": "/blog/ai-use-case-finder-business", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-use-case-finder-business", "permanent": false},
-    {"source": "/blog/ai-use-case-generator-for-your-business", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-use-case-generator-for-your-business", "permanent": false},
-    {"source": "/blog/ai-vs-manual-processes-roi-comparison", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-vs-manual-processes-roi-comparison", "permanent": false},
-    {"source": "/blog/ai-writing-tools-for-saas-blogs-success-stories", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ai-writing-tools-for-saas-blogs-success-stories", "permanent": false},
-    {"source": "/blog/api-gateway-security-for-multi-tenant-ai-systems", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/api-gateway-security-for-multi-tenant-ai-systems", "permanent": false},
-    {"source": "/blog/benchmark-ai-adoption-industry-standards", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/benchmark-ai-adoption-industry-standards", "permanent": false},
-    {"source": "/blog/best-ai-observability-tools", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/best-ai-observability-tools", "permanent": false},
-    {"source": "/blog/best-practices-ai-ready-data-infrastructure", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/best-practices-ai-ready-data-infrastructure", "permanent": false},
-    {"source": "/blog/best-practices-for-gpu-and-tpu-allocation-monitoring", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/best-practices-for-gpu-and-tpu-allocation-monitoring", "permanent": false},
-    {"source": "/blog/best-practices-for-privacy-in-rag-chatbots", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/best-practices-for-privacy-in-rag-chatbots", "permanent": false},
-    {"source": "/blog/building-trust-in-ai-security-systems", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/building-trust-in-ai-security-systems", "permanent": false},
-    {"source": "/blog/case-study-ai-voice-search-retail-apps", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/case-study-ai-voice-search-retail-apps", "permanent": false},
-    {"source": "/blog/case-study-scaling-edge-ai-in-iot-systems", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/case-study-scaling-edge-ai-in-iot-systems", "permanent": false},
-    {"source": "/blog/chatbot-script-builder-for-seamless-talks", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/chatbot-script-builder-for-seamless-talks", "permanent": false},
-    {"source": "/blog/checklist-for-reducing-ai-bias", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/checklist-for-reducing-ai-bias", "permanent": false},
-    {"source": "/blog/cloud-ai-cost-optimization-best-practices", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/cloud-ai-cost-optimization-best-practices", "permanent": false},
-    {"source": "/blog/cloud-vs-on-premises-ai-agent-deployment", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/cloud-vs-on-premises-ai-agent-deployment", "permanent": false},
-    {"source": "/blog/common-ai-integration-questions-expert-answers", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/common-ai-integration-questions-expert-answers", "permanent": false},
-    {"source": "/blog/common-pitfalls-in-rag-fine-tuning-and-how-to-avoid-them", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/common-pitfalls-in-rag-fine-tuning-and-how-to-avoid-them", "permanent": false},
-    {"source": "/blog/complete-guide-llms-rag-agentic-ai", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/complete-guide-llms-rag-agentic-ai", "permanent": false},
-    {"source": "/blog/computer-vision-in-healthcare-6-practical-applications", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/computer-vision-in-healthcare-6-practical-applications", "permanent": false},
-    {"source": "/blog/cross-functional-teams-for-ai-success", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/cross-functional-teams-for-ai-success", "permanent": false},
-    {"source": "/blog/cross-platform-ai-agent-deployment-step-by-step-guide", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/cross-platform-ai-agent-deployment-step-by-step-guide", "permanent": false},
-    {"source": "/blog/custom-ai-vs-off-the-shelf-solutions-a-cost-comparison", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/custom-ai-vs-off-the-shelf-solutions-a-cost-comparison", "permanent": false},
-    {"source": "/blog/customer-engagement-metrics-for-chatbot-roi", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/customer-engagement-metrics-for-chatbot-roi", "permanent": false},
-    {"source": "/blog/customer-onboarding-roi-ai-metrics-explained", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/customer-onboarding-roi-ai-metrics-explained", "permanent": false},
-    {"source": "/blog/decentralized-ai-governance-role-of-consensus-algorithms", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/decentralized-ai-governance-role-of-consensus-algorithms", "permanent": false},
-    {"source": "/blog/developing-custom-ai-voice-shopping-assistants", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/developing-custom-ai-voice-shopping-assistants", "permanent": false},
-    {"source": "/blog/dynamic-workload-distribution-with-predictive-analytics", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/dynamic-workload-distribution-with-predictive-analytics", "permanent": false},
-    {"source": "/blog/edge-ai-compliance-key-regulations-to-know", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/edge-ai-compliance-key-regulations-to-know", "permanent": false},
-    {"source": "/blog/edge-ai-monitoring-platforms-comparison-2025", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/edge-ai-monitoring-platforms-comparison-2025", "permanent": false},
-    {"source": "/blog/edge-ai-vs-cloud-ai-key-differences", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/edge-ai-vs-cloud-ai-key-differences", "permanent": false},
-    {"source": "/blog/edge-ai-vs-cloud-ai-quality-inspection", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/edge-ai-vs-cloud-ai-quality-inspection", "permanent": false},
-    {"source": "/blog/edge-ai-vs-cloud-ai-resource-constraints-compared", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/edge-ai-vs-cloud-ai-resource-constraints-compared", "permanent": false},
-    {"source": "/blog/energy-efficient-gpu-vs-tpu-allocation", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/energy-efficient-gpu-vs-tpu-allocation", "permanent": false},
-    {"source": "/blog/generative-ai-social-media-marketing", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/generative-ai-social-media-marketing", "permanent": false},
-    {"source": "/blog/gpu-acceleration-reduces-ai-latency", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/gpu-acceleration-reduces-ai-latency", "permanent": false},
-    {"source": "/blog/high-availability-ai-key-design-principles", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/high-availability-ai-key-design-principles", "permanent": false},
-    {"source": "/blog/how-ai-automates-task-scheduling-for-businesses", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-ai-automates-task-scheduling-for-businesses", "permanent": false},
-    {"source": "/blog/how-ai-breaks-down-silos-in-enterprises", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-ai-breaks-down-silos-in-enterprises", "permanent": false},
-    {"source": "/blog/how-ai-improves-resource-allocation-in-business", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-ai-improves-resource-allocation-in-business", "permanent": false},
-    {"source": "/blog/how-edge-ai-detects-fraud-in-real-time", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-edge-ai-detects-fraud-in-real-time", "permanent": false},
-    {"source": "/blog/how-load-balancing-improves-ai-system-performance", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-load-balancing-improves-ai-system-performance", "permanent": false},
-    {"source": "/blog/how-predictive-analytics-automates-workflows", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-predictive-analytics-automates-workflows", "permanent": false},
-    {"source": "/blog/how-rag-chatbots-improve-workflow-automation", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-rag-chatbots-improve-workflow-automation", "permanent": false},
-    {"source": "/blog/how-to-add-bias-detection-to-ai-pipelines", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-add-bias-detection-to-ai-pipelines", "permanent": false},
-    {"source": "/blog/how-to-align-ai-strategy-with-business-goals", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-align-ai-strategy-with-business-goals", "permanent": false},
-    {"source": "/blog/how-to-audit-llms-for-cultural-bias", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-audit-llms-for-cultural-bias", "permanent": false},
-    {"source": "/blog/how-to-choose-the-right-ai-solution-for-your-business", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-choose-the-right-ai-solution-for-your-business", "permanent": false},
-    {"source": "/blog/how-to-debug-ai-agents-across-platforms", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-debug-ai-agents-across-platforms", "permanent": false},
-    {"source": "/blog/how-to-define-ai-kpis-for-your-business", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-define-ai-kpis-for-your-business", "permanent": false},
-    {"source": "/blog/how-to-manage-user-adoption-during-ai-integration", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-manage-user-adoption-during-ai-integration", "permanent": false},
-    {"source": "/blog/how-to-measure-ai-roi-in-manufacturing", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-measure-ai-roi-in-manufacturing", "permanent": false},
-    {"source": "/blog/how-to-optimize-llm-response-times", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-optimize-llm-response-times", "permanent": false},
-    {"source": "/blog/how-to-reduce-ai-energy-costs-with-model-optimization", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-reduce-ai-energy-costs-with-model-optimization", "permanent": false},
-    {"source": "/blog/how-to-scale-ai-agents-across-platforms", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-scale-ai-agents-across-platforms", "permanent": false},
-    {"source": "/blog/how-to-train-ai-models-for-non-discrimination", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/how-to-train-ai-models-for-non-discrimination", "permanent": false},
-    {"source": "/blog/integrate-generative-ai-apis-into-your-app", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/integrate-generative-ai-apis-into-your-app", "permanent": false},
-    {"source": "/blog/llm-fine-tuning-guide-from-basics-to-advanced-techniques", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/llm-fine-tuning-guide-from-basics-to-advanced-techniques", "permanent": false},
-    {"source": "/blog/llm-resource-monitoring-tools-comparison", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/llm-resource-monitoring-tools-comparison", "permanent": false},
-    {"source": "/blog/media-localization-with-ai-industry-trends-2025", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/media-localization-with-ai-industry-trends-2025", "permanent": false},
-    {"source": "/blog/monitoring-latency-in-rag-systems", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/monitoring-latency-in-rag-systems", "permanent": false},
-    {"source": "/blog/peft-vs-full-fine-tuning-key-limitations-compared", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/peft-vs-full-fine-tuning-key-limitations-compared", "permanent": false},
-    {"source": "/blog/peft-vs-qlora-faster-fine-tuning-methods", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/peft-vs-qlora-faster-fine-tuning-methods", "permanent": false},
-    {"source": "/blog/predictive-analytics-training-industry-case-studies", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/predictive-analytics-training-industry-case-studies", "permanent": false},
-    {"source": "/blog/predictive-maintenance-with-edge-ai-key-benefits", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/predictive-maintenance-with-edge-ai-key-benefits", "permanent": false},
-    {"source": "/blog/prefix-tuning-vs-soft-prompting-key-differences", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/prefix-tuning-vs-soft-prompting-key-differences", "permanent": false},
-    {"source": "/blog/rag-systems-for-fraud-detection-in-finance", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/rag-systems-for-fraud-detection-in-finance", "permanent": false},
-    {"source": "/blog/real-time-route-optimization-with-ai", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/real-time-route-optimization-with-ai", "permanent": false},
-    {"source": "/blog/reward-ai-driven-innovations-work", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/reward-ai-driven-innovations-work", "permanent": false},
-    {"source": "/blog/roi-of-ai-measuring-success-in-business-applications", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/roi-of-ai-measuring-success-in-business-applications", "permanent": false},
-    {"source": "/blog/soft-prompting-in-peft-key-insights", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/soft-prompting-in-peft-key-insights", "permanent": false},
-    {"source": "/blog/strategies-to-prevent-model-drift-in-ai-systems", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/strategies-to-prevent-model-drift-in-ai-systems", "permanent": false},
-    {"source": "/blog/top-7-ai-solutions-for-law-firm-automation", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/top-7-ai-solutions-for-law-firm-automation", "permanent": false},
-    {"source": "/blog/top-7-fairness-metrics-in-machine-learning", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/top-7-fairness-metrics-in-machine-learning", "permanent": false},
-    {"source": "/blog/top-metrics-for-evaluating-peft-methods", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/top-metrics-for-evaluating-peft-methods", "permanent": false},
-    {"source": "/blog/top-questions-to-ask-before-ai-integration", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/top-questions-to-ask-before-ai-integration", "permanent": false},
-    {"source": "/blog/ultimate-guide-scaling-conversational-ai-performance", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ultimate-guide-scaling-conversational-ai-performance", "permanent": false},
-    {"source": "/blog/ultimate-guide-to-benchmarking-rag-systems-mfn0f", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ultimate-guide-to-benchmarking-rag-systems-mfn0f", "permanent": false},
-    {"source": "/blog/ultimate-guide-to-dataset-bias-in-machine-learning", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ultimate-guide-to-dataset-bias-in-machine-learning", "permanent": false},
-    {"source": "/blog/ultimate-guide-to-debugging-ai-training-failures", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ultimate-guide-to-debugging-ai-training-failures", "permanent": false},
-    {"source": "/blog/ultimate-guide-to-feature-scaling-in-ml", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ultimate-guide-to-feature-scaling-in-ml", "permanent": false},
-    {"source": "/blog/ultimate-guide-to-open-source-ai-orchestration", "missing": [{"type": "host", "value": "(www\\.)?artech-digital\\.com"}], "destination": "https://www.artech-digital.com/blog/ultimate-guide-to-open-source-ai-orchestration", "permanent": false}
+    {
+      "source": "/projects",
+      "destination": "/#Projects",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/reward-ai-driven-innovations-work",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-security-standards-global-organizations",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/edge-ai-vs-cloud-ai-quality-inspection",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/case-study-ai-voice-search-retail-apps",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/high-availability-ai-key-design-principles",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/best-practices-ai-ready-data-infrastructure",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-integration-complexity-checker",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/llm-resource-monitoring-tools-comparison",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/gpu-acceleration-reduces-ai-latency",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-transforms-business-decision-making",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ultimate-guide-to-debugging-ai-training-failures",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-solution-comparison-tool",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-use-case-finder-business",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-roi-calculator-smart-investments",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/generative-ai-social-media-marketing",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-implementation-cost-estimator-tool",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/best-ai-observability-tools",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/benchmark-ai-adoption-industry-standards",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ultimate-guide-scaling-conversational-ai-performance",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-integration-cost-calculator-for-budgeting",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-model-comparison-tool-for-smart-choices",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/chatbot-script-builder-for-seamless-talks",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-use-case-generator-for-your-business",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-debug-ai-agents-across-platforms",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/complete-guide-llms-rag-agentic-ai",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/integrate-generative-ai-apis-into-your-app",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-cross-selling-success-case-studies",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-scale-ai-agents-across-platforms",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-in-mobile-banking-case-studies",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/api-gateway-security-for-multi-tenant-ai-systems",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/decentralized-ai-governance-role-of-consensus-algorithms",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/case-study-scaling-edge-ai-in-iot-systems",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-in-last-mile-delivery-7-customer-benefits",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-add-bias-detection-to-ai-pipelines",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-rag-chatbots-improve-workflow-automation",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/building-trust-in-ai-security-systems",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/advances-in-self-supervised-nlp-algorithms",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-questions-to-ask-before-ai-integration",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-manage-user-adoption-during-ai-integration",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-ai-automates-task-scheduling-for-businesses",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/cross-functional-teams-for-ai-success",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-ai-breaks-down-silos-in-enterprises",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/cloud-ai-cost-optimization-best-practices",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/dynamic-workload-distribution-with-predictive-analytics",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/media-localization-with-ai-industry-trends-2025",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/predictive-maintenance-with-edge-ai-key-benefits",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/best-practices-for-gpu-and-tpu-allocation-monitoring",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-train-ai-models-for-non-discrimination",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-in-fraud-detection-case-study-insights",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-powered-compliance-case-studies-in-finance",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ultimate-guide-to-dataset-bias-in-machine-learning",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/5-steps-to-integrate-ai-agents-with-legacy-systems",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-define-ai-kpis-for-your-business",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-measure-ai-roi-in-manufacturing",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/common-ai-integration-questions-expert-answers",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/edge-ai-vs-cloud-ai-key-differences",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/5-steps-for-building-an-ai-implementation-roadmap",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-resource-allocation-vs-traditional-methods",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-align-ai-strategy-with-business-goals",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-ai-improves-resource-allocation-in-business",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-7-ai-solutions-for-law-firm-automation",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/computer-vision-in-healthcare-6-practical-applications",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/roi-of-ai-measuring-success-in-business-applications",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/5-real-estate-ai-tools-that-boost-property-management",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/10-ways-ai-chatbots-are-transforming-customer-service-in-2025",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-integration-checklist-8-steps-for-successful-implementation",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-choose-the-right-ai-solution-for-your-business",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/custom-ai-vs-off-the-shelf-solutions-a-cost-comparison",
+      "destination": "/blog",
+      "statusCode": 301
+    }
   ],
   "headers": [
     {
