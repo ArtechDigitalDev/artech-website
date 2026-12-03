@@ -186,7 +186,11 @@
     refresh();
     requestAnimationFrame(function () { track.style.transitionDuration = ''; });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-slider]'), createSlider);
+  /* A slider with no slides (e.g. no blog posts yet) is skipped, so the rest of the page still works */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-slider]'), function (root) {
+    var track = root.querySelector('[data-slider-track]');
+    if (track && track.children.length) createSlider(root);
+  });
 
   /* 3. Calendly ---------------------------------------------------------- */
   var calendar = document.querySelector('[data-calendly]');

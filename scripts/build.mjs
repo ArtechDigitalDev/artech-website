@@ -34,8 +34,9 @@ const PUBLIC = fromRoot(args.public || 'public');
 const OUT = fromRoot(args.out || 'dist');
 const STATIC = ['index.html', 'css', 'js', 'assets'];          // the hand-built home page
 
-// Production: Vercel's production build, or Cloudflare Pages building the main branch.
-const production = process.env.VERCEL_ENV === 'production' || process.env.CF_PAGES_BRANCH === 'main';
+// Production: Vercel's production build, or Cloudflare (Pages or Workers Builds) building the main branch.
+const production = process.env.VERCEL_ENV === 'production' || process.env.CF_PAGES_BRANCH === 'main'
+  || process.env.WORKERS_CI_BRANCH === 'main';
 const includeDrafts = Boolean(args.drafts || process.env.BLOG_DRAFTS === '1') && !production;
 
 // Old article addresses that redirect to the old site are listed in vercel.json; a new post may not reuse one.
@@ -102,7 +103,7 @@ write('sitemap.xml', sitemap(posts, projects, [...industryUrls(industries), ...p
 // Every crawler may read every page (search engines and AI assistants alike), and is told where the sitemap is.
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 write('blog/rss.xml', rss(posts));
-// Cloudflare Pages takes redirects and headers from these two files (made from vercel.json). Vercel uses
+// Cloudflare (Pages, or a Worker serving static files) takes redirects and headers from these two files (made from vercel.json). Vercel uses
 // vercel.json itself and would only serve them as plain files, so they are left out there.
 if (!process.env.VERCEL) {
   const cloudflare = cloudflareFiles(vercel, SITE_URL);

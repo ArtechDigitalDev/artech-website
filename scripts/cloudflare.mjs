@@ -7,11 +7,13 @@
 //   - a redirect is written only while the site is NOT on that domain (on the real domain Vercel skips
 //     it too: the old blog forwards would point back at the same address);
 //   - a header is written for every address while the site is not on that domain, and afterwards only
-//     for the *.pages.dev addresses (so the test copies keep their noindex and the real site does not).
+//     for Cloudflare's test addresses, *.pages.dev and *.workers.dev (so the test copies keep their noindex
+//     and the real site does not).
 
 const CF_LIMIT_STATIC = 2000;    // Cloudflare Pages: at most 2,000 static and 100 dynamic redirects
 const CF_LIMIT_DYNAMIC = 100;
-const PAGES_DEV = ['https://:project.pages.dev/*', 'https://:version.:project.pages.dev/*'];
+// Cloudflare's own test addresses: Pages (pages.dev) and Workers (<worker>.<account>.workers.dev).
+const PAGES_DEV = ['https://:project.pages.dev/*', 'https://:version.:project.pages.dev/*', 'https://:worker.:account.workers.dev/*'];
 
 // "/(.*)" -> "/*", "/assets/fonts/(.*)" -> "/assets/fonts/*", plain paths stay as they are.
 function toPattern(source, where) {

@@ -1,0 +1,15 @@
+// Cloudflare Worker "artech-website": serves the built site (npm run build -> dist/) as static files.
+// Workers Builds runs "npm run build" and then "npx wrangler deploy", which reads this file.
+// Redirects and headers come from dist/_redirects and dist/_headers, which the build writes from vercel.json.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "artech-website",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get the site's own 404 page (dist/404.html) with a 404 status.
+    "not_found_handling": "404-page",
+    // /blog serves blog.html; /blog/ and /blog.html redirect to /blog, as on Vercel.
+    "html_handling": "drop-trailing-slash"
+  }
+}
