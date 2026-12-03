@@ -9,8 +9,14 @@ export const SITE_NAME = 'Artech Digital';
 // Vercel reports the shortest custom domain, which would be the bare artech-digital.com; the old site's
 // address, the one Google has indexed, is www.artech-digital.com, so that one is used.
 const productionHost = (env.VERCEL_PROJECT_PRODUCTION_URL || '').replace(/^artech-digital\.com$/, 'www.artech-digital.com');
+// Cloudflare Pages only reports this build's own address (https://<id>.<project>.pages.dev); without the
+// first part it is the project's steady address. Once the domain is added there, set SITE_URL to
+// https://www.artech-digital.com in the project's settings (Variables and Secrets).
+const cloudflareHost = (/^https:\/\/[^./]+\.([^./]+\.pages\.dev)\/?$/.exec(env.CF_PAGES_URL || '') || [])[1];
 export const SITE_URL = (env.SITE_URL
-  || (productionHost ? `https://${productionHost}` : 'https://artechwebsite.vercel.app')
+  || (productionHost ? `https://${productionHost}` : '')
+  || (cloudflareHost ? `https://${cloudflareHost}` : '')
+  || 'https://artechwebsite.vercel.app'
 ).replace(/\/+$/, '');
 
 export const FOUNDER = {

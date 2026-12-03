@@ -1,7 +1,7 @@
-// Builds the deployable site into dist/. Vercel runs this ("npm run build") on every push.
+// Builds the deployable site into dist/. Vercel or Cloudflare Pages runs this ("npm run build") on every push.
 //
 //   npm run build             the live site: draft posts are left out
-//   npm run build:drafts      also builds draft posts, for checking them locally (never on Vercel production)
+//   npm run build:drafts      also builds draft posts, for checking them locally (never on a production build)
 //
 // Steps: copy the static home page files, copy public/ (blog and case study images) on top, then write the
 // blog pages, the case study pages (content/projects), the industry pages (content/industries), the 404 page,
@@ -11,6 +11,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_URL } from './blog/config.mjs';
+import { cloudflareFiles } from './cloudflare.mjs';
 import { loadPosts } from './blog/posts.mjs';
 import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts, withHomeSeo } from './blog/pages.mjs';
 import { loadProjects } from './projects/projects.mjs';
@@ -33,7 +34,8 @@ const PUBLIC = fromRoot(args.public || 'public');
 const OUT = fromRoot(args.out || 'dist');
 const STATIC = ['index.html', 'css', 'js', 'assets'];          // the hand-built home page
 
-const production = process.env.VERCEL_ENV === 'production';
+// Production: Vercel's production build, or Cloudflare Pages building the main branch.
+const production = process.env.VERCEL_ENV === 'production' || process.env.CF_PAGES_BRANCH === 'main';
 const includeDrafts = Boolean(args.drafts || process.env.BLOG_DRAFTS === '1') && !production;
 
 // Old article addresses that redirect to the old site are listed in vercel.json; a new post may not reuse one.
@@ -100,6 +102,14 @@ write('sitemap.xml', sitemap(posts, projects, [...industryUrls(industries), ...p
 // Every crawler may read every page (search engines and AI assistants alike), and is told where the sitemap is.
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 write('blog/rss.xml', rss(posts));
+// Cloudflare Pages takes redirects and headers from these two files (made from vercel.json). Vercel uses
+// vercel.json itself and would only serve them as plain files, so they are left out there.
+if (!process.env.VERCEL) {
+  const cloudflare = cloudflareFiles(vercel, SITE_URL);
+  write('_redirects', cloudflare.redirects);
+  write('_headers', cloudflare.headers);
+  for (const w of cloudflare.warnings) console.warn(`warning  ${w}`);
+}
 
 const skipped = includeDrafts ? 0 : drafts;
 console.log(`Built ${posts.length} post${posts.length === 1 ? '' : 's'}${includeDrafts && drafts ? ` (including ${drafts} draft${drafts === 1 ? '' : 's'})` : ''}`
