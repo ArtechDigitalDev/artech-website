@@ -19,7 +19,7 @@ ShiftRX recognized the ongoing challenge faced by healthcare professionals in ma
 
 ## Solution
 
-The goal was to streamline shift visibility, planning, and real-time updates—giving users greater autonomy and clarity over their work hours.
+The goal was to streamline shift visibility, planning, and real-time updates - giving users greater autonomy and clarity over their work hours.
 
 ## Results
 

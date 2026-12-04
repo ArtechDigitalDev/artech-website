@@ -1,4 +1,4 @@
-/* Artech Digital — blog pages. Plain JavaScript, no libraries.
+/* Artech Digital - blog pages. Plain JavaScript, no libraries.
    1. "Load more posts" on /blog (every post is already in the page; this only reveals them)
    2. "Copy link" on post pages */
 (function () {

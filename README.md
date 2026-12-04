@@ -1,4 +1,4 @@
-# Artech Digital — home page replica and blog
+# Artech Digital - home page replica and blog
 
 A hand-written copy of the home page of https://www.artech-digital.com/, built on 26 Nov 2026 from the capture in `../site-research`. Plain HTML, CSS and JavaScript: no Webflow, jQuery, Swiper or any other library.
 

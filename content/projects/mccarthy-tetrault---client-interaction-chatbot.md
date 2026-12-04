@@ -16,7 +16,7 @@ images:
 ---
 ## Client and the Problem
 
-ailawyer.pro, a digital legal services platform, set out to democratize access to legal assistance by making it faster, cheaper, and more convenient for individuals and small businesses. Traditional legal services are often perceived as expensive, complex, and time-consuming—even for routine tasks like reviewing contracts or generating legal documents.
+ailawyer.pro, a digital legal services platform, set out to democratize access to legal assistance by making it faster, cheaper, and more convenient for individuals and small businesses. Traditional legal services are often perceived as expensive, complex, and time-consuming - even for routine tasks like reviewing contracts or generating legal documents.
 
 ## Solution
 
@@ -24,7 +24,7 @@ The core challenge was creating an AI solution that could deliver accurate and p
 
 ## Results
 
-We built an AI-powered legal platform leveraging GPT technology, tailored to meet everyday legal needs efficiently. The system enables users to interact in natural language, receive immediate responses, and complete legal tasks within minutes—without needing a lawyer on call.
+We built an AI-powered legal platform leveraging GPT technology, tailored to meet everyday legal needs efficiently. The system enables users to interact in natural language, receive immediate responses, and complete legal tasks within minutes - without needing a lawyer on call.
 
 A few of the key features include:
 

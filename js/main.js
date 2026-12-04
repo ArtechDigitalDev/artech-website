@@ -1,4 +1,4 @@
-/* Artech Digital — home page behaviour. Plain JavaScript, no libraries.
+/* Artech Digital - home page behaviour. Plain JavaScript, no libraries.
    1. Menu drop-down (tablet and phone)
    2. Sliders (projects, reviews, latest posts)
    3. Calendly booking widget, loaded only when the visitor gets near it
@@ -54,8 +54,8 @@
   /* 2. Sliders ----------------------------------------------------------
      Markup: [data-slider="cards|reviews"] wraps a [data-slider-viewport], its
      [data-slider-track] and the [data-slider-prev] / [data-slider-next] buttons.
-       cards   — slides keep their own width, the arrows move one slide
-       reviews — three per view (two on tablets, one on phones), the arrows move a full view,
+       cards - slides keep their own width, the arrows move one slide
+       reviews - three per view (two on tablets, one on phones), the arrows move a full view,
                  and the track takes the height of the tallest visible review */
   function createSlider(root) {
     var kind = root.getAttribute('data-slider');

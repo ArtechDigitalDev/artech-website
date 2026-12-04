@@ -119,10 +119,10 @@ Every pairing passes WCAG AA, and all but Text 3 pass AAA.
 | Header and nav | Amber badge colour | Badge amber → token; menu panel on surface + line (≤991px) | Layout, links, "Contact" pill |
 | Hero | Blue gradient button | Primary button lime, secondary outline | Title Case headline, product window |
 | Track record (stats) | "01 / shipped", `#01` counters | Label "Track record"; radius .5rem | Stat strip, logo carousel |
-| Logos | — | "Trusted by" line to Text 3, small | Order (newest first) |
+| Logos | - | "Trusted by" line to Text 3, small | Order (newest first) |
 | Who we work with | "02 / audience" | Label "Who we work with" | Strip |
 | Services | ALL-CAPS heading, orange subtitle, dotted cards, purple icon circles, olive glow | Shared header ("Services" / "What we build" / intro); one flat strip; lime line icons in tiles; 3 → 2 → 1 columns | Six services and copy |
-| Case studies | — | Label "Case studies"; cards on surface, radius .5rem | Three cards, "All case studies" link |
+| Case studies | - | Label "Case studies"; cards on surface, radius .5rem | Three cards, "All case studies" link |
 | Team | "04 / team", "case 01:" labels | Label "The team" | Strip and photos |
 | How we work | "05 / pipeline", `[01]` brackets | Label "How we work"; numbers lime `01`–`05` | Five stages, outcomes, banner |
 | Comparison | "06 / comparison", code column names | Plain names: Freelancer, In-house hire, Artech Digital (first header visually hidden) | Table and rows |

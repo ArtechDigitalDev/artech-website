@@ -16,7 +16,7 @@ images:
 ---
 ## Client and the Problem
 
-Cerascreen, a leading health diagnostics platform, provides at-home test kits for users to monitor and improve their health. However, integrating these physical test kits with a seamless digital experience posed challenges—particularly around secure data handling, test result delivery, and user trust.
+Cerascreen, a leading health diagnostics platform, provides at-home test kits for users to monitor and improve their health. However, integrating these physical test kits with a seamless digital experience posed challenges - particularly around secure data handling, test result delivery, and user trust.
 
 ## Solution
 

@@ -140,8 +140,8 @@ SERVICE_TEXT = {
     'Technical Partner for Founders': "Every technical question handled, from your domain to your marketing team's requests. No CTO needed.",
 }
 PROJECT_TEXT = {
-    'Touchbase AI - AI Follow-Up Automation SaaS': 'Our own AI follow-up SaaS. Since we moved our sales onto it, we close 50% more deals — every lead gets a personalized email/SMS cadence, with zero manual sequencing.',
-    'Home Show AI - AI Listing Agent and Chatbot': 'AI listing assistant that builds a full product listing from a photo or video — cutting listing creation time by 90% for Home Show marketplace sellers.',
+    'Touchbase AI - AI Follow-Up Automation SaaS': 'Our own AI follow-up SaaS. Since we moved our sales onto it, we close 50% more deals - every lead gets a personalized email/SMS cadence, with zero manual sequencing.',
+    'Home Show AI - AI Listing Agent and Chatbot': 'AI listing assistant that builds a full product listing from a photo or video - cutting listing creation time by 90% for Home Show marketplace sellers.',
 }
 assert set(SERVICE_TEXT) <= {s['title'] for s in data['services']} and set(PROJECT_TEXT) <= {p['title'] for p in data['projects']}
 for s in data['services']:
@@ -161,13 +161,13 @@ AUDIENCE_KICKER = 'Who we work with'
 AUDIENCE_TITLE = 'Built for three kinds of teams'
 AUDIENCE = [
     # title, text, link text, link
-    ('Founders with a validated idea and no CTO', 'You know the problem and the customer. We become your product, design and engineering team — and tell you plainly what to build first and what to skip.', 'Start with a Blueprint Sprint', '#Contact'),
-    ('SaaS companies adding AI to an existing product', 'You have users and a roadmap. We ship the AI feature — assistant, RAG, document automation — inside your stack, without rebuilding what already works.', 'See AI product work', '/projects'),
+    ('Founders with a validated idea and no CTO', 'You know the problem and the customer. We become your product, design and engineering team - and tell you plainly what to build first and what to skip.', 'Start with a Blueprint Sprint', '#Contact'),
+    ('SaaS companies adding AI to an existing product', 'You have users and a roadmap. We ship the AI feature - assistant, RAG, document automation - inside your stack, without rebuilding what already works.', 'See AI product work', '/projects'),
     ('Operations-heavy businesses drowning in manual work', 'Intake, quoting, bidding, follow-ups, reports. We turn repeated human work into agents and internal tools your team actually uses.', 'See automation work', '/projects'),
 ]
 PROCESS_KICKER = 'How we work'
 PROCESS_TITLE = 'We don’t stop at “it works.” We stay until it sells and raises.'
-PROCESS_INTRO = 'Most agencies hand over code and leave. We stay through the stages where products actually die — finding fit, getting to market and getting funded.'
+PROCESS_INTRO = 'Most agencies hand over code and leave. We stay through the stages where products actually die - finding fit, getting to market and getting funded.'
 PROCESS = [
     # when, title, text, outcome, highlighted (the stages under the Ongoing Partnership)
     ('Weeks 1–2', 'Blueprint', 'Business and product requirements, clickable prototype, architecture and budget.', 'a plan you can fund', False),
@@ -176,7 +176,7 @@ PROCESS = [
     ('In parallel', 'Go-to-market', 'Positioning and pricing, channel tests, landing pages, outbound and paid campaigns, first 100 customers.', 'a repeatable channel', True),
     ('When ready', 'Fundraising support', 'Pitch deck and data room, technical due-diligence answers, metrics narrative and investor intros from our network.', 'a round you can close', True),
 ]
-PROCESS_BANNER = 'Stages 03–05 run under the Ongoing Partnership — from $3,000 / mo, with the same team that built the product.'
+PROCESS_BANNER = 'Stages 03–05 run under the Ongoing Partnership - from $3,000 / mo, with the same team that built the product.'
 PROCESS_BUTTON = 'Talk about the full journey'
 
 # Comparison table ("Why not just hire a freelancer?"): added 4 Dec 2026 from a reference the user supplied,
@@ -192,7 +192,7 @@ IVY_SVG = '<svg class="ivy" viewBox="0 0 400 360" aria-hidden="true" focusable="
 
 COMPARE_COLS = ('What you compare', 'Freelancer', 'In-house hire', 'Artech Digital')
 COMPARE = [
-    ('Who you get', 'One generalist', 'One senior engineer, 3–6 months to hire', 'PM, architect, ML engineer, designer, BA — from day one'),
+    ('Who you get', 'One generalist', 'One senior engineer, 3–6 months to hire', 'PM, architect, ML engineer, designer, BA - from day one'),
     ('Time to production', 'Depends on availability', 'Hiring + ramp-up first', 'Typically ~2 months (see case studies)'),
     ('Scope & price', 'Hourly, open-ended', 'Salary + equity + overhead', 'Fixed scope, fixed price per phase'),
     ('If someone leaves', 'Project stalls', 'Knowledge walks out', 'Team continuity, documented handoff'),
@@ -215,7 +215,7 @@ TEAM_ROLE = {
     'Mos R': 'Full Stack AI Engineer',
 }
 TEAM_KICKER = 'The team'
-TEAM_INTRO = 'Every project gets a PM, a solutions architect and an ML engineer by name — the same people from the first call to handoff.'
+TEAM_INTRO = 'Every project gets a PM, a solutions architect and an ML engineer by name - the same people from the first call to handoff.'
 # Order on the page: left to right in one row (four per row on tablets, two on phones), as in the reference.
 TEAM_ORDER = ['Artur A', 'Dmitry K', 'Dmitry S', 'Mosh H', 'Mos R', 'Kristina D', 'Dmytro Z', 'Tony B']
 members = {}
@@ -361,12 +361,12 @@ CONTACT_EMAIL = 'artur@artech-digital.com'
 CALL_KICKER = 'Strategy call'
 CALL_TITLE = 'What you get from 30 minutes with us'
 CALL_STEPS = [
-    'We map your problem to what AI can and cannot do today — including “you don’t need AI for this”.',
+    'We map your problem to what AI can and cannot do today - including “you don’t need AI for this”.',
     'You get a rough architecture and a realistic budget range on the call.',
     'Within 48 hours you receive a written summary with a recommended next step.',
 ]
 CALL_NOTE = 'No slides, no pressure. If we’re not the right partner, we’ll say so and point you somewhere better.'
-CALL_HOST_ROLE = 'Founder & Managing Director — you’ll talk to him, not a sales rep'
+CALL_HOST_ROLE = 'Founder & Managing Director - you’ll talk to him, not a sales rep'
 
 # Free tools under the booking calendar, after the user's reference design (2026-12-04): three cards, each
 # opening a small form whose results update as you type (js/tools.js). Every money figure is build hours
@@ -910,7 +910,7 @@ html = f'''<!DOCTYPE html>
       <div class="site-footer__columns"{o("div.container-main.footer")}>
         <div class="site-footer__about"{o("div.content-column_footer")}>
           <div class="site-footer__brand"><a class="site-footer__brand-link" href="/" aria-label="Artech Digital, home"{o("a.brand-logo.w-inline-block")}>{img(ui["logo"][0], ui["logo"][1], ui["logo"][2], "site-footer__logo", key="img.footer_logo")}</a></div>
-          <p class="site-footer__line site-footer__tagline"{o("a.subscribe_link.w-inline-block")}>Artech Digital — Your Technical Partner From Idea to Launch</p>
+          <p class="site-footer__line site-footer__tagline"{o("a.subscribe_link.w-inline-block")}>Artech Digital - Your Technical Partner From Idea to Launch</p>
           <p class="site-footer__line"><a class="site-footer__email" href="mailto:artur@artech-digital.com">artur@artech-digital.com</a></p>
           <address class="site-footer__line">2900 W Anderson Lane<br>Ste C 200 PMB 1063<br>Austin, TX 78757<br>United States</address>
         </div>

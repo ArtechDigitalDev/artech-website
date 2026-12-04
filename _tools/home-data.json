@@ -58,7 +58,7 @@
   {
    "icon": "https://cdn.prod.website-files.com/662900dde231ae49b618dda8/6877a4cd2575a1d3b0e23f59_Group 1261153439.svg",
    "title": "MVP Design & Development",
-   "text": "Ready to build? We design and ship your web app, mobile app, SaaS, or AI tool — focused on the features that matter first."
+   "text": "Ready to build? We design and ship your web app, mobile app, SaaS, or AI tool - focused on the features that matter first."
   },
   {
    "icon": "https://cdn.prod.website-files.com/662900dde231ae49b618dda8/6877b0ddd123d0607d6be3ec_Group 1261153441.svg",
@@ -87,7 +87,7 @@
    "href": "/projects/follow-up-agent",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/69d66b3ba4edd377809d8047_Website - GIg 29 (2).jpg",
    "title": "Touchbase AI - AI Follow-Up Automation SaaS",
-   "text": "A VA-operated, three-flow sales follow-up automation system with AI-personalized multi-touch email/SMS cadences, automatic stop rules, and full pipeline logging — eliminating lead drop-off at every stage.",
+   "text": "A VA-operated, three-flow sales follow-up automation system with AI-personalized multi-touch email/SMS cadences, automatic stop rules, and full pipeline logging - eliminating lead drop-off at every stage.",
    "cat": "SaaS",
    "time": "1 min read"
   },
@@ -111,7 +111,7 @@
    "href": "/projects/intake-agent--medical-paperwork-automation",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/69d66b6217bba4970dd2587d_Website - GIg 31 (1).jpg",
    "title": "MediFlow AI - AI Intake Medical Paperwork Automation SaaS",
-   "text": "A HIPAA-ready AI intake assistant that replaces manual clinic paperwork with a 5–8 minute guided chat flow — delivering structured patient summaries to staff before the first appointment.",
+   "text": "A HIPAA-ready AI intake assistant that replaces manual clinic paperwork with a 5–8 minute guided chat flow - delivering structured patient summaries to staff before the first appointment.",
    "cat": "SaaS",
    "time": "1 min read"
   },
@@ -167,7 +167,7 @@
    "href": "/projects/sovereign-memory-stack",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/69d65974ffd4c78843cd8dd0_Website - GIg 28 (2).jpg",
    "title": "Sovereign Memory Stack- AI companion system",
-   "text": "A fully self-hosted AI companion system with persistent memory, voice interaction, and zero cloud dependencies — built for complete data sovereignty and long-term identity continuity.",
+   "text": "A fully self-hosted AI companion system with persistent memory, voice interaction, and zero cloud dependencies - built for complete data sovereignty and long-term identity continuity.",
    "cat": "SaaS",
    "time": "1 min read"
   },
@@ -231,7 +231,7 @@
    "href": "/projects/ingredientai---smart-ingredients-ai-platform-saas",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/69d7c4431d99dd23892e22c3_Website - GIg 35.jpg",
    "title": "IngredientAI - Smart Ingredients AI Platform SaaS",
-   "text": "An internal AI-powered ingredient intelligence platform for the flavor and fragrance industry — unifying 30,000+ ingredients, supplier data, and quotation management into a single chat-driven hub to eliminate lost same-day quote revenue.",
+   "text": "An internal AI-powered ingredient intelligence platform for the flavor and fragrance industry - unifying 30,000+ ingredients, supplier data, and quotation management into a single chat-driven hub to eliminate lost same-day quote revenue.",
    "cat": "SaaS",
    "time": "1 min read"
   },
@@ -239,7 +239,7 @@
    "href": "/projects/vr-pathways---ai-emergency-training-saas-platform",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/69d7bb650fd6980a059b1951_Website - GIg 32.jpg",
    "title": "VR Pathways - AI Emergency Training SaaS Platform",
-   "text": "An AI-powered 911 dispatcher training simulator that exposes operators to 200+ realistic emergency call scenarios — with diverse accents, emotional states, and difficulty levels — through voice-driven roleplay and real-time performance tracking.",
+   "text": "An AI-powered 911 dispatcher training simulator that exposes operators to 200+ realistic emergency call scenarios - with diverse accents, emotional states, and difficulty levels - through voice-driven roleplay and real-time performance tracking.",
    "cat": "SaaS",
    "time": "5 min read"
   },
@@ -247,7 +247,7 @@
    "href": "/projects/cj-analytics-suite---interview-survey-analytics-platform",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/69d7be704e7b141bd7f7c23a_Website - GIg 33.jpg",
    "title": "CJ Analytics Suite - Interview & Survey Analytics Platform",
-   "text": "An AI-powered qualitative research platform that transcribes interviews, generates personas and journey maps, and delivers visually rich insight reports — turning raw stakeholder feedback into actionable recommendations.",
+   "text": "An AI-powered qualitative research platform that transcribes interviews, generates personas and journey maps, and delivers visually rich insight reports - turning raw stakeholder feedback into actionable recommendations.",
    "cat": "SaaS",
    "time": "1 min read"
   },
@@ -255,7 +255,7 @@
    "href": "/projects/therapypath-ai---neurodiverse-childrens-therapy-saas-platform",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/69d7bfa59846041c0db7090f_Website - GIg 34.jpg",
    "title": "TherapyPath AI - Neurodiverse Children's Therapy SaaS Platform",
-   "text": "A GDPR-compliant AI platform that generates personalized daily therapy plans for neurodiverse children — bridging the gap between clinic appointments by uniting parents, teachers, and therapists in one collaborative care loop.",
+   "text": "A GDPR-compliant AI platform that generates personalized daily therapy plans for neurodiverse children - bridging the gap between clinic appointments by uniting parents, teachers, and therapists in one collaborative care loop.",
    "cat": "SaaS",
    "time": "1 min read"
   }
@@ -277,7 +277,7 @@
    "href": "/blog/edge-ai-vs-cloud-ai-quality-inspection",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/695bf25081668ce3d11b6f43_695b5ba912e0ddc1250ca61b-1767597560873 (1).png",
    "title": "Edge AI vs. Cloud AI for Quality Inspection",
-   "text": "Compare Edge and Cloud AI for manufacturing quality inspection — latency, cost, scalability, security, and when a hybrid approach is best."
+   "text": "Compare Edge and Cloud AI for manufacturing quality inspection - latency, cost, scalability, security, and when a hybrid approach is best."
   },
   {
    "href": "/blog/case-study-ai-voice-search-retail-apps",
@@ -301,7 +301,7 @@
    "href": "/blog/ai-revenue-growth-lessons-case-studies",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/695bf02d7bd25d9b8765dac4_695b5ab912e0ddc1250ca5f0-1767597579421.png",
    "title": "AI Revenue Growth: Lessons from Case Studies",
-   "text": "Case studies show AI boosts revenue by improving sales, forecasting, personalization, and efficiency — and how to scale pilots into governed, profitable programs"
+   "text": "Case studies show AI boosts revenue by improving sales, forecasting, personalization, and efficiency - and how to scale pilots into governed, profitable programs"
   },
   {
    "href": "/blog/ai-integration-complexity-checker",
@@ -313,7 +313,7 @@
    "href": "/blog/llm-resource-monitoring-tools-comparison",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/6942b568f40a7e01a0c3d12f_6941e75489a9fb16dc707261-1765930289420.png",
    "title": "LLM Resource Monitoring Tools: Comparison",
-   "text": "Compare six LLM monitoring tools—features, metrics, pricing, and best-use cases—to pick the right mix for performance, cost, and integrations."
+   "text": "Compare six LLM monitoring tools - features, metrics, pricing, and best-use cases - to pick the right mix for performance, cost, and integrations."
   },
   {
    "href": "/blog/gpu-acceleration-reduces-ai-latency",
@@ -331,7 +331,7 @@
    "href": "/blog/ultimate-guide-to-debugging-ai-training-failures",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/6942b041e96c3389b4088b86_6941e66589a9fb16dc706eb5-1765953484381.png",
    "title": "Ultimate Guide to Debugging AI Training Failures",
-   "text": "Practical step-by-step guide to diagnose and fix AI training failures — data quality, model design, hyperparameters, gradient analysis, and experiment tracking."
+   "text": "Practical step-by-step guide to diagnose and fix AI training failures - data quality, model design, hyperparameters, gradient analysis, and experiment tracking."
   },
   {
    "href": "/blog/ai-solution-comparison-tool",
@@ -343,7 +343,7 @@
    "href": "/blog/ai-use-case-finder-business",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/6942ae7f6e76a34f9fd1f03e_693a0c9bdf12e5e3fea7c54a-1765412065175.png",
    "title": "AI Use Case Finder for Your Business",
-   "text": "Struggling to apply AI in your business? Use our AI Use Case Finder to uncover tailored AI solutions for your industry challenges—try it now!"
+   "text": "Struggling to apply AI in your business? Use our AI Use Case Finder to uncover tailored AI solutions for your industry challenges - try it now!"
   },
   {
    "href": "/blog/ai-roi-calculator-smart-investments",
@@ -355,7 +355,7 @@
    "href": "/blog/generative-ai-social-media-marketing",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/6942ac33e617981079e0bb80_6941e66489a9fb16dc706eb3-1765928741764.png",
    "title": "Generative AI in Social Media Marketing",
-   "text": "Generative AI automates social content creation, personalization, community management, and campaign optimization—plus ethical and integration considerations."
+   "text": "Generative AI automates social content creation, personalization, community management, and campaign optimization - plus ethical and integration considerations."
   },
   {
    "href": "/blog/cross-platform-ai-agent-deployment-step-by-step-guide",
@@ -397,7 +397,7 @@
    "href": "/blog/ai-integration-cost-calculator-for-budgeting",
    "img": "https://cdn.prod.website-files.com/662900dee231ae49b618de19/690b53d956983ae942f4dcc7_690a55c677138b8e9cf77137-1762285094446.png",
    "title": "AI Integration Cost Calculator for Budgeting",
-   "text": "Estimate the cost of integrating AI into your business with our free calculator. Get a detailed breakdown in minutes—try it now!"
+   "text": "Estimate the cost of integrating AI into your business with our free calculator. Get a detailed breakdown in minutes - try it now!"
   },
   {
    "href": "/blog/ai-model-comparison-tool-for-smart-choices",

@@ -5,7 +5,7 @@ slug: intake-agent--medical-paperwork-automation
 moved: true
 order: 14
 category: 'SaaS'
-summary: 'A HIPAA-ready AI intake assistant that replaces manual clinic paperwork with a 5–8 minute guided chat flow — delivering structured patient summaries to staff before the first appointment.'
+summary: 'A HIPAA-ready AI intake assistant that replaces manual clinic paperwork with a 5–8 minute guided chat flow - delivering structured patient summaries to staff before the first appointment.'
 cover: /assets/img/projects/intake-agent--medical-paperwork-automation.webp
 coverAlt: 'Cover image of the project MediFlow AI - AI Intake Medical Paperwork Automation SaaS'
 date: 2026-04-06
@@ -19,15 +19,15 @@ images:
 ---
 ## Client & The Problem
 
-Mental health clinics in the US were losing patients to slow, manual intake processes. Staff spent excessive time on repetitive data entry, incomplete forms, and follow-ups — while patients dropped off due to long, confusing intake experiences. There was no structured way to capture and deliver intake data before the first appointment.
+Mental health clinics in the US were losing patients to slow, manual intake processes. Staff spent excessive time on repetitive data entry, incomplete forms, and follow-ups - while patients dropped off due to long, confusing intake experiences. There was no structured way to capture and deliver intake data before the first appointment.
 
 ## Solution
 
-We built an AI-powered conversational intake and pre-screening assistant embedded directly into clinic websites via iframe or secure link. The chat-based assistant guides patients through a ≤13-question flow (5–8 minutes), handles light branching logic, and generates a structured administrative summary for clinic staff. No clinical decisions — purely intake automation. Clinics receive summaries via a secure dashboard and email notifications.
+We built an AI-powered conversational intake and pre-screening assistant embedded directly into clinic websites via iframe or secure link. The chat-based assistant guides patients through a ≤13-question flow (5–8 minutes), handles light branching logic, and generates a structured administrative summary for clinic staff. No clinical decisions - purely intake automation. Clinics receive summaries via a secure dashboard and email notifications.
 
 ## Results
 
-The MVP targets ≥40% reduction in manual intake handling, ≥20% improvement in intake completion rate, and at least 1 paid pilot within the first launch phase. Designed for HIPAA-ready compliance, \<3s page load, and \<2s intake response time — with a calm, mobile-friendly UI built to reduce patient drop-off and anxiety.
+The MVP targets ≥40% reduction in manual intake handling, ≥20% improvement in intake completion rate, and at least 1 paid pilot within the first launch phase. Designed for HIPAA-ready compliance, \<3s page load, and \<2s intake response time - with a calm, mobile-friendly UI built to reduce patient drop-off and anxiety.
 
 ## Timeline
 

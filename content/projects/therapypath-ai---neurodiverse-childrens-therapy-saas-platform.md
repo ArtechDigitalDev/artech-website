@@ -5,7 +5,7 @@ slug: therapypath-ai---neurodiverse-childrens-therapy-saas-platform
 moved: true
 order: 34
 category: 'SaaS'
-summary: 'A GDPR-compliant AI platform that generates personalized daily therapy plans for neurodiverse children — bridging the gap between clinic appointments by uniting parents, teachers, and therapists in one collaborative care loop.'
+summary: 'A GDPR-compliant AI platform that generates personalized daily therapy plans for neurodiverse children - bridging the gap between clinic appointments by uniting parents, teachers, and therapists in one collaborative care loop.'
 cover: /assets/img/projects/therapypath-ai---neurodiverse-childrens-therapy-saas-platform.webp
 coverAlt: 'Cover image of the project TherapyPath AI - Neurodiverse Children''s Therapy SaaS Platform'
 date: 2026-04-09
@@ -15,11 +15,11 @@ images:
 ---
 ## Client & The Problem
 
-Families of neurodiverse children face a critical gap between sporadic therapy appointments and the daily consistency children need to progress. Parents lacked structured guidance for home-based therapy, while therapists, teachers, and carers had no shared space to coordinate care — leaving children without a continuous, adaptive support system.
+Families of neurodiverse children face a critical gap between sporadic therapy appointments and the daily consistency children need to progress. Parents lacked structured guidance for home-based therapy, while therapists, teachers, and carers had no shared space to coordinate care - leaving children without a continuous, adaptive support system.
 
 ## **Solution**
 
-We built an AI-driven therapeutic planning platform that generates personalized daily speech and occupational therapy plans based on multi-stakeholder input. Parents, teachers, SLTs, OTs, and behavioral specialists each contribute through role-specific input forms and document uploads. The AI synthesizes all inputs into a daily routine-integrated plan — adjustable in real time based on the child's health or mood. A chatbot interface guides daily interactions, generates communication diary entries, and supports plan revisions on the fly. Child profiles store assessments, routines, and event calendars, with controlled sharing across stakeholders.
+We built an AI-driven therapeutic planning platform that generates personalized daily speech and occupational therapy plans based on multi-stakeholder input. Parents, teachers, SLTs, OTs, and behavioral specialists each contribute through role-specific input forms and document uploads. The AI synthesizes all inputs into a daily routine-integrated plan - adjustable in real time based on the child's health or mood. A chatbot interface guides daily interactions, generates communication diary entries, and supports plan revisions on the fly. Child profiles store assessments, routines, and event calendars, with controlled sharing across stakeholders.
 
 **Results**
 

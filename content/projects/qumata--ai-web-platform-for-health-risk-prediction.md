@@ -16,15 +16,15 @@ images:
 ---
 ## Client and the Problem
 
-Qumata, a health-tech company, set out to revolutionize the insurance and healthcare industries by making health risk assessments faster and more data-driven. Traditional underwriting and risk evaluation processes relied heavily on lengthy medical questionnaires and physical checkups—slowing down approvals and limiting scalability.
+Qumata, a health-tech company, set out to revolutionize the insurance and healthcare industries by making health risk assessments faster and more data-driven. Traditional underwriting and risk evaluation processes relied heavily on lengthy medical questionnaires and physical checkups - slowing down approvals and limiting scalability.
 
 ## Solution
 
-Qumata needed a solution that could analyze vast datasets, extract meaningful health insights, and generate accurate risk profiles in real time—all while ensuring compliance and data privacy.
+Qumata needed a solution that could analyze vast datasets, extract meaningful health insights, and generate accurate risk profiles in real time - all while ensuring compliance and data privacy.
 
 ## Results
 
-Qumata is an AI-powered web platform that predicts health risks using non-invasive digital data. It processes large-scale user data and applies machine learning to evaluate health conditions with a high degree of accuracy—helping insurers and healthcare providers make faster, more informed decisions.
+Qumata is an AI-powered web platform that predicts health risks using non-invasive digital data. It processes large-scale user data and applies machine learning to evaluate health conditions with a high degree of accuracy - helping insurers and healthcare providers make faster, more informed decisions.
 
 A few of the key features include:
 

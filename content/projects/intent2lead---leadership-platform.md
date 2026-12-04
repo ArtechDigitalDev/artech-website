@@ -19,7 +19,7 @@ images:
 ---
 ## Client & The Problem
 
-The client wanted to build a web-based leadership development platform that helps managers translate learning into action. Leaders were struggling with generic training content, no follow-through mechanism, and coaches had zero visibility into user progress — creating a clear gap between knowing and doing.
+The client wanted to build a web-based leadership development platform that helps managers translate learning into action. Leaders were struggling with generic training content, no follow-through mechanism, and coaches had zero visibility into user progress - creating a clear gap between knowing and doing.
 
 ## **Solution**
 

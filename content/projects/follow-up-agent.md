@@ -5,7 +5,7 @@ slug: follow-up-agent
 moved: true
 order: 11
 category: 'SaaS'
-summary: 'Our own AI follow-up SaaS. Since we moved our sales onto it, we close 50% more deals — every lead gets a personalized email/SMS cadence, with zero manual sequencing.'
+summary: 'Our own AI follow-up SaaS. Since we moved our sales onto it, we close 50% more deals - every lead gets a personalized email/SMS cadence, with zero manual sequencing.'
 cover: /assets/img/projects/follow-up-agent.webp
 coverAlt: 'Cover image of the project Touchbase AI - AI Follow-Up Automation SaaS'
 date: 2026-04-06
@@ -28,7 +28,7 @@ We built a VA-operated follow-up automation system with three distinct flows tri
 
 **50% more deals closed** since Artech Digital moved its own sales follow-up onto Touchbase AI.
 
-Full follow-up coverage across all three pipeline stages with zero manual sequencing. Consistent cadence execution, structured logging per touch (channel, template, reply status, next date), and clear stop rules eliminate drop-offs. Sequences are auto-personalized per lead using Fathom transcripts + ChatGPT — reducing VA prep time per lead significantly.
+Full follow-up coverage across all three pipeline stages with zero manual sequencing. Consistent cadence execution, structured logging per touch (channel, template, reply status, next date), and clear stop rules eliminate drop-offs. Sequences are auto-personalized per lead using Fathom transcripts + ChatGPT - reducing VA prep time per lead significantly.
 
 ## Timeline
 

@@ -20,7 +20,7 @@ ailawyer.pro, a digital legal services platform, set out to bridge the gap betwe
 
 ## Solution
 
-The challenge was to deliver reliable, personalized legal assistance without human intervention—while maintaining the trust, clarity, and precision expected in legal matters.
+The challenge was to deliver reliable, personalized legal assistance without human intervention - while maintaining the trust, clarity, and precision expected in legal matters.
 
 ## Results
 
@@ -31,7 +31,7 @@ A few of the key features include:
 - **Contract Reviews** – Analyze and summarize legal documents to highlight key clauses and risks.
 - **Document Generation** – Auto-generate legal forms, agreements, and letters customized to user inputs.
 - **Personalized Legal Insights** – Provide guidance tailored to the user’s context using GPT's natural language understanding.
-- **Conversational Interface** – Users interact with the platform as they would with a human lawyer—through a smart, intuitive chat interface.
+- **Conversational Interface** – Users interact with the platform as they would with a human lawyer - through a smart, intuitive chat interface.
 - **Scalable & Secure** – Designed to handle high volumes of users with strict data privacy safeguards.
 
 ## Timeframe
