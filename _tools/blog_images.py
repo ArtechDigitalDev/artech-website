@@ -11,6 +11,13 @@ TARGETS = {
     'the-cheapest-way-to-validate-a-saas-cover.png': 'the-cheapest-way-to-validate-a-saas',
     'we-left-aws-infrastructure-bill-dropped-95-cover.png': 'we-left-aws-infrastructure-bill-dropped-95',
     'five-steps-from-idea-to-mvp.png': '50k-mistake-building-the-full-product',
+    'before-you-spend-a-dollar-on-development-cover.png': 'before-you-spend-a-dollar-on-development',
+    'ai-made-demos-cheap-not-production-cover.png': 'ai-made-demos-cheap-not-production',
+    'i-talked-to-20-founders-in-6-months-cover.png': 'i-talked-to-20-founders-in-6-months',
+    # the images of the LinkedIn posts themselves (1080 x 1350), saved by hand into blog-images-png
+    'five-questions-before-you-build.png': 'before-you-spend-a-dollar-on-development',
+    'four-things-a-demo-does-not-show.png': 'ai-made-demos-cheap-not-production',
+    'five-signs-you-are-not-ready-to-build.png': 'i-talked-to-20-founders-in-6-months',
 }
 for name, slug in TARGETS.items():
     os.makedirs(f'{DEST}/{slug}', exist_ok=True)

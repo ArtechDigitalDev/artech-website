@@ -17,6 +17,9 @@ const COVERS = [
   ['cheap-agencies-arent-cheap', 'Cheap agencies aren’t cheap. You just pay later.'],
   ['the-cheapest-way-to-validate-a-saas', 'The cheapest way to validate a SaaS? Don’t build one.'],
   ['we-left-aws-infrastructure-bill-dropped-95', 'We left AWS. Our infrastructure bill dropped 95%.'],
+  ['before-you-spend-a-dollar-on-development', 'Before you spend a dollar on development, answer these 5 questions.'],
+  ['ai-made-demos-cheap-not-production', 'AI made demos cheap. It did not make production cheap.'],
+  ['i-talked-to-20-founders-in-6-months', 'I talked to 20 founders in 6 months.'],
 ];
 
 const base = `
