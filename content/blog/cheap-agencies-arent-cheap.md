@@ -22,6 +22,19 @@ The problem is that everyone started coding before anyone agreed on what they we
 
 ![Infographic: skipping discovery means paying twice; the fix is to write it down, draw wireframes, let an architect estimate, then build once](/assets/img/blog/cheap-agencies-arent-cheap/skip-discovery-and-pay-twice.webp "Skip discovery and you pay twice. Three steps before the build prevent it.")
 
+> **In the graphic:** Cheap agencies aren't cheap. You just pay later. With interest.
+>
+> Skip discovery: build → broken product → rebuild → pay twice.
+>
+> The fix is simple:
+>
+> 1. **Write everything down.** A business analyst puts the whole product on paper. If it's not written, it doesn't exist.
+> 2. **Draw it before you build.** UX turns it into wireframes. Change a screen in 5 minutes, not 3 weeks.
+> 3. **Let an architect do the math.** System design, database schema, hour estimates. Not a sales pitch, an engineering number.
+> 4. **Then build, once.** No surprises. No rebuild. Budget holds.
+>
+> Discovery feels slow. Skipping it is slower.
+
 This is what discovery is for. It's simple:
 1. Write everything down first.
 A business analyst sits with you and puts the whole product on paper: every feature, every requirement, every user flow.

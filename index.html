@@ -8,6 +8,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
+  <script src="js/tools.js" defer></script>
 </head>
 <body>
 
@@ -36,20 +37,28 @@
       <section class="hero" id="AI-Solutions">
         <div class="hero__inner">
           <div class="hero__copy">
-            <h1 class="hero__title">You Know Your Industry. We Build Your AI Product.</h1>
+            <h1 class="hero__title">You Know Your Industry. We Build Your AI Product.<span class="hero__cursor" aria-hidden="true"></span></h1>
             <p class="hero__lead">For non-technical founders. We turn your expertise into a working product, with a first version in front of real users in 8 weeks.</p>
             <div class="hero__actions">
               <a class="button" href="#Contact">Book a Strategy Call</a>
+              <a class="button button--ghost" href="#Process">See how we work</a>
             </div>
+            <p class="hero__note">A 30-minute call. You leave with a clear next step and a rough budget.</p>
           </div>
-          <div class="hero__media">
-            <img class="hero__image" src="assets/img/hero.avif" width="1512" height="784" alt="">
-          </div>
-        </div>
-        <div class="hero__scroll">
-          <a class="circle-link" href="#Benefits" aria-label="Scroll to the next section"><img class="circle-link__icon" src="assets/img/icons/arrow-down.svg" width="8" height="15" alt=""></a>
+          <figure class="hero__media">
+            <a class="hero__window" href="/projects/intake-agent--medical-paperwork-automation" aria-label="MediFlow AI, read the case study">
+              <span class="hero__chrome" aria-hidden="true"><span class="hero__dots"><i></i><i></i><i></i></span><span class="hero__address">MediFlow AI dashboard</span><span class="hero__open">Case study</span></span>
+              <img class="hero__shot" src="assets/img/projects/intake-agent--medical-paperwork-automation/mediflow-ai-dashboard.webp" width="1065" height="618" alt="MediFlow AI dashboard with intake totals and recent patient submissions">
+            </a>
+            <figcaption class="hero__facts">
+              <dl class="hero__fact"><dt>Client</dt><dd>MediFlow AI</dd></dl>
+              <dl class="hero__fact"><dt>Compliance</dt><dd>HIPAA-ready</dd></dl>
+              <dl class="hero__fact"><dt>Kickoff to production</dt><dd>About 2 months</dd></dl>
+            </figcaption>
+          </figure>
         </div>
         <div class="hero__backdrop" aria-hidden="true">
+          <span class="hero__grid"></span>
           <span class="glow glow--hero-1"></span>
           <span class="glow glow--hero-2"></span>
           <span class="glow glow--hero-3"></span>
@@ -60,29 +69,35 @@
       </section>
 
       <section class="stats" id="Benefits">
-        <div class="stats__panel">
-          <div class="stat">
-            <img class="stat__icon" src="assets/img/icons/stat-industries.svg" width="39" height="39" alt="">
-            <div class="stat__text">
-              <p class="stat__value"><span>8</span> <span>weeks</span></p>
-              <p class="stat__label">To a first working version</p>
+        <div class="proof">
+          <div class="split-head">
+            <div>
+              <p class="split-head__kicker">Track record</p>
+              <h2 class="split-head__title">Shipped, not slides</h2>
             </div>
+            <a class="split-head__link split-head__link--mono" href="#Projects">Every number below comes from a case study<span aria-hidden="true"> &rarr;</span></a>
           </div>
-          <span class="stats__divider"></span>
-          <div class="stat">
-            <img class="stat__icon" src="assets/img/icons/stat-startups.svg" width="40" height="40" alt="">
-            <div class="stat__text">
-              <p class="stat__value"><span>50</span><span>+</span></p>
-              <p class="stat__label">Startups launched</p>
-            </div>
-          </div>
-          <span class="stats__divider"></span>
-          <div class="stat">
-            <img class="stat__icon" src="assets/img/icons/stat-users.svg" width="38" height="38" alt="">
-            <div class="stat__text">
-              <p class="stat__value"><span>10,000</span><span>+</span></p>
-              <p class="stat__label">Active users across our clients</p>
-            </div>
+          <div class="proof__grid">
+          <a class="proof__item" href="/projects/intake-agent--medical-paperwork-automation">
+            <p class="proof__value">~2 mo</p>
+            <p class="proof__text">from kickoff to a finished HIPAA-ready intake assistant</p>
+            <p class="proof__source">MediFlow AI · mental health clinics, US</p>
+          </a>
+          <a class="proof__item" href="/projects/ai-listing-agent-and-chatbot---home-show-ai">
+            <p class="proof__value">560M</p>
+            <p class="proof__text">items in the product database behind an AI listing agent, built in 2.5 months</p>
+            <p class="proof__source">Home Show AI · marketplace</p>
+          </a>
+          <a class="proof__item" href="/projects/ai-procurement-agent">
+            <p class="proof__value">End-to-end</p>
+            <p class="proof__text">government bidding, from SAM.gov discovery to proposal, run by agents and delivered in 2 months</p>
+            <p class="proof__source">BHPE · government contracting</p>
+          </a>
+          <a class="proof__item" href="#Projects">
+            <p class="proof__value">26</p>
+            <p class="proof__text">documented case studies across health, law, SaaS, real estate and more</p>
+            <p class="proof__source">All on this site, with the timeline of each build</p>
+          </a>
           </div>
         </div>
         <div class="brands">
@@ -90,6 +105,11 @@
           <div class="brands__viewport">
             <div class="brands__track">
           <ul class="brands__group">
+            <li class="brands__item"><img class="brands__logo brands__logo--17" src="assets/img/brands/atletico-intelligence.svg" width="212" height="64" alt="Atlético Intelligence"></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--16" src="assets/img/brands/intent2lead.svg" width="367" height="64" alt="Intent2Lead"></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--15" src="assets/img/brands/urbanview.webp" width="548" height="82" alt="UrbanView"></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--14" src="assets/img/brands/uk-credit-insurance-brokers.webp" width="520" height="128" alt="UK Credit Insurance Brokers"></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--13" src="assets/img/brands/nalo.svg" width="310" height="40" alt="NALO"></li>
             <li class="brands__item"><img class="brands__logo brands__logo--1" src="assets/img/brands/accuhealth.avif" width="297" height="45" alt="Accuhealth"></li>
             <li class="brands__item"><img class="brands__logo brands__logo--2" src="assets/img/brands/bevager.avif" width="281" height="141" alt="Bevager"></li>
             <li class="brands__item"><img class="brands__logo brands__logo--3" src="assets/img/brands/luxe-places.avif" width="254" height="54" alt="Luxe Places"></li>
@@ -102,11 +122,13 @@
             <li class="brands__item"><img class="brands__logo brands__logo--10" src="assets/img/brands/client-10.avif" width="200" height="200" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--11" src="assets/img/brands/ice.webp" width="232" height="150" alt="ICE"></li>
             <li class="brands__item"><img class="brands__logo brands__logo--12" src="assets/img/brands/lorenzon.webp" width="350" height="156" alt="Lorenzon"></li>
-            <li class="brands__item"><img class="brands__logo brands__logo--13" src="assets/img/brands/nalo.svg" width="310" height="40" alt="NALO"></li>
-            <li class="brands__item"><img class="brands__logo brands__logo--14" src="assets/img/brands/uk-credit-insurance-brokers.webp" width="520" height="128" alt="UK Credit Insurance Brokers"></li>
-            <li class="brands__item"><img class="brands__logo brands__logo--15" src="assets/img/brands/urbanview.webp" width="548" height="82" alt="UrbanView"></li>
           </ul>
           <ul class="brands__group" aria-hidden="true">
+            <li class="brands__item"><img class="brands__logo brands__logo--17" src="assets/img/brands/atletico-intelligence.svg" width="212" height="64" alt=""></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--16" src="assets/img/brands/intent2lead.svg" width="367" height="64" alt=""></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--15" src="assets/img/brands/urbanview.webp" width="548" height="82" alt=""></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--14" src="assets/img/brands/uk-credit-insurance-brokers.webp" width="520" height="128" alt=""></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--13" src="assets/img/brands/nalo.svg" width="310" height="40" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--1" src="assets/img/brands/accuhealth.avif" width="297" height="45" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--2" src="assets/img/brands/bevager.avif" width="281" height="141" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--3" src="assets/img/brands/luxe-places.avif" width="254" height="54" alt=""></li>
@@ -119,11 +141,13 @@
             <li class="brands__item"><img class="brands__logo brands__logo--10" src="assets/img/brands/client-10.avif" width="200" height="200" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--11" src="assets/img/brands/ice.webp" width="232" height="150" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--12" src="assets/img/brands/lorenzon.webp" width="350" height="156" alt=""></li>
-            <li class="brands__item"><img class="brands__logo brands__logo--13" src="assets/img/brands/nalo.svg" width="310" height="40" alt=""></li>
-            <li class="brands__item"><img class="brands__logo brands__logo--14" src="assets/img/brands/uk-credit-insurance-brokers.webp" width="520" height="128" alt=""></li>
-            <li class="brands__item"><img class="brands__logo brands__logo--15" src="assets/img/brands/urbanview.webp" width="548" height="82" alt=""></li>
           </ul>
           <ul class="brands__group" aria-hidden="true">
+            <li class="brands__item"><img class="brands__logo brands__logo--17" src="assets/img/brands/atletico-intelligence.svg" width="212" height="64" alt=""></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--16" src="assets/img/brands/intent2lead.svg" width="367" height="64" alt=""></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--15" src="assets/img/brands/urbanview.webp" width="548" height="82" alt=""></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--14" src="assets/img/brands/uk-credit-insurance-brokers.webp" width="520" height="128" alt=""></li>
+            <li class="brands__item"><img class="brands__logo brands__logo--13" src="assets/img/brands/nalo.svg" width="310" height="40" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--1" src="assets/img/brands/accuhealth.avif" width="297" height="45" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--2" src="assets/img/brands/bevager.avif" width="281" height="141" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--3" src="assets/img/brands/luxe-places.avif" width="254" height="54" alt=""></li>
@@ -136,9 +160,6 @@
             <li class="brands__item"><img class="brands__logo brands__logo--10" src="assets/img/brands/client-10.avif" width="200" height="200" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--11" src="assets/img/brands/ice.webp" width="232" height="150" alt=""></li>
             <li class="brands__item"><img class="brands__logo brands__logo--12" src="assets/img/brands/lorenzon.webp" width="350" height="156" alt=""></li>
-            <li class="brands__item"><img class="brands__logo brands__logo--13" src="assets/img/brands/nalo.svg" width="310" height="40" alt=""></li>
-            <li class="brands__item"><img class="brands__logo brands__logo--14" src="assets/img/brands/uk-credit-insurance-brokers.webp" width="520" height="128" alt=""></li>
-            <li class="brands__item"><img class="brands__logo brands__logo--15" src="assets/img/brands/urbanview.webp" width="548" height="82" alt=""></li>
           </ul>
             </div>
           </div>
@@ -148,40 +169,69 @@
 
     </div>
 
+    <section class="audience" id="Audience">
+      <div class="audience__inner">
+        <div class="audience__head">
+          <p class="split-head__kicker">Who we work with</p>
+          <h2 class="split-head__title">Built for three kinds of teams</h2>
+        </div>
+        <ul class="audience__grid">
+            <li class="team-type">
+              <h3 class="team-type__title">Founders with a validated idea and no CTO</h3>
+              <p class="team-type__text">You know the problem and the customer. We become your product, design and engineering team — and tell you plainly what to build first and what to skip.</p>
+              <a class="team-type__link" href="#Contact"><span aria-hidden="true">&rarr; </span>Start with a Blueprint Sprint</a>
+            </li>
+            <li class="team-type">
+              <h3 class="team-type__title">SaaS companies adding AI to an existing product</h3>
+              <p class="team-type__text">You have users and a roadmap. We ship the AI feature — assistant, RAG, document automation — inside your stack, without rebuilding what already works.</p>
+              <a class="team-type__link" href="/projects"><span aria-hidden="true">&rarr; </span>See AI product work</a>
+            </li>
+            <li class="team-type">
+              <h3 class="team-type__title">Operations-heavy businesses drowning in manual work</h3>
+              <p class="team-type__text">Intake, quoting, bidding, follow-ups, reports. We turn repeated human work into agents and internal tools your team actually uses.</p>
+              <a class="team-type__link" href="/projects"><span aria-hidden="true">&rarr; </span>See automation work</a>
+            </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="services" id="Services">
       <div class="services__inner">
-        <header class="section-heading section-heading--raised">
-          <h2 class="section-heading__title section-heading__title--compact">WHAT WE BUILD</h2>
-          <p class="section-heading__sub">EVERYTHING TECHNICAL, FROM IDEA TO PAYING USERS</p>
-        </header>
+        <div class="split-head split-head--intro">
+          <div>
+            <p class="split-head__kicker">Services</p>
+            <h2 class="split-head__title">What we build</h2>
+          </div>
+          <p class="split-head__intro">Everything technical, from idea to paying users.</p>
+        </div>
         <ul class="services__grid">
-          <li class="dot-card service">
-            <img class="service__icon" src="assets/img/icons/service-1.svg" width="61" height="61" alt="">
+          <li class="service">
+            <img class="service__icon" src="assets/img/icons/service-1.svg" width="32" height="32" alt="">
             <h3 class="service__title">Product Discovery &amp; Roadmap</h3>
             <p class="service__text">Your first step. You get requirements, wireframes, architecture and a clear estimate before any development starts.</p>
           </li>
-          <li class="dot-card service">
-            <img class="service__icon" src="assets/img/icons/service-2.svg" width="61" height="61" alt="">
+          <li class="service">
+            <img class="service__icon" src="assets/img/icons/service-2.svg" width="32" height="32" alt="">
             <h3 class="service__title">MVP Design &amp; Development</h3>
             <p class="service__text">We prove the core feature first. Then we build the full product around it.</p>
           </li>
-          <li class="dot-card service">
-            <img class="service__icon" src="assets/img/icons/service-3.svg" width="61" height="61" alt="">
+          <li class="service">
+            <img class="service__icon" src="assets/img/icons/service-3.svg" width="32" height="32" alt="">
             <h3 class="service__title">AI Product Development</h3>
             <p class="service__text">AI that works on your knowledge and your rules. Not a ChatGPT wrapper.</p>
           </li>
-          <li class="dot-card service">
-            <img class="service__icon" src="assets/img/icons/service-4.svg" width="61" height="61" alt="">
+          <li class="service">
+            <img class="service__icon" src="assets/img/icons/service-4.svg" width="32" height="32" alt="">
             <h3 class="service__title">Launch &amp; Growth Support</h3>
             <p class="service__text">Payments, legal pages, analytics and onboarding set up, ready for your first paying users.</p>
           </li>
-          <li class="dot-card service">
-            <img class="service__icon" src="assets/img/icons/service-5.svg" width="61" height="61" alt="">
+          <li class="service">
+            <img class="service__icon" src="assets/img/icons/service-5.svg" width="32" height="32" alt="">
             <h3 class="service__title">Client Portals &amp; Internal Tools</h3>
             <p class="service__text">Hours of manual work replaced by one tool your team uses every day.</p>
           </li>
-          <li class="dot-card service">
-            <img class="service__icon" src="assets/img/icons/service-6.svg" width="61" height="61" alt="">
+          <li class="service">
+            <img class="service__icon" src="assets/img/icons/service-6.svg" width="32" height="32" alt="">
             <h3 class="service__title">Technical Partner for Founders</h3>
             <p class="service__text">Every technical question handled, from your domain to your marketing team&#x27;s requests. No CTO needed.</p>
           </li>
@@ -194,361 +244,119 @@
       </div>
     </section>
 
-    <section class="showcase showcase--projects" id="Projects">
-      <div class="showcase__inner" data-slider="cards">
-        <header class="section-heading">
-          <h2 class="section-heading__title">Projects</h2>
-          <p class="section-heading__sub">Products we built with founders like you</p>
-        </header>
-        <div class="slider" data-slider-viewport>
-          <ul class="slider__track" data-slider-track><!-- native-projects -->
-            <li class="slider__slide">
-              <a class="card" href="/projects/follow-up-agent">
-                <img class="card__image" src="assets/img/projects/follow-up-agent.webp" width="800" height="600" alt="">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">1 min read</span></p>
-                <h3 class="card__title">Touchbase AI - AI Follow-Up Automation SaaS</h3>
-                <p class="card__text">Our own AI follow-up SaaS. Since we moved our sales onto it, we close 50% more deals — every lead gets a personalized email/SMS cadence, with zero manual sequencing.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt=""></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/intent2lead---leadership-platform">
-                <img class="card__image" src="assets/img/projects/intent2lead---leadership-platform.webp" width="800" height="600" alt="">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">1 min read</span></p>
-                <h3 class="card__title">Intent2Lead - AI Leadership SaaS Platform</h3>
-                <p class="card__text">An AI-powered leadership platform that turns manager training into measurable action through personalized micro-lessons, automated accountability loops, and real-time coach visibility.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt=""></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/ai-listing-agent-and-chatbot---home-show-ai">
-                <img class="card__image" src="assets/img/projects/ai-listing-agent-and-chatbot---home-show-ai.webp" width="800" height="600" alt="">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">Home Show AI - AI Listing Agent and Chatbot</h3>
-                <p class="card__text">AI listing assistant that builds a full product listing from a photo or video — cutting listing creation time by 90% for Home Show marketplace sellers.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt=""></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/intake-agent--medical-paperwork-automation">
-                <img class="card__image" src="assets/img/projects/intake-agent--medical-paperwork-automation.webp" width="800" height="600" alt="">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">1 min read</span></p>
-                <h3 class="card__title">MediFlow AI - AI Intake Medical Paperwork Automation SaaS</h3>
-                <p class="card__text">A HIPAA-ready AI intake assistant that replaces manual clinic paperwork with a 5–8 minute guided chat flow — delivering structured patient summaries to staff before the first appointment.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt=""></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/medical-app-ai-chatbot--happy-diab">
-                <img class="card__image" src="assets/img/projects/medical-app-ai-chatbot--happy-diab.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">Medical</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">Happy Diab - Medical AI Chatbot &amp; SaaS Platform</h3>
-                <p class="card__text">AI-powered medical chatbot that helps healthcare professionals get instant, reliable treatment recommendations using trusted medical data sources.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/lead-gen-ai-tracking-app">
-                <img class="card__image" src="assets/img/projects/lead-gen-ai-tracking-app.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">LeadRadar AI - AI Lead Gen Tracking System</h3>
-                <p class="card__text">AI-powered LinkedIn tracking app that helps B2B sales teams identify and act on real-time engagement signals for smarter prospecting.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/ai-threat-assessment-tool---risk-rater">
-                <img class="card__image" src="assets/img/projects/ai-threat-assessment-tool---risk-rater.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">Law</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">Risk Rater - AI Threat Assessment SaaS</h3>
-                <p class="card__text">The AI Threat Assessment Tool is a web-based platform developed to make professional-grade threat assessments accessible to both experts and the general public.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/fine-tuned-llm-for-qatar-court-case-law">
-                <img class="card__image" src="assets/img/projects/fine-tuned-llm-for-qatar-court-case-law.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">Fine-tuned LLM for Qatar Court Case Law</h3>
-                <p class="card__text">Fine-tuned Arabic legal AI assistant trained on Qatari laws, delivering accurate, citation-rich answers for professional legal workflows.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/ai-document-generation-system--advisor-armor">
-                <img class="card__image" src="assets/img/projects/ai-document-generation-system--advisor-armor.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">Advisor Armor - AI Document Generation System</h3>
-                <p class="card__text">AI-driven compliance document generator that automates risk reports and policies for financial firms, slashing turnaround time and manual effort.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/ai-procurement-agent">
-                <img class="card__image" src="assets/img/projects/ai-procurement-agent.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">Law</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">BHPE - AI Procurement Agent System</h3>
-                <p class="card__text">AI-powered procurement agent that automates end-to-end government bidding, boosting daily submissions and scalability with minimal human input.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/sovereign-memory-stack">
-                <img class="card__image" src="assets/img/projects/sovereign-memory-stack.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">1 min read</span></p>
-                <h3 class="card__title">Sovereign Memory Stack- AI companion system</h3>
-                <p class="card__text">A fully self-hosted AI companion system with persistent memory, voice interaction, and zero cloud dependencies — built for complete data sovereignty and long-term identity continuity.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/psychology-today---automation-platform">
-                <img class="card__image" src="assets/img/projects/psychology-today---automation-platform.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">1 min read</span></p>
-                <h3 class="card__title">Psychology Today - AI Automation Application</h3>
-                <p class="card__text">A cloud-hosted Python automation system that keeps 30+ therapist profiles fresh on Psychology Today through AI-rewritten content, human-mimicking behavior, and a no-touch weekly schedule.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/cerascreen---health-diagnostics-platform">
-                <img class="card__image" src="assets/img/projects/cerascreen---health-diagnostics-platform.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">Medical</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">Cerascreen - Health Diagnostics platform</h3>
-                <p class="card__text">Cerascreen is a secure digital health platform that delivers at-home diagnostics with seamless test kit integration and HIPAA-compliant data protection.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/qumata--ai-web-platform-for-health-risk-prediction">
-                <img class="card__image" src="assets/img/projects/qumata--ai-web-platform-for-health-risk-prediction.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">Medical</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">Qumata- AI web platform for health risk prediction</h3>
-                <p class="card__text">Qumata is an AI-driven platform that predicts health risks from user data using scalable machine learning and large-scale data processing.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/shiftrx---medical-shift-optimization-platform">
-                <img class="card__image" src="assets/img/projects/shiftrx---medical-shift-optimization-platform.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">Medical</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">ShiftRX - medical shift optimization platform</h3>
-                <p class="card__text">ShiftRX is a smart shift management app that helps medical professionals efficiently organize, update, and coordinate work schedules.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/healthread---social-network-for-health-interests">
-                <img class="card__image" src="assets/img/projects/healthread---social-network-for-health-interests.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">Medical</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">Healthread - Social network for health interests</h3>
-                <p class="card__text">Healthread is a social network built for sharing personal health experiences and connecting people through common health interests.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/mccarthy-tetrault---client-interaction-chatbot">
-                <img class="card__image" src="assets/img/projects/mccarthy-tetrault---client-interaction-chatbot.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">Law</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">McCarthy Tetrault - Client Interaction Chatbot</h3>
-                <p class="card__text">AI-powered chatbot for McCarthy Tetrault that streamlines client interactions, schedules appointments, and delivers secure, instant legal responses.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/ai-powered-legal-services-platform">
-                <img class="card__image" src="assets/img/projects/ai-powered-legal-services-platform.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">Law</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">AI-powered legal services platform</h3>
-                <p class="card__text">A legal services platform built on GPT. It reviews contracts, drafts legal documents and answers legal questions in a chat, for individuals, startups and small businesses.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/ingredientai---smart-ingredients-ai-platform-saas">
-                <img class="card__image" src="assets/img/projects/ingredientai---smart-ingredients-ai-platform-saas.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">1 min read</span></p>
-                <h3 class="card__title">IngredientAI - Smart Ingredients AI Platform SaaS</h3>
-                <p class="card__text">An internal AI-powered ingredient intelligence platform for the flavor and fragrance industry — unifying 30,000+ ingredients, supplier data, and quotation management into a single chat-driven hub to eliminate lost same-day quote revenue.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/vr-pathways---ai-emergency-training-saas-platform">
-                <img class="card__image" src="assets/img/projects/vr-pathways---ai-emergency-training-saas-platform.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">5 min read</span></p>
-                <h3 class="card__title">VR Pathways - AI Emergency Training SaaS Platform</h3>
-                <p class="card__text">An AI-powered 911 dispatcher training simulator that exposes operators to 200+ realistic emergency call scenarios — with diverse accents, emotional states, and difficulty levels — through voice-driven roleplay and real-time performance tracking.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/cj-analytics-suite---interview-survey-analytics-platform">
-                <img class="card__image" src="assets/img/projects/cj-analytics-suite---interview-survey-analytics-platform.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">1 min read</span></p>
-                <h3 class="card__title">CJ Analytics Suite - Interview &amp; Survey Analytics Platform</h3>
-                <p class="card__text">An AI-powered qualitative research platform that transcribes interviews, generates personas and journey maps, and delivers visually rich insight reports — turning raw stakeholder feedback into actionable recommendations.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-            <li class="slider__slide">
-              <a class="card" href="/projects/therapypath-ai---neurodiverse-childrens-therapy-saas-platform">
-                <img class="card__image" src="assets/img/projects/therapypath-ai---neurodiverse-childrens-therapy-saas-platform.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-                <p class="card__meta"><span class="card__tag">SaaS</span><span class="card__time">1 min read</span></p>
-                <h3 class="card__title">TherapyPath AI - Neurodiverse Children&#x27;s Therapy SaaS Platform</h3>
-                <p class="card__text">A GDPR-compliant AI platform that generates personalized daily therapy plans for neurodiverse children — bridging the gap between clinic appointments by uniting parents, teachers, and therapists in one collaborative care loop.</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="assets/img/icons/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></span>
-              </a>
-            </li>
-          </ul>
+    <section class="cases" id="Projects">
+      <div class="cases__inner">
+        <div class="split-head">
+          <div>
+            <p class="split-head__kicker">Case studies</p>
+            <h2 class="split-head__title">Three of twenty-six</h2>
+          </div>
+          <a class="split-head__link" href="/projects">All case studies</a>
         </div>
-        <div class="slider-nav">
-          <button class="round-button round-button--prev round-button--solid" type="button" data-slider-prev aria-label="Previous projects"></button>
-          <button class="round-button round-button--next round-button--solid" type="button" data-slider-next aria-label="Next projects"></button>
-        </div>
+        <ul class="cases__grid cases__grid--home"><!-- native-projects -->
+        </ul>
       </div>
     </section>
 
     <section class="team">
       <div class="team__inner">
-        <header class="section-heading">
-          <h2 class="section-heading__title">The Team That Builds Your Product</h2>
-        </header>
+        <div class="split-head split-head--intro">
+          <div>
+            <p class="split-head__kicker">The team</p>
+            <h2 class="split-head__title split-head__title--wide">Eight people. No subcontractors, no bench.</h2>
+          </div>
+          <p class="split-head__intro">Every project gets a PM, a solutions architect and an ML engineer by name — the same people from the first call to handoff.</p>
+        </div>
         <ul class="team__grid">
           <li class="member">
-            <div class="member__avatar"><img class="member__photo" src="assets/img/team/artur-a.webp" width="865" height="817" alt=""></div>
-            <div class="member__info">
-              <h3 class="member__name">Artur A</h3>
-              <p class="member__role">Founder and Managing Director</p>
-            </div>
+            <img class="member__photo" src="assets/img/team/artur-a.webp" width="865" height="817" alt="">
+            <h3 class="member__name">Artur A</h3>
+            <p class="member__role">Founder &amp; MD</p>
           </li>
           <li class="member">
-            <div class="member__avatar"><img class="member__photo" src="assets/img/team/dmitry-k.webp" width="865" height="817" alt=""></div>
-            <div class="member__info">
-              <h3 class="member__name">Dmitry K</h3>
-              <p class="member__role">Solutions Architect</p>
-            </div>
+            <img class="member__photo" src="assets/img/team/dmitry-k.webp" width="865" height="817" alt="">
+            <h3 class="member__name">Dmitry K</h3>
+            <p class="member__role">Solutions Architect</p>
           </li>
           <li class="member">
-            <div class="member__avatar"><img class="member__photo" src="assets/img/team/kristina-d.webp" width="865" height="815" alt=""></div>
-            <div class="member__info">
-              <h3 class="member__name">Kristina D</h3>
-              <p class="member__role">Business Analyst</p>
-            </div>
+            <img class="member__photo" src="assets/img/team/dmitry-s.webp" width="865" height="815" alt="">
+            <h3 class="member__name">Dmitry S</h3>
+            <p class="member__role">Lead ML/AI Engineer</p>
           </li>
           <li class="member">
-            <div class="member__avatar"><img class="member__photo" src="assets/img/team/tony-b.webp" width="865" height="815" alt=""></div>
-            <div class="member__info">
-              <h3 class="member__name">Tony B</h3>
-              <p class="member__role">Project Manager</p>
-            </div>
+            <img class="member__photo" src="assets/img/team/mosh-h.webp" width="854" height="817" alt="">
+            <h3 class="member__name">Mosh H</h3>
+            <p class="member__role">Gen AI Engineer</p>
           </li>
           <li class="member">
-            <div class="member__avatar"><img class="member__photo" src="assets/img/team/dmytro-z.webp" width="865" height="815" alt=""></div>
-            <div class="member__info">
-              <h3 class="member__name">Dmytro Z</h3>
-              <p class="member__role">UX/UI</p>
-            </div>
+            <img class="member__photo" src="assets/img/team/mostafizur-rahman.webp" width="865" height="817" alt="">
+            <h3 class="member__name">Mos R</h3>
+            <p class="member__role">Full Stack AI Engineer</p>
           </li>
           <li class="member">
-            <div class="member__avatar"><img class="member__photo" src="assets/img/team/mosh-h.webp" width="854" height="817" alt=""></div>
-            <div class="member__info">
-              <h3 class="member__name">Mosh H</h3>
-              <p class="member__role">FullStack Gen AI Engineer</p>
-            </div>
+            <img class="member__photo" src="assets/img/team/kristina-d.webp" width="865" height="815" alt="">
+            <h3 class="member__name">Kristina D</h3>
+            <p class="member__role">Business Analyst</p>
           </li>
           <li class="member">
-            <div class="member__avatar"><img class="member__photo" src="assets/img/team/dmitry-s.webp" width="865" height="815" alt=""></div>
-            <div class="member__info">
-              <h3 class="member__name">Dmitry S</h3>
-              <p class="member__role">Lead ML/AI Engineer</p>
-            </div>
+            <img class="member__photo" src="assets/img/team/dmytro-z.webp" width="865" height="815" alt="">
+            <h3 class="member__name">Dmytro Z</h3>
+            <p class="member__role">UX/UI</p>
           </li>
           <li class="member">
-            <div class="member__avatar"><img class="member__photo" src="assets/img/team/mostafizur-rahman.webp" width="865" height="817" alt=""></div>
-            <div class="member__info">
-              <h3 class="member__name">Mos R.</h3>
-              <p class="member__role">FullStack Automation Engineer/VA</p>
-            </div>
+            <img class="member__photo" src="assets/img/team/tony-b.webp" width="865" height="815" alt="">
+            <h3 class="member__name">Tony B</h3>
+            <p class="member__role">Project Manager</p>
           </li>
         </ul>
       </div>
       <div class="team__backdrop" aria-hidden="true"><span class="glow glow--team"></span></div>
     </section>
 
-    <section class="process">
+    <section class="process" id="Process">
       <div class="process__inner">
-        <header class="section-heading section-heading--raised">
-          <h2 class="section-heading__title">From Idea to Launch, One Safe Step at a Time</h2>
-          <p class="section-heading__sub section-heading__sub--strong">DISCOVERY. VALIDATION. PILOT. MVP. LAUNCH.</p>
-        </header>
-        <div class="process__flow">
-          <ol class="process__steps">
-            <li class="step">
-              <div class="step__rail" aria-hidden="true"><span class="step__number">1</span><span class="step__line"></span></div>
-              <div class="step__card">
-                <img class="step__icon" src="assets/img/icons/process-discovery.svg" width="61" height="61" alt="">
-                <h3 class="step__title">Discovery</h3>
-                <p class="step__text">We write the requirements, draw the screens and give you a clear estimate.</p>
-                <p class="step__outcome">You get: scope and budget</p>
-              </div>
-            </li>
-            <li class="step">
-              <div class="step__rail" aria-hidden="true"><span class="step__number">2</span><span class="step__line"></span></div>
-              <div class="step__card">
-                <img class="step__icon" src="assets/img/icons/process-validation.svg" width="61" height="61" alt="">
-                <h3 class="step__title">Validation</h3>
-                <p class="step__text">We show the screens to real users before any code is written.</p>
-                <p class="step__outcome">You get: proof people want it</p>
-              </div>
-            </li>
-            <li class="step">
-              <div class="step__rail" aria-hidden="true"><span class="step__number">3</span><span class="step__line"></span></div>
-              <div class="step__card">
-                <img class="step__icon" src="assets/img/icons/process-pilot.svg" width="61" height="61" alt="">
-                <h3 class="step__title">Pilot</h3>
-                <p class="step__text">We prove the core AI works before you fund the full build.</p>
-                <p class="step__outcome">You get: a working core</p>
-              </div>
-            </li>
-            <li class="step">
-              <div class="step__rail" aria-hidden="true"><span class="step__number">4</span><span class="step__line"></span></div>
-              <div class="step__card">
-                <img class="step__icon" src="assets/img/icons/process-mvp.svg" width="61" height="61" alt="">
-                <h3 class="step__title">MVP</h3>
-                <p class="step__text">We build the full product. You get an update every week.</p>
-                <p class="step__outcome">You get: the full product</p>
-              </div>
-            </li>
-            <li class="step step--final">
-              <div class="step__rail" aria-hidden="true"><span class="step__number">5</span><span class="step__line"></span></div>
-              <div class="step__card">
-                <img class="step__icon" src="assets/img/icons/process-launch.svg" width="61" height="61" alt="">
-                <h3 class="step__title">Launch</h3>
-                <p class="step__text">We ship, set up payments and onboarding, and stay for the next iterations.</p>
-                <p class="step__outcome">You get: paying users</p>
-              </div>
-            </li>
-          </ol>
-          <span class="process__stem" aria-hidden="true"></span>
-          <p class="process__pill">After launch, we stay</p>
-          <ul class="process__paths">
-            <li class="path">
-              <img class="step__icon" src="assets/img/icons/process-revenue.svg" width="61" height="61" alt="">
-              <p class="path__tag">Revenue</p>
-              <h3 class="step__title">Go-to-market</h3>
-              <p class="step__text">Messaging, onboarding and outreach to get your first paying users.</p>
-            </li>
-            <li class="path">
-              <img class="step__icon" src="assets/img/icons/process-fundraising.svg" width="61" height="61" alt="">
-              <p class="path__tag">Investment</p>
-              <h3 class="step__title">Fundraising</h3>
-              <p class="step__text">When you raise, we help you show the product: a working demo and materials for investors.</p>
-            </li>
-          </ul>
+        <div class="split-head split-head--intro">
+          <div>
+            <p class="split-head__kicker">How we work</p>
+            <h2 class="split-head__title split-head__title--wide">We don’t stop at “it works.” We stay until it sells and raises.</h2>
+          </div>
+          <p class="split-head__intro">Most agencies hand over code and leave. We stay through the stages where products actually die — finding fit, getting to market and getting funded.</p>
         </div>
-        <div class="process__actions">
-          <a class="button" href="#Contact">Book a Strategy Call</a>
+        <ol class="steps">
+            <li class="step">
+              <p class="step__label"><span class="step__num">01</span> Weeks 1–2</p>
+              <h3 class="step__title">Blueprint</h3>
+              <p class="step__text">Business and product requirements, clickable prototype, architecture and budget.</p>
+              <p class="step__outcome"><span aria-hidden="true">&rarr; </span>a plan you can fund</p>
+            </li>
+            <li class="step">
+              <p class="step__label"><span class="step__num">02</span> Weeks 3–12</p>
+              <h3 class="step__title">MVP build</h3>
+              <p class="step__text">Production-ready product with the features that matter first. Weekly demos.</p>
+              <p class="step__outcome"><span aria-hidden="true">&rarr; </span>a live product</p>
+            </li>
+            <li class="step step--lit">
+              <p class="step__label"><span class="step__num">03</span> Months 3–6</p>
+              <h3 class="step__title">Product-market fit</h3>
+              <p class="step__text">Usage analytics, user interviews, retention and activation metrics; rapid iteration on what the data says.</p>
+              <p class="step__outcome"><span aria-hidden="true">&rarr; </span>users who come back</p>
+            </li>
+            <li class="step step--lit">
+              <p class="step__label"><span class="step__num">04</span> In parallel</p>
+              <h3 class="step__title">Go-to-market</h3>
+              <p class="step__text">Positioning and pricing, channel tests, landing pages, outbound and paid campaigns, first 100 customers.</p>
+              <p class="step__outcome"><span aria-hidden="true">&rarr; </span>a repeatable channel</p>
+            </li>
+            <li class="step step--lit">
+              <p class="step__label"><span class="step__num">05</span> When ready</p>
+              <h3 class="step__title">Fundraising support</h3>
+              <p class="step__text">Pitch deck and data room, technical due-diligence answers, metrics narrative and investor intros from our network.</p>
+              <p class="step__outcome"><span aria-hidden="true">&rarr; </span>a round you can close</p>
+            </li>
+        </ol>
+        <div class="after">
+          <p class="after__text">Stages 03–05 run under the Ongoing Partnership — from $3,000 / mo, with the same team that built the product.</p>
+          <a class="button button--lime" href="#Contact">Talk about the full journey</a>
         </div>
         <div class="process__backdrop" aria-hidden="true">
           <span class="glow glow--process-1"></span>
@@ -558,12 +366,314 @@
       </div>
     </section>
 
+    <section class="compare" id="Compare">
+      <div class="compare__inner">
+        <div class="compare__head">
+          <p class="split-head__kicker">Comparison</p>
+          <h2 class="split-head__title split-head__title--wide">You could. Here’s what changes when you don’t.</h2>
+          <p class="compare__sub">Why not just hire a freelancer?</p>
+        </div>
+        <div class="compare__frame">
+          <table class="compare__table">
+            <caption class="visually-hidden">Why not just hire a freelancer? Freelancer, in-house hire and Artech Digital compared</caption>
+            <thead>
+              <tr><th class="compare__col" scope="col"><span class="visually-hidden">What you compare</span></th><th class="compare__col" scope="col">Freelancer</th><th class="compare__col" scope="col">In-house hire</th><th class="compare__col compare__col--us" scope="col">Artech Digital</th></tr>
+            </thead>
+            <tbody>
+              <tr class="compare__row"><th class="compare__metric" scope="row">Who you get</th><td class="compare__cell" data-label="Freelancer">One generalist</td><td class="compare__cell" data-label="In-house hire">One senior engineer, 3–6 months to hire</td><td class="compare__cell compare__cell--us" data-label="Artech Digital">PM, architect, ML engineer, designer, BA — from day one</td></tr>
+              <tr class="compare__row"><th class="compare__metric" scope="row">Time to production</th><td class="compare__cell" data-label="Freelancer">Depends on availability</td><td class="compare__cell" data-label="In-house hire">Hiring + ramp-up first</td><td class="compare__cell compare__cell--us" data-label="Artech Digital">Typically ~2 months (see case studies)</td></tr>
+              <tr class="compare__row"><th class="compare__metric" scope="row">Scope &amp; price</th><td class="compare__cell" data-label="Freelancer">Hourly, open-ended</td><td class="compare__cell" data-label="In-house hire">Salary + equity + overhead</td><td class="compare__cell compare__cell--us" data-label="Artech Digital">Fixed scope, fixed price per phase</td></tr>
+              <tr class="compare__row"><th class="compare__metric" scope="row">If someone leaves</th><td class="compare__cell" data-label="Freelancer">Project stalls</td><td class="compare__cell" data-label="In-house hire">Knowledge walks out</td><td class="compare__cell compare__cell--us" data-label="Artech Digital">Team continuity, documented handoff</td></tr>
+              <tr class="compare__row"><th class="compare__metric" scope="row">Track record you can check</th><td class="compare__cell" data-label="Freelancer">Varies</td><td class="compare__cell" data-label="In-house hire">A résumé</td><td class="compare__cell compare__cell--us" data-label="Artech Digital">120+ verified reviews, 96%+ JSS, 26 case studies</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="Contact">
+      <div class="contact__inner">
+        <div class="contact__intro">
+          <p class="split-head__kicker">Strategy call</p>
+          <h2 class="contact__title">What you get from 30 minutes with us</h2>
+          <ol class="call-steps">
+            <li class="call-steps__item"><span class="call-steps__mark" aria-hidden="true"></span><p class="call-steps__text">We map your problem to what AI can and cannot do today — including “you don’t need AI for this”.</p></li>
+            <li class="call-steps__item"><span class="call-steps__mark" aria-hidden="true"></span><p class="call-steps__text">You get a rough architecture and a realistic budget range on the call.</p></li>
+            <li class="call-steps__item"><span class="call-steps__mark" aria-hidden="true"></span><p class="call-steps__text">Within 48 hours you receive a written summary with a recommended next step.</p></li>
+          </ol>
+          <p class="contact__note">No slides, no pressure. If we’re not the right partner, we’ll say so and point you somewhere better.</p>
+          <div class="host">
+            <img class="host__photo" src="assets/img/team/artur-a.webp" width="865" height="817" alt="">
+            <div class="host__text">
+              <p class="host__name">Artur A</p>
+              <p class="host__role">Founder &amp; Managing Director — you’ll talk to him, not a sales rep</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact__widget">
+          <div class="contact__calendar" id="booking" data-calendly="https://calendly.com/artech-digital/website-intro-call?hide_event_type_details=1&amp;hide_gdpr_banner=1">
+            <div class="calendar-skeleton" aria-hidden="true">
+              <span class="calendar-skeleton__title"></span>
+              <span class="calendar-skeleton__month"></span>
+              <div class="calendar-skeleton__days"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+              <div class="calendar-skeleton__grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="calendar-skeleton__zone"></span>
+            </div>
+            <p class="visually-hidden" role="status" data-calendar-status>Loading the booking calendar</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools" id="Tools" role="region" aria-labelledby="tools-title">
+        <div class="tools__panel">
+          <header class="tools__head">
+            <p class="split-head__kicker">Free tools</p>
+            <h2 class="tools__title" id="tools-title">Not ready for a call? Start with a number.</h2>
+            <p class="tools__intro">Free, no signup, and nothing you type leaves your browser. Rough figures at $60 per hour of build time.</p>
+          </header>
+          <ul class="tools__grid">
+          <li class="tool-card" data-tool-card="roi">
+            <h3 class="tool-card__title">AI ROI Calculator</h3>
+            <p class="tool-card__text">Estimate savings and break-even in 3 minutes.</p>
+            <button class="tool-card__run" type="button" aria-expanded="false" aria-controls="tool-roi" data-tool-open="roi"><span class="tool-card__open">Try it →</span><span class="tool-card__close">Close</span><span class="visually-hidden"> AI ROI Calculator</span></button>
+          </li>
+          <li class="tool-card" data-tool-card="cost">
+            <h3 class="tool-card__title">Implementation Cost Estimator</h3>
+            <p class="tool-card__text">Get a budget range for your use case.</p>
+            <button class="tool-card__run" type="button" aria-expanded="false" aria-controls="tool-cost" data-tool-open="cost"><span class="tool-card__open">Try it →</span><span class="tool-card__close">Close</span><span class="visually-hidden"> Implementation Cost Estimator</span></button>
+          </li>
+          <li class="tool-card" data-tool-card="usecase">
+            <h3 class="tool-card__title">AI Use Case Finder</h3>
+            <p class="tool-card__text">See where AI pays off in your industry.</p>
+            <button class="tool-card__run" type="button" aria-expanded="false" aria-controls="tool-usecase" data-tool-open="usecase"><span class="tool-card__open">Try it →</span><span class="tool-card__close">Close</span><span class="visually-hidden"> AI Use Case Finder</span></button>
+          </li>
+          </ul>
+          <div class="tool" id="tool-roi" role="region" aria-label="AI ROI Calculator" data-tool="roi" hidden>
+            <form class="tool__form" novalidate>
+              <label class="field"><span class="field__label">Hours a week your team spends on the task</span><input class="field__input" type="number" name="hours" min="0" max="2000" step="1" value="20" inputmode="numeric"></label>
+              <label class="field"><span class="field__label">Cost of one hour of their time ($)</span><input class="field__input" type="number" name="cost" min="0" max="1000" step="1" value="35" inputmode="numeric"></label>
+              <label class="field"><span class="field__label">Share of the work AI could take over: <output class="tool__range-value" name="shareOut">60%</output></span><input class="tool__range" type="range" name="share" min="10" max="90" step="5" value="60"></label>
+              <label class="field"><span class="field__label">What you would build</span><select class="field__input field__input--select" name="type"><option value="automation">Workflow automation</option><option value="chatbot" selected>Chatbot or AI assistant</option><option value="documents">Document processing</option><option value="feature">AI feature in an existing product</option><option value="mvp">Full AI web app or MVP</option></select></label>
+            </form>
+            <div class="tool__result" aria-live="polite">
+              <dl class="tool__stats">
+                  <div class="tool__stat"><dt class="tool__label">Hours saved a month</dt><dd class="tool__value" data-out="saved">–</dd></div>
+                  <div class="tool__stat"><dt class="tool__label">Savings a month</dt><dd class="tool__value" data-out="monthly">–</dd></div>
+                  <div class="tool__stat"><dt class="tool__label">One-time build cost</dt><dd class="tool__value" data-out="build">–</dd></div>
+                  <div class="tool__stat"><dt class="tool__label">Break-even</dt><dd class="tool__value" data-out="breakeven">–</dd><dd class="tool__note">At the middle of the build range</dd></div>
+                  <div class="tool__stat"><dt class="tool__label">First-year net</dt><dd class="tool__value" data-out="net">–</dd></div>
+              </dl>
+              <p class="tool__foot">Estimate only, at $60 per hour of build time. <a class="tool__link" href="#booking">Book a call for a real quote →</a></p>
+            </div>
+          </div>
+          <div class="tool" id="tool-cost" role="region" aria-label="Implementation Cost Estimator" data-tool="cost" hidden>
+            <form class="tool__form" novalidate>
+              <label class="field"><span class="field__label">What you want to build</span><select class="field__input field__input--select" name="type"><option value="automation">Workflow automation</option><option value="chatbot" selected>Chatbot or AI assistant</option><option value="documents">Document processing</option><option value="feature">AI feature in an existing product</option><option value="mvp">Full AI web app or MVP</option></select></label>
+              <label class="field"><span class="field__label">How complex is it?</span><select class="field__input field__input--select" name="complexity"><option value="simple">Simple</option><option value="standard" selected>Standard</option><option value="advanced">Advanced</option></select></label>
+              <label class="field"><span class="field__label">Other systems it must connect to</span><select class="field__input field__input--select" name="integrations"><option value="0" selected>None</option><option value="2">1 or 2</option><option value="3">3 or more</option></select></label>
+              <fieldset class="tool__checks">
+                <legend class="field__label">Extras</legend>
+                <label class="check"><input class="check__box" type="checkbox" name="design"><span>Custom interface design</span></label>
+                <label class="check"><input class="check__box" type="checkbox" name="sensitive"><span>Health, legal or financial data</span></label>
+              </fieldset>
+            </form>
+            <div class="tool__result" aria-live="polite">
+              <dl class="tool__stats">
+                  <div class="tool__stat"><dt class="tool__label">Build time</dt><dd class="tool__value" data-out="hours">–</dd></div>
+                  <div class="tool__stat"><dt class="tool__label">Budget range</dt><dd class="tool__value" data-out="budget">–</dd></div>
+                  <div class="tool__stat"><dt class="tool__label">Time to launch</dt><dd class="tool__value" data-out="weeks">–</dd><dd class="tool__note">With one full-time engineer</dd></div>
+              </dl>
+              <p class="tool__foot">Estimate only, at $60 per hour of build time. <a class="tool__link" href="#booking">Book a call for a real quote →</a></p>
+            </div>
+          </div>
+          <div class="tool" id="tool-usecase" role="region" aria-label="AI Use Case Finder" data-tool="usecase" hidden>
+            <form class="tool__form" novalidate>
+              <label class="field"><span class="field__label">Your industry</span><select class="field__input field__input--select" name="industry"><option value="healthcare" selected>Healthcare and clinics</option><option value="insurance">Insurance brokers</option><option value="legal">Law firms</option><option value="property">Real estate and construction</option><option value="coaching">Coaches and consultants</option><option value="sales">B2B sales and agencies</option><option value="other">Another industry</option></select></label>
+              <fieldset class="tool__checks">
+                <legend class="field__label">What takes up your team's time?</legend>
+                <label class="check"><input class="check__box" type="checkbox" name="pain" value="questions"><span>Answering the same questions</span></label>
+                <label class="check"><input class="check__box" type="checkbox" name="pain" value="documents"><span>Reading or writing documents</span></label>
+                <label class="check"><input class="check__box" type="checkbox" name="pain" value="data"><span>Copying data between systems</span></label>
+                <label class="check"><input class="check__box" type="checkbox" name="pain" value="leads"><span>Following up with leads</span></label>
+                <label class="check"><input class="check__box" type="checkbox" name="pain" value="scheduling"><span>Scheduling and shifts</span></label>
+                <label class="check"><input class="check__box" type="checkbox" name="pain" value="reports"><span>Building reports</span></label>
+              </fieldset>
+            </form>
+            <div class="tool__result" aria-live="polite">
+              <ol class="tool__ideas" data-out="ideas"></ol>
+              <p class="tool__more" data-out="more" hidden></p>
+              <p class="tool__foot">Estimate only, at $60 per hour of build time. <a class="tool__link" href="#booking">Book a call for a real quote →</a></p>
+            </div>
+          </div>
+        </div>
+        <script type="application/json" id="tools-data">{"rate": 60, "types": {"automation": {"name": "Workflow automation", "low": 40, "high": 100}, "chatbot": {"name": "Chatbot or AI assistant", "low": 60, "high": 120}, "documents": {"name": "Document processing", "low": 80, "high": 160}, "feature": {"name": "AI feature in an existing product", "low": 80, "high": 200}, "mvp": {"name": "Full AI web app or MVP", "low": 240, "high": 480}}, "complexity": {"simple": 0.8, "standard": 1.0, "advanced": 1.5}, "integrations": {"0": [0, 0], "2": [20, 40], "3": [60, 120]}, "design": [20, 60], "sensitive": 1.15, "industries": {"healthcare": {"name": "Healthcare and clinics", "page": "/industries/healthcare", "cases": [{"name": "Patient intake assistant", "line": "A guided chat collects patient history and hands staff a summary before the visit.", "type": "documents", "pains": ["documents", "data"], "href": "/projects/intake-agent--medical-paperwork-automation"}, {"name": "Clinical answer chatbot", "line": "Staff ask questions and get answers drawn from trusted medical sources.", "type": "chatbot", "pains": ["questions"], "href": "/projects/medical-app-ai-chatbot--happy-diab"}, {"name": "Shift scheduling app", "line": "Organise, swap and coordinate shifts in one place.", "type": "feature", "pains": ["scheduling"], "href": "/projects/shiftrx---medical-shift-optimization-platform"}, {"name": "Patient FAQ assistant", "line": "Answers questions about bookings, opening hours and preparation on your site.", "type": "chatbot", "pains": ["questions", "scheduling"], "href": ""}]}, "insurance": {"name": "Insurance brokers", "page": "/industries/insurance-brokers", "cases": [{"name": "Quote comparison tool", "line": "Reads insurer quote PDFs and lines them up side by side for the client.", "type": "documents", "pains": ["documents", "data", "reports"], "href": "/projects/ai-insurance-quote-comparison-tool"}, {"name": "Compliance document generator", "line": "Drafts risk reports and policies from your templates.", "type": "documents", "pains": ["documents", "reports"], "href": "/projects/ai-document-generation-system--advisor-armor"}, {"name": "Lead follow-up agent", "line": "Every lead gets a personal email and SMS follow-up, with no manual sequencing.", "type": "automation", "pains": ["leads"], "href": "/projects/follow-up-agent"}, {"name": "Client question assistant", "line": "Answers policy questions from your own documents.", "type": "chatbot", "pains": ["questions"], "href": ""}]}, "legal": {"name": "Law firms", "page": "/industries/law-firms", "cases": [{"name": "Client intake chatbot", "line": "Answers first questions securely and books consultations.", "type": "chatbot", "pains": ["questions", "scheduling"], "href": "/projects/mccarthy-tetrault---client-interaction-chatbot"}, {"name": "Contract review assistant", "line": "Reviews contracts, flags risky clauses and drafts first versions.", "type": "documents", "pains": ["documents"], "href": "/projects/ai-powered-legal-services-platform"}, {"name": "Case law search", "line": "Search court rulings in plain language.", "type": "feature", "pains": ["documents", "questions"], "href": "/projects/fine-tuned-llm-for-qatar-court-case-law"}, {"name": "Tender and bid automation", "line": "Finds tenders and prepares submissions with little manual work.", "type": "mvp", "pains": ["documents", "data"], "href": "/projects/ai-procurement-agent"}]}, "property": {"name": "Real estate and construction", "page": "", "cases": [{"name": "Listing assistant and chatbot", "line": "Writes listings and answers buyer questions around the clock.", "type": "chatbot", "pains": ["questions", "documents", "leads"], "href": "/projects/ai-listing-agent-and-chatbot---home-show-ai"}, {"name": "Permit plan checker", "line": "Checks plans against the rules before they are submitted.", "type": "mvp", "pains": ["documents"], "href": "/projects/nalo-ai-construction-permitting-saas"}, {"name": "Planning data map", "line": "Zoning and site data together on one map.", "type": "mvp", "pains": ["data", "reports"], "href": "/projects/urbanview-ai-gis-platform-for-urban-planning"}, {"name": "Lead follow-up agent", "line": "Every lead gets a personal email and SMS follow-up, with no manual sequencing.", "type": "automation", "pains": ["leads"], "href": "/projects/follow-up-agent"}]}, "coaching": {"name": "Coaches and consultants", "page": "/industries/coaches-and-consultants", "cases": [{"name": "Your method as an app", "line": "Turns your programme into lessons, check-ins and progress you can see.", "type": "mvp", "pains": ["questions", "reports"], "href": "/projects/intent2lead---leadership-platform"}, {"name": "Session and interview analysis", "line": "Transcribes sessions and turns them into insight reports.", "type": "documents", "pains": ["reports", "documents"], "href": "/projects/cj-analytics-suite---interview-survey-analytics-platform"}, {"name": "Client question assistant", "line": "Answers client questions from your own material, between sessions.", "type": "chatbot", "pains": ["questions"], "href": ""}, {"name": "Lead follow-up agent", "line": "Every lead gets a personal email and SMS follow-up, with no manual sequencing.", "type": "automation", "pains": ["leads"], "href": "/projects/follow-up-agent"}]}, "sales": {"name": "B2B sales and agencies", "page": "", "cases": [{"name": "Lead follow-up agent", "line": "Every lead gets a personal email and SMS follow-up, with no manual sequencing.", "type": "automation", "pains": ["leads"], "href": "/projects/follow-up-agent"}, {"name": "Engagement signal tracker", "line": "Spots prospects who engage with you on LinkedIn, so you reach out at the right time.", "type": "mvp", "pains": ["leads", "data"], "href": "/projects/lead-gen-ai-tracking-app"}, {"name": "Research report builder", "line": "Turns interviews and surveys into clear reports.", "type": "documents", "pains": ["reports", "documents"], "href": "/projects/cj-analytics-suite---interview-survey-analytics-platform"}, {"name": "Profile and content refresher", "line": "Keeps listings and profiles fresh on a schedule, with AI-written updates.", "type": "automation", "pains": ["documents"], "href": "/projects/psychology-today---automation-platform"}]}, "other": {"name": "Another industry", "page": "", "cases": []}}, "generic": [{"name": "Customer support assistant", "line": "Answers common questions from your own documents, day and night.", "type": "chatbot", "pains": ["questions"], "href": ""}, {"name": "Document data extraction", "line": "Pulls the fields you need out of PDFs, emails and forms.", "type": "documents", "pains": ["documents", "data"], "href": ""}, {"name": "Workflow automation", "line": "Moves data between the tools you already use and builds the routine reports.", "type": "automation", "pains": ["data", "reports"], "href": ""}, {"name": "Booking and scheduling assistant", "line": "Offers times, books appointments and sends reminders.", "type": "automation", "pains": ["scheduling"], "href": ""}, {"name": "Lead follow-up agent", "line": "Every lead gets a personal email and SMS follow-up, with no manual sequencing.", "type": "automation", "pains": ["leads"], "href": "/projects/follow-up-agent"}]}</script>
+      </div>
+      <div class="contact__message">
+        <div class="message">
+          <div class="message__aside">
+            <h3 class="message__title">Prefer to write? Tell us about your idea.</h3>
+            <p class="message__intro">Write a few lines. We reply within one business day.</p>
+          </div>
+          <div class="message__body">
+            <form class="message__form" name="Contact Form - Home" method="post" data-contact-form data-endpoint="https://api.web3forms.com/submit">
+              <input type="hidden" name="access_key" value="d11d7272-818c-457d-8626-56134d8d240f">
+              <input type="hidden" name="subject" value="Contact Form - Home">
+              <input type="hidden" name="from_name" value="Artech Digital website">
+              <div class="message__row">
+                <label class="field"><span class="field__label">Name</span><input class="field__input" type="text" name="name" autocomplete="name" maxlength="256" required></label>
+                <label class="field"><span class="field__label">Email</span><input class="field__input" type="email" name="email" autocomplete="email" maxlength="256" required></label>
+              </div>
+              <label class="field"><span class="field__label">What do you want to build?</span><textarea class="field__input field__input--area" name="message" rows="5" maxlength="5000" required></textarea></label>
+              <label class="field"><span class="field__label">Budget range</span>
+                <select class="field__input field__input--select" name="budget" required>
+                  <option value="" disabled selected hidden>Select a range</option>
+                  <option>Not sure yet</option>
+                  <option>Under $10K</option>
+                  <option>$10K - $25K</option>
+                  <option>$25K - $50K</option>
+                  <option>$50K+</option>
+                </select>
+              </label>
+              <div class="message__trap" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+              <button class="button message__submit" type="submit" data-sending="Sending…">Send message</button>
+              <p class="message__error" role="alert" data-contact-error hidden>Something went wrong. Please email <a class="message__link" href="mailto:artur@artech-digital.com">artur@artech-digital.com</a>.</p>
+            </form>
+            <div class="message__done" role="status" tabindex="-1" data-contact-done hidden>
+              <p class="message__thanks">Thank you. We got your message and will reply within one business day.</p>
+            </div>
+          </div>
+        </div>
+        <span class="rule rule--contact" aria-hidden="true"><span class="rule__line"></span></span>
+      </div>
+    </section>
+
+    <section class="about" id="About-us">
+      <div class="about__inner">
+        <div class="about__head">
+          <p class="split-head__kicker">Why Artech</p>
+          <h2 class="split-head__title">Proof, not promises</h2>
+        </div>
+        <div class="about__body">
+        <div class="about__copy">
+          <p class="about__text">Our clients are experts in their field, not engineers. A construction professional. An HR executive. An insurance broker. They bring the knowledge. We bring the product team.</p>
+          <p class="about__text">You always know the cost. Your estimate is your ceiling for the agreed scope. You can pause when life gets in the way. You own the code and every account.</p>
+          <p class="about__text">Your part is your expertise and feedback every week. Ours is everything else. We are the tech partner who stays after launch.</p>
+        </div>
+        <div class="about__badges">
+          <a class="about__badge" href="https://www.fiverr.com/art_ab"><img class="about__badge-image" src="assets/img/fiverr-pro.avif" width="201" height="202" alt="Fiverr Pro"></a>
+          <a class="about__badge" href="https://www.upwork.com/freelancers/aisoftwaredeveloper"><img class="about__badge-image" src="assets/img/upwork-expert-vetted.avif" width="201" height="202" alt="Upwork Expert-Vetted"></a>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="Reviews">
+      <div class="reviews__inner">
+        <div class="split-head">
+          <div>
+            <p class="split-head__kicker">Reviews</p>
+            <h2 class="split-head__title">What founders say about us</h2>
+          </div>
+          <p class="split-head__note">6 founders, in their own words</p>
+        </div>
+        <ul class="wall">
+          <li class="wall__item">
+            <figure class="review review--wide">
+              <blockquote class="review__text">Before we were using the tool, it would probably take us 30 to 40 minutes to put the presentation together. Now it probably takes two minutes. I drag and drop my bits in and 95% of it is done.</blockquote>
+              <figcaption class="review__head">
+                <img class="review__photo" src="assets/img/reviews/david-gurnett.webp" width="160" height="160" alt="">
+                <div class="review__author">
+                  <p class="review__name">David Gurnett</p>
+                <p class="review__role">UK Credit Insurance Brokers</p>
+                <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="wall__item">
+            <figure class="review">
+              <blockquote class="review__text">I just tried the chatbot with different medical situations. Very good work, the answers are good, the explanations provided are correct and precise.</blockquote>
+              <figcaption class="review__head">
+                <img class="review__photo" src="assets/img/reviews/antoine-harvengt.webp" width="160" height="160" alt="">
+                <div class="review__author">
+                  <p class="review__name">Antoine Harvengt</p>
+                <p class="review__role">HappyDoc</p>
+                <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="wall__item">
+            <figure class="review">
+              <blockquote class="review__text">The app and chatbot is looking great. I had a nice chat with it today and all works very nicely.</blockquote>
+              <figcaption class="review__head">
+                <img class="review__photo" src="assets/img/reviews/april-whitson.webp" width="160" height="160" alt="">
+                <div class="review__author">
+                  <p class="review__name">April Whitson</p>
+                <p class="review__role">Leadership coach and author</p>
+                <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="wall__item">
+            <figure class="review">
+              <blockquote class="review__text">Artur and Artech were amazing to work with. The AI agent they built now automates about 90% of our customer support ..super impressed!</blockquote>
+              <figcaption class="review__head">
+                <img class="review__photo" src="assets/img/reviews/karol-djana.webp" width="160" height="160" alt="">
+                <div class="review__author">
+                  <p class="review__name">Karol Djana</p>
+                <p class="review__role">Founder, Silver Arc</p>
+                <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="wall__item">
+            <figure class="review">
+              <blockquote class="review__text">They seamlessly built our HIPAA-compliant EHR integration, configured our AWS with HIPAA architecture, created a vector based on our docs, and created a medical document pipeline. Highly responsive, on time, and very satisfied!</blockquote>
+              <figcaption class="review__head">
+                <img class="review__photo" src="assets/img/reviews/talal-abulshamat.webp" width="160" height="160" alt="">
+                <div class="review__author">
+                  <p class="review__name">Talal Abulshamat</p>
+                <p class="review__role">Founder, TAS</p>
+                <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="wall__item">
+            <figure class="review review--wide">
+              <blockquote class="review__text">Artur&#x27;s team built our prototype fast, cut maintenance costs by 80%, and gave us great go-to-market tips. We&#x27;ll definitely work with them in the future.</blockquote>
+              <figcaption class="review__head">
+                <img class="review__photo" src="assets/img/reviews/nicolas-lokken.webp" width="160" height="160" alt="">
+                <div class="review__author">
+                  <p class="review__name">Nicolas Løkken</p>
+                <p class="review__role">Founder, Nystrom Digital</p>
+                <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="wall__item">
+            <div class="wall__stat">
+              <svg class="ivy" viewBox="0 0 400 360" aria-hidden="true" focusable="false"><defs><g id="ivy-leaf"><path class="ivy__stalk" d="M0,0 V-12"/><g transform="translate(0,-12)"><path class="ivy__light" d="M0,-6 C10,2 26,4 34,-4 C36,-12 34,-18 30,-22 C44,-26 56,-36 58,-46 C46,-52 34,-52 26,-56 C26,-76 12,-90 0,-100 C-12,-90 -26,-76 -26,-56 C-34,-52 -46,-52 -58,-46 C-56,-36 -44,-26 -30,-22 C-34,-18 -36,-12 -34,-4 C-26,4 -10,2 0,-6Z"/><path class="ivy__dark" d="M0,-6 C10,2 26,4 34,-4 C36,-12 34,-18 30,-22 C44,-26 56,-36 58,-46 C46,-52 34,-52 26,-56 C26,-76 12,-90 0,-100Z"/><path class="ivy__vein" d="M0,-4 V-88 M0,-34 L48,-45 M0,-34 L-48,-45 M0,-14 L28,-5 M0,-14 L-28,-5"/></g></g><linearGradient id="ivy-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".42" stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="ivy-mask"><rect width="400" height="360" fill="url(#ivy-fade)"/></mask></defs><g mask="url(#ivy-mask)"><path class="ivy__stem" pathLength="1" d="M300,-6 C288,40 318,72 304,114 S278,174 294,216 S310,262 292,312"/><path class="ivy__stem ivy__stem--branch" pathLength="1" d="M300,-4 C270,22 236,8 204,24 S146,50 112,40 S70,30 50,56"/><path class="ivy__tendril" d="M304,94 c12,-6 24,2 20,13 c-3,8 -14,8 -15,1 c-1,-5 5,-7 8,-3"/><path class="ivy__tendril" d="M290,190 c-13,-3 -23,7 -18,17 c4,7 14,6 14,-1 c0,-5 -6,-6 -8,-2"/><path class="ivy__tendril" d="M180,34 c-2,12 8,20 17,14 c6,-5 3,-13 -3,-12 c-4,1 -4,6 0,7"/><g class="ivy__leaf" style="--d:314ms"><use href="#ivy-leaf" transform="translate(298,20) rotate(-50) scale(0.92)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:436ms"><use href="#ivy-leaf" transform="translate(304,58) rotate(62) scale(0.84)"/></g><g class="ivy__leaf" style="--d:583ms"><use href="#ivy-leaf" transform="translate(304,104) rotate(-70) scale(0.78)"/></g><g class="ivy__leaf" style="--d:718ms"><use href="#ivy-leaf" transform="translate(292,146) rotate(76) scale(0.68)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:853ms"><use href="#ivy-leaf" transform="translate(288,188) rotate(-62) scale(0.58)"/></g><g class="ivy__leaf" style="--d:986ms"><use href="#ivy-leaf" transform="translate(298,230) rotate(70) scale(0.5)"/></g><g class="ivy__leaf" style="--d:1114ms"><use href="#ivy-leaf" transform="translate(296,270) rotate(-36) scale(0.42)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:1236ms"><use href="#ivy-leaf" transform="translate(292,308) rotate(160) scale(0.34)"/></g><g class="ivy__leaf" style="--d:411ms"><use href="#ivy-leaf" transform="translate(252,15) rotate(172) scale(0.66)"/></g><g class="ivy__leaf" style="--d:486ms"><use href="#ivy-leaf" transform="translate(228,16) rotate(-18) scale(0.42)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:567ms"><use href="#ivy-leaf" transform="translate(204,25) rotate(196) scale(0.6)"/></g><g class="ivy__leaf" style="--d:726ms"><use href="#ivy-leaf" transform="translate(158,44) rotate(166) scale(0.54)"/></g><g class="ivy__leaf" style="--d:795ms"><use href="#ivy-leaf" transform="translate(136,46) rotate(16) scale(0.36)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:865ms"><use href="#ivy-leaf" transform="translate(112,40) rotate(192) scale(0.48)"/></g><g class="ivy__leaf" style="--d:982ms"><use href="#ivy-leaf" transform="translate(74,36) rotate(168) scale(0.4)"/></g><g class="ivy__leaf" style="--d:1070ms"><use href="#ivy-leaf" transform="translate(50,56) rotate(204) scale(0.32)"/></g></g></svg>
+              <p class="wall__value">120+</p>
+              <p class="wall__label">verified five-star reviews on <a class="reviews__verified-link" href="https://www.upwork.com/freelancers/aisoftwaredeveloper" rel="noopener">Upwork</a> and <a class="reviews__verified-link" href="https://www.fiverr.com/art_ab" rel="noopener">Fiverr</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="reviews__backdrop" aria-hidden="true"><span class="glow glow--reviews"></span></div>
+    </section>
+
     <section class="faq" id="FAQ">
       <div class="faq__inner">
-        <header class="section-heading">
-          <h2 class="section-heading__title">Questions Founders Ask Us</h2>
-          <p class="section-heading__sub section-heading__sub--strong">STRAIGHT ANSWERS BEFORE YOU BOOK A CALL</p>
-        </header>
+        <div class="faq__head">
+          <p class="split-head__kicker">FAQ</p>
+          <h2 class="split-head__title">Questions founders ask us</h2>
+          <p class="split-head__intro">Straight answers before you book a call.</p>
+        </div>
         <div class="faq__list">
           <details class="faq__item" name="faq" open>
             <summary class="faq__question"><h3 class="faq__label">Is the estimate a ceiling?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
@@ -602,186 +712,22 @@
       <div class="faq__backdrop" aria-hidden="true"><span class="glow glow--faq"></span></div>
     </section>
 
-    <section class="contact" id="Contact">
-      <div class="contact__inner">
-        <div class="contact__intro">
-          <h2 class="contact__title">Book a 30-minute call. You leave with a clear next step, a rough budget and an honest view of what is possible.</h2>
-          <a class="button" href="#booking">Book a Strategy Call</a>
-        </div>
-        <div class="contact__widget">
-          <div class="contact__calendar" id="booking" data-calendly="https://calendly.com/artech-digital/website-intro-call?hide_event_type_details=1&amp;hide_gdpr_banner=1"></div>
-        </div>
-      </div>
-      <div class="contact__message">
-        <div class="message">
-          <div class="message__aside">
-            <img class="message__icon" src="assets/img/icons/contact-message.svg" width="61" height="61" alt="">
-            <h3 class="message__title">Not ready for a call? Tell us about your idea.</h3>
-            <p class="message__intro">Write a few lines. We reply within one business day.</p>
-          </div>
-          <div class="message__body">
-            <form class="message__form" name="Contact Form - Home" method="post" data-contact-form data-endpoint="https://api.web3forms.com/submit">
-              <input type="hidden" name="access_key" value="d11d7272-818c-457d-8626-56134d8d240f">
-              <input type="hidden" name="subject" value="Contact Form - Home">
-              <input type="hidden" name="from_name" value="Artech Digital website">
-              <div class="message__row">
-                <label class="field"><span class="field__label">Name</span><input class="field__input" type="text" name="name" autocomplete="name" maxlength="256" required></label>
-                <label class="field"><span class="field__label">Email</span><input class="field__input" type="email" name="email" autocomplete="email" maxlength="256" required></label>
-              </div>
-              <label class="field"><span class="field__label">What do you want to build?</span><textarea class="field__input field__input--area" name="message" rows="5" maxlength="5000" required></textarea></label>
-              <label class="field"><span class="field__label">Budget range</span>
-                <select class="field__input field__input--select" name="budget" required>
-                  <option value="" disabled selected hidden>Select a range</option>
-                  <option>Not sure yet</option>
-                  <option>Under $10K</option>
-                  <option>$10K - $25K</option>
-                  <option>$25K - $50K</option>
-                  <option>$50K+</option>
-                </select>
-              </label>
-              <div class="message__trap" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
-              <button class="button message__submit" type="submit" data-sending="Sending…">Send message</button>
-              <p class="message__error" role="alert" data-contact-error hidden>Something went wrong. Please email <a class="message__link" href="mailto:artur@artech-digital.com">artur@artech-digital.com</a>.</p>
-            </form>
-            <div class="message__done" role="status" tabindex="-1" data-contact-done hidden>
-              <img class="message__icon" src="assets/img/icons/contact-sent.svg" width="61" height="61" alt="">
-              <p class="message__thanks">Thank you. We got your message and will reply within one business day.</p>
-            </div>
-          </div>
-        </div>
-        <span class="rule rule--contact" aria-hidden="true"><span class="rule__line"></span></span>
-      </div>
-    </section>
-
-    <section class="about" id="About-us">
-      <div class="about__inner">
-        <h2 class="about__title">Proof, Not Promises</h2>
-        <div class="about__copy">
-          <p class="about__text">Our clients are experts in their field, not engineers. A construction professional. An HR executive. An insurance broker. They bring the knowledge. We bring the product team.</p>
-          <p class="about__text">You always know the cost. Your estimate is your ceiling for the agreed scope. You can pause when life gets in the way. You own the code and every account.</p>
-          <p class="about__text">Your part is your expertise and feedback every week. Ours is everything else. We are the tech partner who stays after launch.</p>
-        </div>
-        <div class="about__badges">
-          <a class="about__badge" href="https://www.fiverr.com/art_ab"><img class="about__badge-image" src="assets/img/fiverr-pro.avif" width="201" height="202" alt="Fiverr Pro"></a>
-          <a class="about__badge" href="https://www.upwork.com/freelancers/aisoftwaredeveloper"><img class="about__badge-image" src="assets/img/upwork-expert-vetted.avif" width="201" height="202" alt="Upwork Expert-Vetted"></a>
-        </div>
-      </div>
-      <div class="about__backdrop" aria-hidden="true">
-        <img class="about__backdrop-image" src="assets/img/about-bg.avif" width="2309" height="1299" alt="" loading="lazy" decoding="async">
-      </div>
-    </section>
-
-    <section class="reviews" id="Reviews">
-      <div class="reviews__inner">
-        <h2 class="reviews__title">What Founders Say About Us:</h2>
-        <div class="reviews__slider" data-slider="reviews">
-          <div class="slider slider--reviews" data-slider-viewport>
-            <ul class="slider__track" data-slider-track>
-            <li class="slider__slide review-slide">
-              <figure class="review">
-                <figcaption class="review__head">
-                  <img class="review__photo" src="assets/img/reviews/david-gurnett.webp" width="160" height="160" alt="">
-                  <div class="review__author">
-                    <p class="review__name">David Gurnett</p>
-                    <p class="review__role">UK Credit Insurance Brokers</p>
-                    <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
-                  </div>
-                </figcaption>
-                <blockquote class="review__text">Before we were using the tool, it would probably take us 30 to 40 minutes to put the presentation together. Now it probably takes two minutes. I drag and drop my bits in and 95% of it is done.</blockquote>
-              </figure>
-            </li>
-            <li class="slider__slide review-slide">
-              <figure class="review">
-                <figcaption class="review__head">
-                  <img class="review__photo" src="assets/img/reviews/antoine-harvengt.webp" width="160" height="160" alt="">
-                  <div class="review__author">
-                    <p class="review__name">Antoine Harvengt</p>
-                    <p class="review__role">HappyDoc</p>
-                    <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
-                  </div>
-                </figcaption>
-                <blockquote class="review__text">I just tried the chatbot with different medical situations. Very good work, the answers are good, the explanations provided are correct and precise.</blockquote>
-              </figure>
-            </li>
-            <li class="slider__slide review-slide">
-              <figure class="review">
-                <figcaption class="review__head">
-                  <img class="review__photo" src="assets/img/reviews/april-whitson.webp" width="160" height="160" alt="">
-                  <div class="review__author">
-                    <p class="review__name">April Whitson</p>
-                    <p class="review__role">Leadership coach and author</p>
-                    <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
-                  </div>
-                </figcaption>
-                <blockquote class="review__text">The app and chatbot is looking great. I had a nice chat with it today and all works very nicely.</blockquote>
-              </figure>
-            </li>
-            <li class="slider__slide review-slide">
-              <figure class="review">
-                <figcaption class="review__head">
-                  <img class="review__photo" src="assets/img/reviews/karol-djana.webp" width="160" height="160" alt="">
-                  <div class="review__author">
-                    <p class="review__name">Karol Djana</p>
-                    <p class="review__role">Founder, Silver Arc</p>
-                    <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
-                  </div>
-                </figcaption>
-                <blockquote class="review__text">Artur and Artech were amazing to work with. The AI agent they built now automates about 90% of our customer support ..super impressed!</blockquote>
-              </figure>
-            </li>
-            <li class="slider__slide review-slide">
-              <figure class="review">
-                <figcaption class="review__head">
-                  <img class="review__photo" src="assets/img/reviews/talal-abulshamat.webp" width="160" height="160" alt="">
-                  <div class="review__author">
-                    <p class="review__name">Talal Abulshamat</p>
-                    <p class="review__role">Founder, TAS</p>
-                    <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
-                  </div>
-                </figcaption>
-                <blockquote class="review__text">They seamlessly built our HIPAA-compliant EHR integration, configured our AWS with HIPAA architecture, created a vector based on our docs, and created a medical document pipeline. Highly responsive, on time, and very satisfied!</blockquote>
-              </figure>
-            </li>
-            <li class="slider__slide review-slide">
-              <figure class="review">
-                <figcaption class="review__head">
-                  <img class="review__photo" src="assets/img/reviews/nicolas-lokken.webp" width="160" height="160" alt="">
-                  <div class="review__author">
-                    <p class="review__name">Nicolas Løkken</p>
-                    <p class="review__role">Founder, Nystrom Digital</p>
-                    <img class="review__stars" src="assets/img/icons/stars.svg" width="116" height="19" alt="Rated 5 out of 5">
-                  </div>
-                </figcaption>
-                <blockquote class="review__text">Artur&#x27;s team built our prototype fast, cut maintenance costs by 80%, and gave us great go-to-market tips. We&#x27;ll definitely work with them in the future.</blockquote>
-              </figure>
-            </li>
-            </ul>
-          </div>
-          <div class="slider-nav slider-nav--reviews">
-            <button class="round-button round-button--prev" type="button" data-slider-prev aria-label="Previous reviews"></button>
-            <button class="round-button round-button--next" type="button" data-slider-next aria-label="Next reviews"></button>
-          </div>
-        </div>
-        <p class="reviews__verified">120+ verified five-star reviews on <a class="reviews__verified-link" href="https://www.upwork.com/freelancers/aisoftwaredeveloper" rel="noopener">Upwork</a> and <a class="reviews__verified-link" href="https://www.fiverr.com/art_ab" rel="noopener">Fiverr</a></p>
-      </div>
-      <div class="reviews__backdrop" aria-hidden="true"><span class="glow glow--reviews"></span></div>
-    </section>
-
     <section class="showcase showcase--blog" id="Blog">
       <div class="showcase__inner" data-slider="cards">
-        <header class="section-heading section-heading--blog">
-          <h2 class="section-heading__title">Our Latest Posts</h2>
-        </header>
+        <div class="split-head">
+          <div>
+            <p class="split-head__kicker">Blog</p>
+            <h2 class="split-head__title">Our latest posts</h2>
+          </div>
+          <a class="split-head__link" href="/blog">All posts</a>
+        </div>
         <div class="slider" data-slider-viewport>
           <ul class="slider__track" data-slider-track><!-- native-posts -->
           </ul>
         </div>
         <div class="slider-nav">
-          <button class="round-button round-button--prev round-button--solid" type="button" data-slider-prev aria-label="Previous posts"></button>
-          <button class="round-button round-button--next round-button--solid" type="button" data-slider-next aria-label="Next posts"></button>
-        </div>
-        <div class="showcase__actions">
-          <a class="button" href="/blog">View all posts</a>
+          <button class="round-button round-button--prev" type="button" data-slider-prev aria-label="Previous posts"></button>
+          <button class="round-button round-button--next" type="button" data-slider-next aria-label="Next posts"></button>
         </div>
       </div>
     </section>

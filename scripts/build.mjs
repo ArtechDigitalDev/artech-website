@@ -15,7 +15,7 @@ import { cloudflareFiles } from './cloudflare.mjs';
 import { loadPosts } from './blog/posts.mjs';
 import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts, withHomeSeo } from './blog/pages.mjs';
 import { loadProjects } from './projects/projects.mjs';
-import { projectPage, withHomeProjects } from './projects/pages.mjs';
+import { projectPage, projectsIndexPage, withHomeProjects } from './projects/pages.mjs';
 import { BASE_PATH, loadIndustries } from './industries/industries.mjs';
 import { industryPage, industryPath, industryUrls, withIndustryMenu } from './industries/pages.mjs';
 import { loadPages, pageUrls, textPage } from './pages/pages.mjs';
@@ -90,6 +90,7 @@ write('blog.html', blogIndexPage(posts, chrome));                // served at /b
 posts.forEach((post, i) => {
   write(`blog/${post.slug}.html`, postPage(post, { newer: posts[i - 1], older: posts[i + 1] }, chrome));
 });
+write('projects.html', projectsIndexPage(projects, chrome));    // served at /projects
 projects.forEach((project, i) => {
   // A case study links to the industry page built on it, once that page is public.
   const vertical = industries.find((p) => p.status === 'published' && p.caseStudy === `/projects/${project.slug}`);

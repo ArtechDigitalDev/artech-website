@@ -1,5 +1,5 @@
-// HTML for the case study pages (/projects/<slug>) and their cards at the front of the home page's
-// "Projects" slider. Layout, header, footer and search tags are shared with the blog (../blog/pages.mjs).
+// HTML for the case study pages (/projects/<slug>), the list of all case studies (/projects) and the three
+// cards in the home page's "Projects" section (the ones marked featured: 1, 2, 3). Layout, header, footer and search tags are shared with the blog (../blog/pages.mjs).
 import { POST_CTA, SITE_NAME, SITE_URL } from '../blog/config.mjs';
 import { absolute, backdrop, jsonLd, layout, seoHead } from '../blog/pages.mjs';
 import { escapeHtml as esc } from '../blog/posts.mjs';
@@ -43,7 +43,12 @@ export function projectPage(project, { previous, next, industry }, chrome) {
           <img src="${esc(image.src)}" width="${image.width}" height="${image.height}" alt="${esc(image.alt)}"${lead ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">${image.caption ? `
           <figcaption>${esc(image.caption)}</figcaption>` : ''}
         </figure>`;
-  const [leadImage, ...moreImages] = project.images;
+  // A video, when the case study has one, leads the page; then every screenshot follows the text.
+  const video = project.video ? `<figure class="project__shot project__shot--lead project__wide">
+          <div class="project__video"><iframe src="https://streamable.com/o/${esc(project.video.id)}" title="${esc(project.video.title)} (video)" scrolling="no" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>${project.video.caption ? `
+          <figcaption>${esc(project.video.caption)}</figcaption>` : ''}
+        </figure>` : '';
+  const [leadImage, ...moreImages] = video ? [null, ...project.images] : project.images;
   const navLink = (target, rel, label) => (target
     ? `<a class="post-nav__link post-nav__link--${rel}" href="${projectPath(target)}" rel="${rel}"><span class="post-nav__label">${label}</span><span class="post-nav__title">${esc(target.title)}</span></a>`
     : '');
@@ -58,13 +63,14 @@ export function projectPage(project, { previous, next, industry }, chrome) {
   const main = `  <main id="main" class="blog-page">
 ${backdrop}
     <article class="post project">
-      <a class="post__back" href="/#Projects">← Back to projects</a>
+      <a class="post__back" href="/projects">← All case studies</a>
       <header class="post__header">
         <p class="project__meta"><span class="card__tag">${esc(project.category)}</span>${client}<span class="project__time">${project.minutes} min read</span></p>
         <h1 class="post__title">${esc(project.title)}</h1>
         <p class="project__summary">${esc(project.summary)}</p>${links.length ? `
         <p class="project__links">${links.join('')}</p>` : ''}
-      </header>${leadImage ? `
+      </header>${video ? `
+      ${video}` : leadImage ? `
       ${shot(leadImage, true)}` : ''}
       <div class="post__body prose">
 ${project.html.trim()}
@@ -81,26 +87,55 @@ ${project.html.trim()}
   return layout({ head, chrome, main });
 }
 
-/* ---- home page: case studies first in "Projects" ---------------------------------------------- */
-// Same markup as the older project cards that _tools/build.py writes after the marker.
-function projectCard(project) {
-  const image = project.cover
-    ? `<img class="card__image" src="${esc(project.cover.src)}" width="${project.cover.width}" height="${project.cover.height}" alt="">`
+/* ---- case study card: a product screen, tags, title and summary ------------------------------ */
+// The picture is the first screenshot when there is one (a real product screen), otherwise the cover.
+// Tags: industry, build time, first two technologies; each is a value, so they are plain text, not links.
+export function caseCard(project, { level = 3, eager = false } = {}) {
+  const shot = project.images[0] || project.cover;
+  const image = shot
+    ? `<img class="case__image" src="${esc(shot.src)}" width="${shot.width}" height="${shot.height}" alt=""${eager ? '' : ' loading="lazy"'} decoding="async">`
     : '';
-  return `
-            <li class="slider__slide">
-              <a class="card" href="${projectPath(project)}">
-                ${image}
-                <p class="card__meta"><span class="card__tag">${esc(project.category)}</span><span class="card__time">${project.minutes} min read</span></p>
-                <h3 class="card__title">${esc(project.title)}</h3>
-                <p class="card__text">${esc(project.summary)}</p>
-                <span class="card__more"><span class="card__more-label">Read more</span><span class="card__more-icon"><img class="card__chevron" src="/assets/img/icons/chevron-right.svg" width="24" height="24" alt=""></span></span>
-              </a>
-            </li>`;
+  const tags = [project.category, project.duration, project.stack.join(' · ')].filter(Boolean)
+    .map((tag, i) => `<li class="case__tag${i === 0 ? ' case__tag--industry' : ''}">${esc(tag)}</li>`).join('');
+  return `<a class="case" href="${projectPath(project)}">
+                <span class="case__shot">${image}</span>
+                <span class="case__body">
+                  <ul class="case__tags">${tags}</ul>
+                  <h${level} class="case__title">${esc(project.title)}</h${level}>
+                  <p class="case__text">${esc(project.summary)}</p>
+                </span>
+              </a>`;
 }
 
-// Pages moved from the old site are left out here: the home page already has their cards, after the marker.
+/* ---- /projects: every case study ------------------------------------------------------------- */
+export function projectsIndexPage(projects, chrome) {
+  const title = 'Case studies';
+  const intro = `${projects.length} products we built with founders and business owners: what each one does, how long it took and what it runs on.`;
+  const head = seoHead({ title: `${title} | ${SITE_NAME}`, description: intro, url: `${SITE_URL}/projects` });
+  const items = projects.map((project, i) => `
+          <li class="cases__item">
+              ${caseCard(project, { level: 2, eager: i < 3 })}
+          </li>`).join('');
+  const main = `  <main id="main" class="blog-page">
+${backdrop}
+    <div class="blog-page__inner">
+      <header class="blog-heading">
+        <h1 class="blog-heading__title">${title}</h1>
+        <p class="blog-heading__intro">${esc(intro)}</p>
+      </header>
+      <ul class="cases__grid">${items}
+      </ul>
+    </div>
+  </main>`;
+  return layout({ head, chrome, main });
+}
+
+/* ---- home page: the three featured case studies ----------------------------------------------- */
 export function withHomeProjects(homeHtml, projects) {
   if (!homeHtml.includes(HOME_MARKER)) throw new Error(`index.html: the "${HOME_MARKER}" marker is missing from "Projects"`);
-  return homeHtml.replace(HOME_MARKER, projects.filter((project) => !project.moved).map(projectCard).join(''));
+  const featured = projects.filter((project) => project.featured).sort((a, b) => a.featured - b.featured);
+  return homeHtml.replace(HOME_MARKER, featured.map((project) => `
+            <li class="cases__item">
+              ${caseCard(project)}
+            </li>`).join(''));
 }

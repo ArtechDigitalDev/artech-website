@@ -332,6 +332,7 @@ export function sitemap(posts, projects = [], extra = []) {
   const urls = [
     { loc: `${SITE_URL}/`, lastmod: today },
     { loc: `${SITE_URL}/blog`, lastmod: posts[0]?.date || today },
+    ...(projects.length ? [{ loc: `${SITE_URL}/projects`, lastmod: today }] : []),
     ...posts.map((p) => ({ loc: `${SITE_URL}${postPath(p)}`, lastmod: p.date })),
     ...projects.map((p) => ({ loc: `${SITE_URL}/projects/${p.slug}`, lastmod: p.date || today })),
     ...extra,

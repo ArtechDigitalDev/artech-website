@@ -17,6 +17,14 @@ Because the same 5 signs kept showing up.
 
 ![Graphic from the LinkedIn post: "20 founders. 6 months. Most were not ready to build.", with the five signs listed](/assets/img/blog/i-talked-to-20-founders-in-6-months/five-signs-you-are-not-ready-to-build.webp "The five signs that an idea is still early.")
 
+> **In the graphic:** 20 founders. 6 months. Most were not ready to build.
+>
+> 1. Budget does not match the feature list
+> 2. "Like that product, but with more"
+> 3. Built for investors, not for users
+> 4. No real example to show
+> 5. The app comes before the business
+
 1. Your budget and your feature list have never met.
 
 One founder had $10K. The product he described was $30K to $48K.

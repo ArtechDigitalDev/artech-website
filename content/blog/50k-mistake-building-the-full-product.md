@@ -18,6 +18,16 @@ Now they're rebuilding half of it. Everything takes twice as long. The money is 
 
 ![Diagram of five steps from idea to MVP: discovery, clickable prototype, pilot, iterate, MVP](/assets/img/blog/50k-mistake-building-the-full-product/five-steps-from-idea-to-mvp.webp "Five steps that test the idea before the full build.")
 
+> **In the graphic:** Validate first. Commit second.
+>
+> 1. **Discovery:** requirements, user flows, wireframes. Everything on paper first.
+> 2. **Clickable prototype:** not code. Screens you can click through and show to users.
+> 3. **Pilot:** the one core feature, working, in users' hands. 4–6 weeks.
+> 4. **Iterate:** rounds of polishing until users are ready to pay.
+> 5. **MVP:** only now add features, on top of what users proved they want.
+>
+> Better to learn it after 6 weeks than after 6 months.
+
 There's a much cheaper way to find out if you're right.
 Step 1: Discovery. Requirements, user flows, wireframes. Everything on paper first.
 

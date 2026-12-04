@@ -8,6 +8,11 @@
 //                                        old spelling (repeated hyphens), its link may start with http://, images
 //                                        need no caption, and the home page already has its card (_tools/build.py)
 //   minutes: 5                           reading time to show instead of the counted one
+//   featured: 1                          shown on the home page's "Projects" section, in this place (1, 2 or 3;
+//                                        exactly three case studies carry it)
+//   video: ebpwhs | Title | Caption      a Streamable video (the code at the end of its streamable.com address); it
+//                                        leads the page, and the screenshots follow the text
+// Card tags are read from the text: the build time ("took about 2 months") and the first two items under "## Stack".
 // The first image leads the page (up to 1600 px wide, 300 KB); the rest follow the text (1200 px, 200 KB).
 // Works like the blog posts (see ../blog/posts.mjs): problems are collected and any error stops the build.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -16,9 +21,26 @@ import { Marked } from 'marked';
 import { imageSize } from '../blog/image-size.mjs';
 import { escapeHtml, parseFrontMatter, readingMinutes } from '../blog/posts.mjs';
 
-const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date', 'website', 'images', 'moved', 'minutes']);
+const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date', 'website', 'images', 'moved', 'minutes', 'featured', 'video']);
 const REQUIRED = ['title', 'slug', 'category', 'summary', 'cover', 'coverAlt'];
 const IMAGE = /\.(webp|avif|jpe?g|png)$/i;
+
+// "This build took about 2.5 months" -> "2.5 months"
+function buildTime(markdown) {
+  const m = /took about (\d+(?:\.\d+)?) (weeks?|months?)/i.exec(markdown);
+  return m ? `${m[1]} ${m[2].toLowerCase()}` : '';
+}
+// First two technologies under "## Stack". "- **Backend:** Python, FastAPI" counts as "Python".
+// Items longer than a short name ("HIPAA-ready architecture") are skipped: a tag must fit on one line.
+function stackTags(markdown) {
+  const section = /^## Stack\s*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(markdown);
+  if (!section) return [];
+  const names = section[1].split('\n')
+    .map((line) => /^\s*[-*]\s+(.*)$/.exec(line)?.[1] || '')
+    .map((item) => item.replace(/^\*\*[^*]+\*\*\s*/, '').split(/,|\+/)[0].replace(/[*`]/g, '').trim())
+    .filter((name) => /^[A-Z0-9]/.test(name) && name.length <= 14);   // a product name, not a phrase such as "iframe embed"
+  return [...new Set(names)].slice(0, 2);
+}
 
 export function renderMarkdown(markdown) {
   const marked = new Marked({ gfm: true });
@@ -64,6 +86,8 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
     const order = Number(data.order);
     if (data.order !== undefined && !Number.isFinite(order)) problems.error(`order "${data.order}" must be a number (1 comes first)`);
     if (data.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) problems.error(`date "${data.date}" must be written YYYY-MM-DD`);
+    const featured = Number(data.featured);
+    if (data.featured !== undefined && ![1, 2, 3].includes(featured)) problems.error(`featured "${data.featured}" must be 1, 2 or 3 (its place on the home page)`);
     const minutes = Number(data.minutes);
     if (data.minutes !== undefined && !(Number.isInteger(minutes) && minutes > 0)) problems.error(`minutes "${data.minutes}" must be a whole number above 0`);
 
@@ -101,6 +125,14 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
       images.push({ src, ...size, alt, caption });
     });
 
+    let video = null;
+    if (data.video !== undefined && data.video !== '') {
+      const [id = '', title = '', caption = ''] = String(data.video).split(' | ').map((part) => part.trim());
+      if (!/^[a-z0-9]+$/i.test(id)) problems.error(`video "${data.video}" must start with the Streamable code, e.g.  video: ebpwhs | Title | Caption`);
+      else if (!title) problems.error(`video "${id}" has no title: write it as  code | what the video shows | caption`);
+      else video = { id, title, caption };
+    }
+
     const html = renderMarkdown(body);
     projects.push({
       file: where,
@@ -113,10 +145,14 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
       cover,
       website,
       images,
+      video,
       date: typeof data.date === 'string' ? data.date : '',
       html,
       minutes: Number.isInteger(minutes) && minutes > 0 ? minutes : readingMinutes(html),
       moved,
+      featured: [1, 2, 3].includes(featured) ? featured : 0,
+      duration: buildTime(body),
+      stack: stackTags(body),
     });
   }
 
@@ -124,6 +160,12 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
   for (const project of projects) {
     if (seen.has(project.slug)) errors.push(`${project.file}: slug "${project.slug}" is also used by ${seen.get(project.slug)}`);
     seen.set(project.slug, project.file);
+  }
+  const featured = projects.filter((p) => p.featured);
+  if (projects.length && featured.length !== 3) errors.push(`content/projects: ${featured.length} case studies carry "featured"; the home page needs exactly 3 (featured: 1, 2 and 3)`);
+  for (const n of [1, 2, 3]) {
+    const same = featured.filter((p) => p.featured === n);
+    if (same.length > 1) errors.push(`content/projects: "featured: ${n}" is used by ${same.map((p) => p.file).join(' and ')}`);
   }
   projects.sort((a, b) => (a.order - b.order) || a.slug.localeCompare(b.slug));
   return { projects, errors, warnings };

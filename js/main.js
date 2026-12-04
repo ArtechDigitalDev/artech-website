@@ -4,7 +4,10 @@
    3. Calendly booking widget, loaded only when the visitor gets near it
    4. Subscribe form
    5. Contact form
-   6. Analytics (only on artech-digital.com) */
+   6. Analytics (only on artech-digital.com)
+   7. Client logos: the strip waits until it is on screen, so visitors see the newest logos first
+   8. Entrances: blocks below the fold rise in as they scroll into view (styles: section 21 of styles.css),
+      and the large numbers in "Shipped, not slides" count up from 0 the first time they are seen */
 (function () {
   'use strict';
 
@@ -192,24 +195,60 @@
     if (track && track.children.length) createSlider(root);
   });
 
-  /* 3. Calendly ---------------------------------------------------------- */
+  /* 3. Calendly ----------------------------------------------------------
+     Calendly takes a few seconds to draw its calendar, so a grey copy of it (in the page's own HTML) holds
+     the space until Calendly says it is ready, then the real one fades in over it. To have it ready by the
+     time a visitor gets there, the connection to Calendly opens once the page is idle, and the calendar
+     itself loads either a little after the page has finished loading or when the visitor is two screens
+     away, whichever comes first. Visitors on Data Saver or a 2G connection only get it when they scroll near. */
   var calendar = document.querySelector('[data-calendly]');
   if (calendar) {
+    var calendarLoaded = false;
+    var whenIdle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
+    var showCalendar = function () {
+      if (calendar.classList.contains('is-ready')) return;
+      calendar.classList.add('is-ready');
+      var status = calendar.querySelector('[data-calendar-status]');
+      if (status) status.textContent = 'Booking calendar loaded';
+    };
     var loadCalendar = function () {
+      if (calendarLoaded) return;
+      calendarLoaded = true;
       var frame = document.createElement('iframe');
       var url = calendar.getAttribute('data-calendly');
       frame.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'embed_domain=' + encodeURIComponent(location.hostname || 'localhost') + '&embed_type=Inline';
       frame.title = 'Select a date and time';
-      frame.loading = 'lazy';
+      // Calendly posts a message once its calendar is on screen; if that never comes, show the frame anyway
+      frame.addEventListener('load', function () { setTimeout(showCalendar, 2500); });
+      setTimeout(showCalendar, 10000);
       calendar.appendChild(frame);
     };
+    window.addEventListener('message', function (event) {
+      if (!/^https:\/\/([a-z0-9-]+\.)?calendly\.com$/.test(event.origin)) return;
+      var name = event.data && event.data.event;
+      if (name === 'calendly.event_type_viewed' || name === 'calendly.profile_page_viewed' || name === 'calendly.page_height') showCalendar();
+    });
+    whenIdle(function () {
+      ['https://calendly.com', 'https://assets.calendly.com'].forEach(function (origin) {
+        var hint = document.createElement('link');
+        hint.rel = 'preconnect';
+        hint.href = origin;
+        hint.crossOrigin = '';
+        document.head.appendChild(hint);
+      });
+    });
+    var net = navigator.connection || {};
+    if (!net.saveData && !/(^|-)2g$/.test(net.effectiveType || '')) {
+      var preload = function () { setTimeout(function () { whenIdle(loadCalendar); }, 1500); };
+      if (document.readyState === 'complete') preload(); else window.addEventListener('load', preload);
+    }
     if ('IntersectionObserver' in window) {
       var watcher = new IntersectionObserver(function (entries) {
         if (entries.some(function (entry) { return entry.isIntersecting; })) {
           watcher.disconnect();
           loadCalendar();
         }
-      }, { rootMargin: '600px 0px' });
+      }, { rootMargin: '1600px 0px' });
       watcher.observe(calendar);
     } else {
       loadCalendar();
@@ -305,5 +344,136 @@
       if (!/^https:\/\/([a-z0-9-]+\.)?calendly\.com$/.test(event.origin)) return;
       if (event.data && event.data.event === 'calendly.event_scheduled') window.gtag('event', 'calendly_booking');
     });
+  }
+
+  /* 7. Client logos ----------------------------------------------------- */
+  // The logos scroll in a loop, newest first. Started on page load, the loop would have moved on by the time a
+  // visitor scrolls down to it, so it waits until it is half on screen, holds 2.5 s so the first logos can be read, then starts.
+  var brands = document.querySelector('.brands');
+  if (brands && 'IntersectionObserver' in window) {
+    brands.classList.add('is-waiting');
+    var brandWatcher = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      brandWatcher.disconnect();
+      setTimeout(function () { brands.classList.remove('is-waiting'); }, 2500);
+    }, { threshold: 0.5 });
+    brandWatcher.observe(brands);
+  }
+
+  /* 8. Entrances --------------------------------------------------------- */
+  // Each block below the fold starts 12px low and transparent, and settles when it scrolls into view.
+  // Cells of one strip follow each other 60ms apart (at most 5 steps). Blocks already on screen at load,
+  // hidden ones, and every block for visitors who ask for reduced motion are left alone, so nothing flickers
+  // or stays hidden. After its entrance a block gets its own transitions back (hover tints and so on).
+  var motionOK = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motionOK) {
+    var BLOCKS = [
+      '.split-head', '.audience__head', '.compare__head', '.faq__head', '.about__head', '.about__body',
+      '.contact__intro', '.tools__head', '.compare__frame', '.after', '.message', '.showcase .slider',
+      '.industry-block__title', '.industry-project__panel', '.blog-heading'
+    ];
+    var CELLS = [
+      '.proof__item', '.team-type', '.service', '.cases__item', '.member', '.step', '.faq__item',
+      '.tool-card', '.wall__item', '.industry-card', '.industry-problem__item', '.post-grid > *'
+    ];
+    var FADES = ['.brands'];
+    var cellSel = CELLS.join(',');
+    var fadeSel = FADES.join(',');
+    var fold = window.innerHeight;
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        revealer.unobserve(entry.target);
+        entry.target.classList.add('is-in');
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    var settle = function (event) {
+      if (event.target !== this || event.propertyName !== 'opacity') return;
+      this.classList.remove('reveal', 'reveal--cell', 'reveal--fade', 'is-in');
+      this.style.removeProperty('--reveal-delay');
+      this.removeEventListener('transitionend', settle);
+    };
+    document.querySelectorAll(BLOCKS.concat(CELLS, FADES).join(',')).forEach(function (el) {
+      if (el.parentElement.closest('.reveal')) return;              // inside a block that already moves
+      var box = el.getBoundingClientRect();
+      if (!box.height || box.top < fold) return;                    // hidden, or on screen at load
+      var cell = el.matches(cellSel);
+      el.classList.add('reveal');
+      if (cell) {
+        el.classList.add('reveal--cell');
+        var step = Array.prototype.indexOf.call(el.parentElement.children, el);
+        el.style.setProperty('--reveal-delay', Math.min(step, 5) * 60 + 'ms');
+      }
+      if (el.matches(fadeSel)) el.classList.add('reveal--fade');
+      el.addEventListener('transitionend', settle);
+      revealer.observe(el);
+    });
+
+    // The ivy in the "120+" review cell grows once: stem first, then the leaves (styles.css, reviews section).
+    document.querySelectorAll('.ivy').forEach(function (vine) {
+      if (vine.getBoundingClientRect().top < fold) return;
+      vine.classList.add('is-waiting');
+      var grower = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        grower.disconnect();
+        vine.classList.remove('is-waiting');
+      }, { threshold: 0.4 });
+      grower.observe(vine);
+    });
+
+    // "Shipped, not slides": numbers of 10 or more count up from 0 once, the first time the strip is half on
+    // screen (0 to 560M in jumps of 20 to 30, 0 to 26 one by one). Small ones like "~2 mo" and words like "End-to-end" stay as they are.
+    // Screen readers get the final figure from a hidden copy; the counting digits are hidden from them.
+    var proofGrid = document.querySelector('.proof__grid');
+    if (proofGrid) {
+      var counters = [];
+      proofGrid.querySelectorAll('.proof__value').forEach(function (el) {
+        var match = el.textContent.trim().match(/^([^\d]*)(\d+)(.*)$/);
+        if (!match || +match[2] < 10) return;
+        var full = el.textContent.trim();
+        var shown = document.createElement('span');
+        shown.setAttribute('aria-hidden', 'true');
+        shown.textContent = match[1] + '0' + match[3];
+        var spoken = document.createElement('span');
+        spoken.className = 'visually-hidden';
+        spoken.textContent = full;
+        el.textContent = '';
+        el.classList.add('is-counting');
+        el.append(shown, spoken);
+        counters.push({ el: el, shown: shown, before: match[1], end: +match[2], after: match[3] });
+      });
+      // Each number climbs through its own list of steps: big ones in uneven jumps of 20 to 30 (0, 23, 51, 74 ...),
+      // small ones one by one. All lists play over the same time and slow down near the end, so they land together.
+      counters.forEach(function (c) {
+        var steps = [0], n = 0;
+        while (n < c.end) {
+          n += c.end >= 100 ? 20 + Math.floor(Math.random() * 11) : 1;
+          steps.push(Math.min(n, c.end));
+        }
+        c.steps = steps;
+      });
+      var countUp = function () {
+        var start = performance.now(), length = 1600;
+        var tick = function (now) {
+          var t = Math.min((now - start) / length, 1);
+          var eased = 1 - Math.pow(1 - t, 3);                     // fast start, slow finish
+          counters.forEach(function (c) {
+            var step = c.steps[Math.round(eased * (c.steps.length - 1))];
+            c.shown.textContent = c.before + step + c.after;
+          });
+          if (t < 1) requestAnimationFrame(tick);
+          else counters.forEach(function (c) { c.el.classList.remove('is-counting'); });
+        };
+        requestAnimationFrame(tick);
+      };
+      if (counters.length) {
+        var counterWatch = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          counterWatch.disconnect();
+          setTimeout(countUp, 150);
+        }, { threshold: 0.5 });
+        counterWatch.observe(proofGrid);
+      }
+    }
   }
 })();

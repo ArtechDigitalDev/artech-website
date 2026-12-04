@@ -2,6 +2,7 @@
 title: 'UrbanView - AI GIS Platform for Urban Planning'
 slug: urbanview-ai-gis-platform-for-urban-planning
 order: 1
+featured: 1
 category: 'Real Estate'
 client: 'Real Estate Startup'
 summary: 'A public web map of Podgorica that shows what can be built on any plot. AI reads the planning PDFs, an expert reviews every value, and each number links to its source page.'

@@ -47,6 +47,13 @@ Validating with an AI agent is dramatically cheaper. One week of building vs. mo
 
 ![Infographic: from duct tape to product. Week 1, an n8n agent built in 7 days for $0; month 2, the SaaS product. Validated first, built second](/assets/img/blog/the-cheapest-way-to-validate-a-saas/from-n8n-agent-to-saas-product.webp "Week 1, the agent. Month 2, the product.")
 
+> **In the graphic:** From duct tape to product.
+>
+> - **Week 1, the agent, $0:** one messy n8n workflow, built in 7 days.
+> - **Month 2, the product:** the SaaS, with one follow-up sequence per lead.
+>
+> Validated first. Built second.
+
 The lesson is simple:
 Don't build the product first. Build the workflow, prove it works, then productize it.
 Your first version shouldn't be software. It should be evidence. ✅

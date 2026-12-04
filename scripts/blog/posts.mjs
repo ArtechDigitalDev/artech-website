@@ -114,6 +114,16 @@ function renderMarkdown(markdown, context) {
         const level = Math.min(6, token.depth + 1);
         return `<h${level}>${this.parser.parseInline(token.tokens)}</h${level}>\n`;
       },
+      // A quote that starts with "**In the graphic:**" is the words of the image above it, written out so search engines
+      // and AI assistants can read them (they cannot read text inside a picture). It shows as a small panel under the image.
+      blockquote(token) {
+        const body = this.parser.parse(token.tokens);
+        if (/^\*\*In the graphic:?\*\*/.test(token.text.trim())) return `<div class="prose__graphic-text">${body}</div>
+`;
+        return `<blockquote>
+${body}</blockquote>
+`;
+      },
       // Raw HTML in a post is shown as text, so the post reads exactly as written and cannot break the page.
       html(token) { return escapeHtml(token.text); },
       image(token) {

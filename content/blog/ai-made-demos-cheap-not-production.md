@@ -15,6 +15,13 @@ But I keep getting calls from founders after that weekend.
 
 ![Graphic from the LinkedIn post: "The price of software did not drop to zero. The price of a demo did.", with four points listed](/assets/img/blog/ai-made-demos-cheap-not-production/four-things-a-demo-does-not-show.webp "Four things a working demo does not show.")
 
+> **In the graphic:** The price of software did not drop to zero. The price of a demo did.
+>
+> 1. You do not know what you have
+> 2. Compliance does not come from a prompt
+> 3. The prototype rarely survives real data
+> 4. Day-one decisions show up in month six
+
 Here is what I see.
 1. It works. But nobody knows if it is ready.
 One founder built an entire platform with AI tools.

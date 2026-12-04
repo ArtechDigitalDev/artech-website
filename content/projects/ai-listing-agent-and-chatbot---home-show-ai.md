@@ -4,6 +4,7 @@ title: 'Home Show AI - AI Listing Agent and Chatbot'
 slug: ai-listing-agent-and-chatbot---home-show-ai
 moved: true
 order: 13
+featured: 3
 category: 'SaaS'
 summary: 'AI listing assistant that builds a full product listing from a photo or video — cutting listing creation time by 90% for Home Show marketplace sellers.'
 cover: /assets/img/projects/ai-listing-agent-and-chatbot---home-show-ai.webp

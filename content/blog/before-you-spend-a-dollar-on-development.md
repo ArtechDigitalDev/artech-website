@@ -37,6 +37,14 @@ On one project, the real logic was hidden in Excel workbooks nobody had mentione
 
 ![Graphic from the LinkedIn post: "Budgets are not lost in the code. They are lost before it.", with the five questions listed](/assets/img/blog/before-you-spend-a-dollar-on-development/five-questions-before-you-build.webp "The five questions to answer before development starts.")
 
+> **In the graphic:** Budgets are not lost in the code. They are lost before it.
+>
+> 1. Who pays for this first?
+> 2. What is the smallest version your budget fits?
+> 3. Speed or accuracy?
+> 4. What must it connect to?
+> 5. What does a real input and output look like?
+
 Here is what these questions do in practice.
 
 On a recent project, discovery surfaced features that never came up on the first call.

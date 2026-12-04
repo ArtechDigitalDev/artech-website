@@ -8,11 +8,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/projects",
-      "destination": "/#Projects",
-      "statusCode": 301
-    },
-    {
       "source": "/blog/reward-ai-driven-innovations-work",
       "destination": "/blog",
       "statusCode": 301

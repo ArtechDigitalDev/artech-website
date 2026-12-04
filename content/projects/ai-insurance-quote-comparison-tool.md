@@ -8,6 +8,7 @@ summary: 'A web app that turns a stack of insurer quote PDFs into a side-by-side
 cover: /assets/img/projects/ai-insurance-quote-comparison-tool.webp
 coverAlt: 'Title card: AI Insurance Quote Comparison Tool. Client: UK Insurance Broker.'
 date: 2026-12-02
+video: ebpwhs | Insurance Quote Comparison Tool walkthrough | A 1-minute walkthrough of the tool
 images:
   - /assets/img/projects/ai-insurance-quote-comparison-tool/quote-comparison-tool-sign-in.webp | Sign-in screen of the credit insurance quote comparison tool | The tool's sign-in screen
 ---

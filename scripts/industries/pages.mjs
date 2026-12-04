@@ -7,7 +7,6 @@ import { BASE_PATH, MENU_LABEL, countTodos, inline, plain, splitLead } from './i
 
 export const industryPath = (page) => `${BASE_PATH}/${page.slug}`;
 const CONTACT = '/#Contact';
-const PROCESS_ICONS = ['discovery', 'validation', 'pilot', 'mvp', 'launch'];      // the home page's five step icons
 // True once the site is served from the company's own domain. Until then it is the preview site, where the
 // menu also lists pages that are still in review, so the team can reach them. On the real domain the menu
 // lists published pages only: an unfinished page is never offered to visitors there.
@@ -108,16 +107,13 @@ const render = {
     <section class="industry-block industry-process">
       <div class="industry-block__inner">
         <h2 class="industry-block__title">${inline(b.heading)}</h2>
-        <ol class="process__steps">${steps.map((i, n) => {
+        <ol class="steps">${steps.map((i, n) => {
     const { lead, text } = splitLead(i.text);
     return `
-          <li class="step${n === steps.length - 1 ? ' step--final' : ''}">
-            <div class="step__rail" aria-hidden="true"><span class="step__number">${n + 1}</span><span class="step__line"></span></div>
-            <div class="step__card">
-              <img class="step__icon" src="/assets/img/icons/process-${PROCESS_ICONS[n] || 'discovery'}.svg" width="61" height="61" alt="" loading="lazy">
-              <h3 class="step__title">${inline(lead)}</h3>
-              <p class="step__text">${inline(text)}</p>
-            </div>
+          <li class="step">
+            <p class="step__label"><span class="step__num">${String(n + 1).padStart(2, '0')}</span></p>
+            <h3 class="step__title">${inline(lead)}</h3>
+            <p class="step__text">${inline(text)}</p>
           </li>`;
   }).join('')}
         </ol>

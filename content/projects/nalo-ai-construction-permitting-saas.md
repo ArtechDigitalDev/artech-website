@@ -2,6 +2,7 @@
 title: 'NALO - AI Construction Permitting SaaS'
 slug: nalo-ai-construction-permitting-saas
 order: 3
+featured: 2
 category: 'Construction'
 client: 'Startup Founder'
 summary: 'An AI SaaS that turns an address, a guided form and site photos into a permit plan set and 3D renders in minutes, checked against local building codes.'
