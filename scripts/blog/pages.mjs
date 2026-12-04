@@ -34,7 +34,8 @@ export function layout({ head, chrome, main, current }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 ${head}
-  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/main.js" defer></script>
