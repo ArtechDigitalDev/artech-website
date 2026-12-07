@@ -714,7 +714,7 @@ html = f'''<!DOCTYPE html>
     </section>
 
     <section class="cases" id="Projects"{o("section.section_projects")}>
-      <div class="cases__inner"{o("div.container-main.projects")}>
+      <div class="cases__inner" data-slider="pages"{o("div.container-main.projects")}>
         <div class="split-head">
           <div>
             <p class="split-head__kicker">Case studies</p>
@@ -722,8 +722,14 @@ html = f'''<!DOCTYPE html>
           </div>
           <a class="split-head__link" href="/projects">All case studies</a>
         </div>
-        <ul class="cases__grid cases__grid--home"><!-- native-projects -->
-        </ul>
+        <div class="slider" data-slider-viewport>
+          <ul class="slider__track cases__track" data-slider-track><!-- native-projects -->
+          </ul>
+        </div>
+        <div class="slider-nav">
+          <button class="round-button round-button--prev" type="button" data-slider-prev aria-label="Previous case studies"></button>
+          <button class="round-button round-button--next" type="button" data-slider-next aria-label="Next case studies"></button>
+        </div>
       </div>
     </section>
 

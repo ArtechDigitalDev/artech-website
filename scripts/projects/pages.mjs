@@ -130,12 +130,15 @@ ${backdrop}
   return layout({ head, chrome, main });
 }
 
-/* ---- home page: the three featured case studies ----------------------------------------------- */
+/* ---- home page: every case study in a slider, the three featured ones first -------------------- */
+// The first view is the three "featured" case studies, in their places; the arrows under the row bring the
+// others, in the order of /projects. Pictures past the first view load as they come near the screen.
 export function withHomeProjects(homeHtml, projects) {
   if (!homeHtml.includes(HOME_MARKER)) throw new Error(`index.html: the "${HOME_MARKER}" marker is missing from "Projects"`);
   const featured = projects.filter((project) => project.featured).sort((a, b) => a.featured - b.featured);
-  return homeHtml.replace(HOME_MARKER, featured.map((project) => `
-            <li class="cases__item">
+  const others = projects.filter((project) => !project.featured);
+  return homeHtml.replace(HOME_MARKER, [...featured, ...others].map((project) => `
+            <li class="slider__slide cases__item">
               ${caseCard(project)}
             </li>`).join(''));
 }

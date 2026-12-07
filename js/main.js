@@ -1,6 +1,6 @@
 /* Artech Digital - home page behaviour. Plain JavaScript, no libraries.
    1. Menu drop-down (tablet and phone)
-   2. Sliders (projects, reviews, latest posts)
+   2. Sliders (case studies, latest posts)
    3. Calendly booking widget, loaded only when the visitor gets near it
    4. Subscribe form
    5. Contact form
@@ -53,11 +53,13 @@
   });
 
   /* 2. Sliders ----------------------------------------------------------
-     Markup: [data-slider="cards|reviews"] wraps a [data-slider-viewport], its
+     Markup: [data-slider="cards|pages|reviews"] wraps a [data-slider-viewport], its
      [data-slider-track] and the [data-slider-prev] / [data-slider-next] buttons.
-       cards - slides keep their own width, the arrows move one slide
-       reviews - three per view (two on tablets, one on phones), the arrows move a full view,
-                 and the track takes the height of the tallest visible review */
+       cards - slides keep their own width, the arrows move one slide (latest posts)
+       pages - three per view (two on tablets, one on phones), the arrows move a full view (case studies)
+       reviews - as pages, and the track takes the height of the tallest visible review
+     An arrow with nothing left on its side is marked aria-disabled; when every slide fits,
+     the slider gets .is-static and the stylesheet hides both arrows. */
   function createSlider(root) {
     var kind = root.getAttribute('data-slider');
     var viewport = root.querySelector('[data-slider-viewport]');
@@ -65,19 +67,20 @@
     var prev = root.querySelector('[data-slider-prev]');
     var next = root.querySelector('[data-slider-next]');
     var slides = Array.prototype.slice.call(track.children);
+    var paged = kind === 'pages' || kind === 'reviews';
     var snaps = [0];
     var index = 0;
     var offset = 0;
 
     function perView() {
-      /* reviews: the number per view is set in the stylesheet (--per-view) */
-      return kind === 'reviews' ? (parseInt(getComputedStyle(viewport).getPropertyValue('--per-view'), 10) || 1) : 1;
+      /* pages and reviews: the number per view is set in the stylesheet (--per-view) */
+      return paged ? (parseInt(getComputedStyle(viewport).getPropertyValue('--per-view'), 10) || 1) : 1;
     }
 
     function measure() {
       var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       var step = perView();
-      if (kind === 'reviews') {
+      if (paged) {
         /* equal columns, worked out from the whole-pixel width of the viewport */
         var width = (Math.floor(viewport.getBoundingClientRect().width) - gap * (step - 1)) / step;
         slides.forEach(function (slide) { slide.style.width = width + 'px'; });
@@ -112,10 +115,35 @@
       track.style.transform = 'translate3d(' + (-x) + 'px, 0, 0)';
     }
 
+    /* Pictures in slides off to the side load lazily, which is too late once an arrow brings them in.
+       From the moment the slider is near the screen, the pictures of the view on show and of the
+       views an arrow would bring next are loaded ahead. */
+    var near = !('IntersectionObserver' in window);
+    function warm() {
+      if (!near) return;
+      var width = viewport.clientWidth;
+      var first = slides[0].getBoundingClientRect().left;
+      slides.forEach(function (slide) {
+        var x = slide.getBoundingClientRect().left - first;
+        if (x < snaps[index] - width - 1 || x > snaps[index] + 2 * width) return;
+        Array.prototype.forEach.call(slide.querySelectorAll('img[loading="lazy"]'), function (image) { image.loading = 'eager'; });
+      });
+    }
+    if (!near) {
+      var nearWatch = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        nearWatch.disconnect();
+        near = true;
+        warm();
+      }, { rootMargin: '600px 0px' });
+      nearWatch.observe(root);
+    }
+
     function go(to) {
       index = Math.max(0, Math.min(to, snaps.length - 1));
       move(snaps[index]);
       fitHeight();
+      warm();
       prev.setAttribute('aria-disabled', String(index === 0));
       next.setAttribute('aria-disabled', String(index === snaps.length - 1));
       root.classList.toggle('is-static', snaps.length === 1);   /* everything fits: no arrows */
@@ -128,6 +156,31 @@
 
     prev.addEventListener('click', function () { go(index - 1); });
     next.addEventListener('click', function () { go(index + 1); });
+
+    /* Keyboard: a card reached with Tab is brought into view. (A mouse click also focuses a card,
+       but must not move the row under the pointer, so only keyboard focus counts.) */
+    track.addEventListener('focusin', function (event) {
+      var keyboard = false;
+      try { keyboard = event.target.matches(':focus-visible'); } catch (error) { keyboard = true; }
+      if (!keyboard) return;
+      var slide = event.target;
+      while (slide && slide.parentNode !== track) slide = slide.parentNode;
+      if (!slide) return;
+      var box = slide.getBoundingClientRect();
+      var view = viewport.getBoundingClientRect();
+      if (box.left >= view.left - 1 && box.right <= view.right + 1) return;
+      var x = box.left - slides[0].getBoundingClientRect().left;
+      var target = 0;
+      snaps.forEach(function (snap, i) { if (snap <= x + 0.5) target = i; });
+      go(target);
+    });
+    /* The section clips the row. A browser may still scroll that clipped box sideways to show a
+       focused or searched-for card, which would shift the whole section: put it back. */
+    var clip = root.parentNode;
+    while (clip && clip !== document.body && getComputedStyle(clip).overflowX === 'visible') clip = clip.parentNode;
+    if (clip && clip !== document.body) {
+      clip.addEventListener('scroll', function () { if (clip.scrollLeft) clip.scrollLeft = 0; });
+    }
 
     /* Drag with mouse, pen or finger */
     var drag = null;
@@ -370,7 +423,7 @@
   if (motionOK) {
     var BLOCKS = [
       '.split-head', '.audience__head', '.compare__head', '.faq__head', '.about__head', '.about__body',
-      '.contact__intro', '.tools__head', '.compare__frame', '.after', '.message', '.showcase .slider',
+      '.contact__intro', '.tools__head', '.compare__frame', '.after', '.message', '.showcase .slider', '.cases .slider',
       '.industry-block__title', '.industry-project__panel', '.blog-heading'
     ];
     var CELLS = [

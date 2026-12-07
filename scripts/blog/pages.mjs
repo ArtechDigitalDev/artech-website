@@ -321,9 +321,9 @@ export function withHomeSeo(homeHtml) {
 /* ---- home page: newest posts first in "Our Latest Posts" ------------------------------------- */
 export function withHomePosts(homeHtml, posts) {
   if (!homeHtml.includes(HOME_MARKER)) throw new Error(`index.html: the "${HOME_MARKER}" marker is missing from "Our Latest Posts"`);
-  const cards = posts.slice(0, HOME_POSTS).map((post) => `
+  const cards = posts.slice(0, HOME_POSTS).map((post, i) => `
             <li class="slider__slide">
-              ${postCard(post, { level: 3, idPrefix: 'home-', eager: true })}
+              ${postCard(post, { level: 3, idPrefix: 'home-', eager: i < 3 })}
             </li>`).join('');
   return homeHtml.replace(HOME_MARKER, cards);
 }

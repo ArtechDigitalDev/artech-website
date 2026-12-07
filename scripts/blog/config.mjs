@@ -53,7 +53,7 @@ export const BLOG_PAGE = {
 };
 
 export const POSTS_PER_PAGE = 9;     // grid cards shown before "Load more posts" (the featured post is extra)
-export const HOME_POSTS = 3;         // newest posts shown first in the home page's "Our Latest Posts"
+export const HOME_POSTS = 9;         // newest posts in the home page's "Our Latest Posts" slider (three fit a wide screen; the arrows bring the rest)
 export const WORDS_PER_MINUTE = 200; // for "X min read"
 export const EXCERPT_MAX = 160;
 

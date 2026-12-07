@@ -254,6 +254,11 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .round-button--next:hover { background-position: 60%; border-color: #bcf34da6; }
 .round-button--solid,
 .round-button--solid:hover { border-color: var(--color-accent); background-color: var(--color-accent); }
+/* A slider arrow with nothing left on its side (js/main.js section 2 sets aria-disabled) */
+.round-button[aria-disabled="true"],
+.round-button[aria-disabled="true"]:hover,
+.round-button[aria-disabled="true"]:active { border-color: #ffffff40; background-color: transparent; background-position: 50%; opacity: .45; cursor: default; transform: none; }
+.round-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
 /* Section heading: centred title with an optional orange line under it */
 .section-heading { margin-bottom: var(--space-12); text-align: center; }
@@ -474,7 +479,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 
 /* Case studies: three on the home page, all of them at /projects. A product screen on a raised panel,
    then tags (industry, build time, stack), title and summary. The whole card is one link. */
-.cases { position: relative; padding: 5.1875rem var(--gutter) 8rem; background-color: var(--color-bg); }
+.cases { position: relative; padding: 5.1875rem var(--gutter) 8rem; background-color: var(--color-bg); overflow: hidden; }
 .cases__inner { max-width: var(--container); margin: 0 auto; }
 .cases__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
 .cases__item { display: flex; }
@@ -491,14 +496,14 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .case__title { margin-bottom: var(--space-3); font-size: 1.25rem; font-weight: var(--weight-bold); line-height: 1.3; text-wrap: balance; }
 .case__text { line-height: var(--leading-copy); text-wrap: pretty; opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .case, .case__image { transition: none; } .case:hover .case__image { transform: none; } }
+/* Home page: every case study in one row, three per view (two on tablets, one on phones). The arrows under
+   the row move a full view (js/main.js section 2, "pages"); the next card shows at the edge of the screen. */
+.cases .slider { --per-view: 3; }
+.cases .slider__track { align-items: stretch; gap: var(--space-6); }
+.cases .slider__slide { width: calc((100% - (var(--per-view) - 1) * var(--space-6)) / var(--per-view)); }
 @media screen and (max-width: 991px) {
   .cases__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* Home page: three cards do not split into two columns, so each becomes a row: screen left, words right */
-  .cases__grid--home { grid-template-columns: minmax(0, 1fr); }
-  .cases__grid--home .case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .cases__grid--home .case__shot { aspect-ratio: auto; min-height: 15rem; padding-bottom: var(--space-5); border-right: 1px solid #ffffff1a; border-bottom: 0; }
-  .cases__grid--home .case__image { position: relative; height: 100%; border-radius: .625rem; }
-  .cases__grid--home .case__body { justify-content: center; }
+  .cases .slider { --per-view: 2; }
 }
 
 /* 8. Card sliders (Projects, Latest posts) ---------------------------------- */
@@ -526,6 +531,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .card__more:hover .card__more-icon { transform: translateX(10%); }
 
 .slider-nav { position: relative; display: flex; justify-content: flex-end; align-items: center; gap: var(--space-4); margin-top: var(--space-8); }
+.is-static > .slider-nav { display: none; }   /* every slide fits: nothing to move, so no arrows */
 
 /* 9. Team ------------------------------------------------------------------ */
 /* Team (4 Dec 2026, from a reference): heading left + intro right, then one flat strip of eight cells,
@@ -1047,10 +1053,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .proof { margin-bottom: var(--space-12); }
   .split-head { flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-6); }
   .cases { padding-top: 4rem; padding-bottom: 4rem; }
-  .cases__grid, .cases__grid--home { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .cases__grid--home .case { display: flex; }
-  .cases__grid--home .case__shot { aspect-ratio: 16 / 10; min-height: 0; padding-bottom: 0; border-right: 0; border-bottom: 1px solid #ffffff1a; }
-  .cases__grid--home .case__image { border-radius: .625rem .625rem 0 0; }
+  .cases__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .cases .slider { --per-view: 1; }
   .case__shot { padding: var(--space-4) var(--space-4) 0; }
   .case__body { padding: var(--space-5) var(--space-5) var(--space-6); }
   .case__title { font-size: 1.125rem; }
