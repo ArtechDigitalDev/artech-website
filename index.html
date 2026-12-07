@@ -740,11 +740,16 @@
         <div class="site-footer__subscribe">
           <p class="site-footer__label site-footer__label--strong">Subscribe</p>
           <p class="site-footer__label site-footer__label--intro">Stay Connected with Us</p>
-          <form class="subscribe" data-subscribe>
+          <form class="subscribe" method="post" data-subscribe data-endpoint="https://api.web3forms.com/submit">
+            <input type="hidden" name="access_key" value="d11d7272-818c-457d-8626-56134d8d240f">
+            <input type="hidden" name="subject" value="Subscribe - Footer">
+            <input type="hidden" name="from_name" value="Artech Digital website">
             <div class="subscribe__row">
-              <input class="subscribe__field" type="email" name="email" maxlength="256" placeholder="Your Email Here" aria-label="Email address">
-              <input class="subscribe__submit" type="submit" value="Join">
+              <input class="subscribe__field" type="email" name="email" autocomplete="email" maxlength="256" placeholder="Your Email Here" aria-label="Email address" required>
+              <input class="subscribe__submit" type="submit" value="Join" data-sending="Joining…">
             </div>
+            <div class="message__trap" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+            <p class="subscribe__error" role="alert" hidden>Something went wrong. Please email <a href="mailto:artur@artech-digital.com">artur@artech-digital.com</a>.</p>
             <p class="subscribe__message" role="status" hidden>Thank you! Your submission has been received!</p>
           </form>
           <p class="site-footer__note">By subscribing, you agree to our <a class="site-footer__note-link" href="/privacy">Privacy Policy</a>.</p>

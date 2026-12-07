@@ -310,14 +310,51 @@
   }
 
   /* 4. Subscribe form -----------------------------------------------------
-     Nothing is sent anywhere yet: connect this to your mailing-list service.
-     Until then the form only shows the confirmation message. */
+     Posts the email address as JSON to the address in data-endpoint (Web3Forms,
+     as the contact form in part 5 does), which emails each sign-up to the site
+     owner's inbox. On success the field gives way to the thank-you message; on
+     any failure the error line (with the email address) shows and the typed
+     address stays. Spam: the same hidden box and three-second wait as part 5. */
   var form = document.querySelector('[data-subscribe]');
   if (form) {
+    var footerOpened = Date.now();
+    var joinButton = form.querySelector('[type="submit"]');
+    var joinLabel = joinButton.value;
+    var joinError = form.querySelector('.subscribe__error');
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      form.querySelector('.subscribe__row').hidden = true;
-      form.querySelector('.subscribe__message').hidden = false;
+      if (joinButton.disabled) return;
+      joinError.hidden = true;
+      var endpoint = form.getAttribute('data-endpoint');
+
+      var data = {};
+      var trapped = Date.now() - footerOpened < 3000;
+      Array.prototype.forEach.call(form.elements, function (field) {
+        if (!field.name) return;
+        if (field.type === 'checkbox') { if (field.checked) trapped = true; return; }
+        data[field.name] = field.value.trim();
+      });
+      if (trapped || !endpoint || !data.email) { joinError.hidden = false; return; }
+
+      joinButton.disabled = true;
+      joinButton.value = joinButton.getAttribute('data-sending') || joinLabel;
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json().catch(function () { return {}; });
+      }).then(function (result) {
+        if (result && result.success === false) throw new Error('rejected');
+        form.querySelector('.subscribe__row').hidden = true;
+        form.querySelector('.subscribe__message').hidden = false;
+      }).catch(function () {
+        joinError.hidden = false;
+      }).then(function () {
+        joinButton.disabled = false;
+        joinButton.value = joinLabel;
+      });
     });
   }
 

@@ -1697,6 +1697,11 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
 .subscribe__field:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px #bcf34d2e; }
 .subscribe__submit { padding: .75rem 2rem; border-radius: var(--radius-2); background-color: var(--color-primary); color: var(--color-on-primary); font-weight: var(--weight-medium); }
 .subscribe__submit:hover { box-shadow: 0 .5rem 2rem #bcf34d40; font-weight: var(--weight-medium); }
+.subscribe__submit:disabled { opacity: .7; cursor: default; box-shadow: none; }
+/* After "Join": the thank-you line in place of the field, or the error line with the email address under it */
+.subscribe__message, .subscribe__error { padding: var(--space-3) var(--space-4); border: 1px solid #bcf34d59; border-radius: .75rem; background-color: #bcf34d14; color: var(--color-text); font-size: var(--text-base); line-height: var(--leading-copy); text-align: left; }
+.subscribe__error { margin-top: var(--space-3); border-color: #ff9f8f66; background-color: #ff9f8f14; color: #ffc4b8; }
+.subscribe__error a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 
 /* One page width: every section lines up on the same left edge */
 .showcase__inner, .contact__inner, .tools, .contact__message { max-width: var(--container); }
@@ -1833,7 +1838,7 @@ html .reveal.is-in { opacity: 1; transform: none; transition: opacity var(--dur-
 .tool:not([hidden]) { animation: motion-in var(--dur-state) var(--ease-out); }
 .field__label { transition: color var(--dur-hover) var(--ease-out); }
 .field__input { transition: border-color var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
-.message__done:not([hidden]), .message__error:not([hidden]), .subscribe__message:not([hidden]) { animation: motion-in var(--dur-state) var(--ease-out); }
+.message__done:not([hidden]), .message__error:not([hidden]), .subscribe__message:not([hidden]), .subscribe__error:not([hidden]) { animation: motion-in var(--dur-state) var(--ease-out); }
 .subscribe__field { transition: border-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
 .subscribe__submit { transition: box-shadow var(--dur-state) var(--ease-out), transform var(--dur-hover) var(--ease-out); }
 .subscribe__submit:active { transform: scale(.98); }

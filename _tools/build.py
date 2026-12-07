@@ -472,6 +472,9 @@ WEB3FORMS_KEY = 'd11d7272-818c-457d-8626-56134d8d240f'
 CONTACT_ENDPOINT = 'https://api.web3forms.com/submit' if WEB3FORMS_KEY else ''
 CONTACT_HIDDEN = {k: v for k, v in {'access_key': WEB3FORMS_KEY, 'subject': 'Contact Form - Home', 'from_name': 'Artech Digital website'}.items() if v}
 CONTACT_EMAIL = 'artur@artech-digital.com'
+# The footer's "Subscribe" form goes the same way (js/main.js part 4): each sign-up is an email to that inbox
+# with this subject. It is not a mailing list; the addresses have to be copied from those emails.
+SUBSCRIBE_HIDDEN = {**CONTACT_HIDDEN, 'subject': 'Subscribe - Footer'}
 # Left of the booking calendar, in the words of the user's reference design (2026-12-04).
 CALL_KICKER = 'Strategy call'
 CALL_TITLE = 'What you get from 30 minutes with us'
@@ -1026,11 +1029,14 @@ html = f'''<!DOCTYPE html>
         <div class="site-footer__subscribe"{o("div.content-column_footer.right")}>
           <p class="site-footer__label site-footer__label--strong"{o("div.footer_text.weight-medium")}>Subscribe</p>
           <p class="site-footer__label site-footer__label--intro">Stay Connected with Us</p>
-          <form class="subscribe" data-subscribe{o("div.footer_form-block.w-form")}>
+          <form class="subscribe" method="post" data-subscribe data-endpoint="{escape(CONTACT_ENDPOINT)}"{o("div.footer_form-block.w-form")}>{"".join(f"""
+            <input type="hidden" name="{escape(k)}" value="{escape(v)}">""" for k, v in SUBSCRIBE_HIDDEN.items())}
             <div class="subscribe__row"{o("div.form-box_footer")}>
-              <input class="subscribe__field" type="email" name="email" maxlength="256" placeholder="Your Email Here" aria-label="Email address"{o("input.text-field_footer.w-input")}>
-              <input class="subscribe__submit" type="submit" value="Join"{o("input.sumbit-button_footer.w-button")}>
+              <input class="subscribe__field" type="email" name="email" autocomplete="email" maxlength="256" placeholder="Your Email Here" aria-label="Email address" required{o("input.text-field_footer.w-input")}>
+              <input class="subscribe__submit" type="submit" value="Join" data-sending="Joining…"{o("input.sumbit-button_footer.w-button")}>
             </div>
+            <div class="message__trap" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+            <p class="subscribe__error" role="alert" hidden>Something went wrong. Please email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
             <p class="subscribe__message" role="status" hidden>Thank you! Your submission has been received!</p>
           </form>
           <p class="site-footer__note"{o("div.additional-text_footer")}>By subscribing, you agree to our <a class="site-footer__note-link" href="/privacy"{o("a.additional-link_privacy")}>Privacy Policy</a>.</p>
