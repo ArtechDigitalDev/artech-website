@@ -586,8 +586,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .member--lead .member__name { margin-bottom: var(--space-2); font-size: var(--text-step-title); line-height: 1.2; }
 .member__title { margin-bottom: var(--space-3); color: var(--color-text-3); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.4; }
 .member__bio { color: var(--color-text-2); font-size: var(--text-md); line-height: var(--leading-copy); text-wrap: pretty; }
-.member__link { flex: none; padding: var(--space-3) 0; color: var(--color-lime); font-size: var(--text-md); line-height: 1.2; text-decoration: underline; text-underline-offset: .25em; white-space: nowrap; }
-.member__link:hover { text-decoration-thickness: 2px; }
+.member__link { display: inline-flex; flex: none; align-items: center; gap: var(--space-2); padding: var(--space-3) 0; color: var(--color-lime); font-size: var(--text-md); line-height: 1.2; white-space: nowrap; }
+.member__link-logo { flex: none; width: 1.5rem; height: 1.5rem; }   /* LinkedIn's "in" mark, before the word */
+.member__link-text { text-decoration: underline; text-underline-offset: .25em; }
+.member__link:hover .member__link-text { text-decoration-thickness: 2px; }
 /* The whole founder card opens his LinkedIn profile ("open in new tab if click on Artur Abdullin tile"): the
    link's hit area is stretched over the card, so there is still one link to tab to and to read out. */
 .member__link::after { position: absolute; inset: 0; border-radius: var(--radius-2); content: ""; }
