@@ -4,7 +4,7 @@ title: 'CJ Analytics Suite - Interview & Survey Analytics Platform'
 slug: cj-analytics-suite---interview-survey-analytics-platform
 moved: true
 order: 33
-category: 'SaaS'
+category: 'Research'
 summary: 'An AI-powered qualitative research platform that transcribes interviews, generates personas and journey maps, and delivers visually rich insight reports - turning raw stakeholder feedback into actionable recommendations.'
 cover: /assets/img/projects/cj-analytics-suite---interview-survey-analytics-platform.webp
 coverAlt: 'Cover image of the project CJ Analytics Suite - Interview & Survey Analytics Platform'

@@ -4,7 +4,7 @@ title: 'IngredientAI - Smart Ingredients AI Platform SaaS'
 slug: ingredientai---smart-ingredients-ai-platform-saas
 moved: true
 order: 31
-category: 'SaaS'
+category: 'Manufacturing'
 summary: 'An internal AI-powered ingredient intelligence platform for the flavor and fragrance industry - unifying 30,000+ ingredients, supplier data, and quotation management into a single chat-driven hub to eliminate lost same-day quote revenue.'
 cover: /assets/img/projects/ingredientai---smart-ingredients-ai-platform-saas.webp
 coverAlt: 'Cover image of the project IngredientAI - Smart Ingredients AI Platform SaaS'

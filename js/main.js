@@ -422,7 +422,7 @@
   var motionOK = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (motionOK) {
     var BLOCKS = [
-      '.split-head', '.audience__head', '.compare__head', '.faq__head', '.about__head', '.about__body',
+      '.split-head', '.team__head', '.audience__head', '.compare__head', '.faq__head',
       '.contact__intro', '.tools__head', '.compare__frame', '.after', '.message', '.showcase .slider', '.cases .slider',
       '.industry-block__title', '.industry-project__panel', '.blog-heading'
     ];
@@ -463,7 +463,7 @@
       revealer.observe(el);
     });
 
-    // The ivy in the "120+" review cell grows once: stem first, then the leaves (styles.css, reviews section).
+    // The ivy in the "150+" review cell grows once: stem first, then the leaves (styles.css, reviews section).
     document.querySelectorAll('.ivy').forEach(function (vine) {
       if (vine.getBoundingClientRect().top < fold) return;
       vine.classList.add('is-waiting');
@@ -476,12 +476,14 @@
     });
 
     // "Shipped, not slides": numbers of 10 or more count up from 0 once, the first time the strip is half on
-    // screen (0 to 560M in jumps of 20 to 30, 0 to 26 one by one). Small ones like "~2 mo" and words like "End-to-end" stay as they are.
+    // screen (0 to 560M in jumps of 20 to 30, +0% to +50% and 0 to 26 one by one). A "before → after" figure
+    // like "40 → 2 min" stays as it is: it comes with its own spoken copy, and counting its first half would mislead.
     // Screen readers get the final figure from a hidden copy; the counting digits are hidden from them.
     var proofGrid = document.querySelector('.proof__grid');
     if (proofGrid) {
       var counters = [];
       proofGrid.querySelectorAll('.proof__value').forEach(function (el) {
+        if (el.children.length) return;
         var match = el.textContent.trim().match(/^([^\d]*)(\d+)(.*)$/);
         if (!match || +match[2] < 10) return;
         var full = el.textContent.trim();

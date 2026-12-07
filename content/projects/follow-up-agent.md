@@ -4,7 +4,7 @@ title: 'Touchbase AI - AI Follow-Up Automation SaaS'
 slug: follow-up-agent
 moved: true
 order: 11
-category: 'SaaS'
+category: 'Sales'
 summary: 'Our own AI follow-up SaaS. Since we moved our sales onto it, we close 50% more deals - every lead gets a personalized email/SMS cadence, with zero manual sequencing.'
 cover: /assets/img/projects/follow-up-agent.webp
 coverAlt: 'Cover image of the project Touchbase AI - AI Follow-Up Automation SaaS'

@@ -23,9 +23,9 @@ export const FOUNDER = {
   name: 'Artur Abdullin',
   title: 'Founder & CEO',
   photo: '/assets/img/team/artur-a.webp',
-  // Artur's LinkedIn profile, e.g. 'https://www.linkedin.com/in/...'. Left empty because it was not
-  // supplied. When filled in, his name on post pages links here and search engines are told about it.
-  linkedin: '',
+  // Artur's LinkedIn profile (supplied by the user on 7 Dec 2026). His card in the team section opens it,
+  // his name on post pages links to it and search engines are told about it. Empty = none of the three.
+  linkedin: 'https://www.linkedin.com/in/artech-digital',
 };
 
 // The company, as the home page describes it to search engines and AI assistants (Organization data).

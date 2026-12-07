@@ -296,6 +296,18 @@ function homeData(homeHtml) {
   return [organization, ...(questions.length ? [faq] : [])];
 }
 
+/* ---- home page: the founder's LinkedIn link in the team section ---------------------------------- */
+// _tools/build.py leaves a marker in Artur's card. The link is written here so that its address lives in one
+// place: FOUNDER.linkedin in config.mjs, which also links his name on post pages. No address, no link.
+const FOUNDER_LINK_MARKER = '<!-- founder-linkedin -->';
+export function withFounderLink(homeHtml) {
+  if (!homeHtml.includes(FOUNDER_LINK_MARKER)) throw new Error(`index.html: the "${FOUNDER_LINK_MARKER}" marker is missing from the team section`);
+  const link = FOUNDER.linkedin
+    ? `<a class="member__link" href="${esc(FOUNDER.linkedin)}" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> profile of ${esc(FOUNDER.name)} (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>`
+    : '';
+  return homeHtml.replace(FOUNDER_LINK_MARKER, link);
+}
+
 export function withHomeSeo(homeHtml) {
   const title = (/<title>([^<]*)<\/title>/.exec(homeHtml) || [])[1] || SITE_NAME;
   const img = DEFAULT_SHARE_IMAGE;

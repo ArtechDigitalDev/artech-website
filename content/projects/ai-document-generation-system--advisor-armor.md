@@ -4,7 +4,7 @@ title: 'Advisor Armor - AI Document Generation System'
 slug: ai-document-generation-system--advisor-armor
 moved: true
 order: 19
-category: 'SaaS'
+category: 'Finance'
 summary: 'AI-driven compliance document generator that automates risk reports and policies for financial firms, slashing turnaround time and manual effort.'
 cover: /assets/img/projects/ai-document-generation-system--advisor-armor.webp
 coverAlt: 'Cover image of the project Advisor Armor - AI Document Generation System'

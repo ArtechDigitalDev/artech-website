@@ -7,7 +7,7 @@ Repeating blocks (22 project cards, 100 post cards, 12 logos x 3) come from
 home-data.json; everything else is written out below by hand. The output is a
 plain static page: once index.html exists, this script is not needed to run it.
 """
-import json, os, re, shutil, sys
+import json, math, os, re, shutil, sys
 from html import escape
 from urllib.parse import unquote
 from PIL import Image
@@ -124,9 +124,9 @@ def number_words(n):
     if n < 100: return tens[n // 10 - 2] + ('' if n % 10 == 0 else '-' + ones[n % 10])
     return str(n)
 PROOF = [
-    ('~2 mo', 'from kickoff to a finished HIPAA-ready intake assistant', 'MediFlow AI · mental health clinics, US', '/projects/intake-agent--medical-paperwork-automation'),
+    ('40 → 2 min', 'to build a client-ready quote comparison that a broker used to build by hand', 'UK credit insurance brokerage · quote comparison tool', '/projects/ai-insurance-quote-comparison-tool'),
     ('560M', 'items in the product database behind an AI listing agent, built in 2.5 months', 'Home Show AI · marketplace', '/projects/ai-listing-agent-and-chatbot---home-show-ai'),
-    ('End-to-end', 'government bidding, from SAM.gov discovery to proposal, run by agents and delivered in 2 months', 'BHPE · government contracting', '/projects/ai-procurement-agent'),
+    ('+50%', 'more deals closed since we moved our own sales follow-up onto Touchbase AI', 'Touchbase AI · our own SaaS', '/projects/follow-up-agent'),
     (str(CASE_STUDIES), 'documented case studies across health, law, SaaS, real estate and more', 'All on this site, with the timeline of each build', '#Projects'),
 ]
 # Copy updates made on www.artech-digital.com after the 26 Nov 2026 capture. The texts below are the
@@ -181,12 +181,12 @@ PROCESS_BUTTON = 'Talk about the full journey'
 
 # Comparison table ("Why not just hire a freelancer?"): added 4 Dec 2026 from a reference the user supplied,
 # its words kept except the case-study count, which is read from content/projects (the reference said 22).
-# 120+ reviews and 96%+ JSS are already on the site; the rest (team roles, "fixed price per phase") is the
+# 150+ reviews (120+ until 7 Dec 2026) and 96%+ JSS are already on the site; the rest (team roles, "fixed price per phase") is the
 # reference's claim and needs Artur's approval like the process banner.
 COMPARE_KICKER = 'Comparison'
 COMPARE_TITLE = 'You could. Here’s what changes when you don’t.'
 COMPARE_SUB = 'Why not just hire a freelancer?'
-# Decoration for the "120+ reviews" cell: an original ivy vine hanging from the top (drawn by
+# Decoration for the "150+ reviews" cell: an original ivy vine hanging from the top (drawn by
 # "Logo sources/make_ivy.py", inspired by a reference picture the user sent). Colours and the grow-in are in CSS.
 IVY_SVG = '<svg class="ivy" viewBox="0 0 400 360" aria-hidden="true" focusable="false"><defs><g id="ivy-leaf"><path class="ivy__stalk" d="M0,0 V-12"/><g transform="translate(0,-12)"><path class="ivy__light" d="M0,-6 C10,2 26,4 34,-4 C36,-12 34,-18 30,-22 C44,-26 56,-36 58,-46 C46,-52 34,-52 26,-56 C26,-76 12,-90 0,-100 C-12,-90 -26,-76 -26,-56 C-34,-52 -46,-52 -58,-46 C-56,-36 -44,-26 -30,-22 C-34,-18 -36,-12 -34,-4 C-26,4 -10,2 0,-6Z"/><path class="ivy__dark" d="M0,-6 C10,2 26,4 34,-4 C36,-12 34,-18 30,-22 C44,-26 56,-36 58,-46 C46,-52 34,-52 26,-56 C26,-76 12,-90 0,-100Z"/><path class="ivy__vein" d="M0,-4 V-88 M0,-34 L48,-45 M0,-34 L-48,-45 M0,-14 L28,-5 M0,-14 L-28,-5"/></g></g><linearGradient id="ivy-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".42" stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="ivy-mask"><rect width="400" height="360" fill="url(#ivy-fade)"/></mask></defs><g mask="url(#ivy-mask)"><path class="ivy__stem" pathLength="1" d="M300,-6 C288,40 318,72 304,114 S278,174 294,216 S310,262 292,312"/><path class="ivy__stem ivy__stem--branch" pathLength="1" d="M300,-4 C270,22 236,8 204,24 S146,50 112,40 S70,30 50,56"/><path class="ivy__tendril" d="M304,94 c12,-6 24,2 20,13 c-3,8 -14,8 -15,1 c-1,-5 5,-7 8,-3"/><path class="ivy__tendril" d="M290,190 c-13,-3 -23,7 -18,17 c4,7 14,6 14,-1 c0,-5 -6,-6 -8,-2"/><path class="ivy__tendril" d="M180,34 c-2,12 8,20 17,14 c6,-5 3,-13 -3,-12 c-4,1 -4,6 0,7"/><g class="ivy__leaf" style="--d:314ms"><use href="#ivy-leaf" transform="translate(298,20) rotate(-50) scale(0.92)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:436ms"><use href="#ivy-leaf" transform="translate(304,58) rotate(62) scale(0.84)"/></g><g class="ivy__leaf" style="--d:583ms"><use href="#ivy-leaf" transform="translate(304,104) rotate(-70) scale(0.78)"/></g><g class="ivy__leaf" style="--d:718ms"><use href="#ivy-leaf" transform="translate(292,146) rotate(76) scale(0.68)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:853ms"><use href="#ivy-leaf" transform="translate(288,188) rotate(-62) scale(0.58)"/></g><g class="ivy__leaf" style="--d:986ms"><use href="#ivy-leaf" transform="translate(298,230) rotate(70) scale(0.5)"/></g><g class="ivy__leaf" style="--d:1114ms"><use href="#ivy-leaf" transform="translate(296,270) rotate(-36) scale(0.42)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:1236ms"><use href="#ivy-leaf" transform="translate(292,308) rotate(160) scale(0.34)"/></g><g class="ivy__leaf" style="--d:411ms"><use href="#ivy-leaf" transform="translate(252,15) rotate(172) scale(0.66)"/></g><g class="ivy__leaf" style="--d:486ms"><use href="#ivy-leaf" transform="translate(228,16) rotate(-18) scale(0.42)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:567ms"><use href="#ivy-leaf" transform="translate(204,25) rotate(196) scale(0.6)"/></g><g class="ivy__leaf" style="--d:726ms"><use href="#ivy-leaf" transform="translate(158,44) rotate(166) scale(0.54)"/></g><g class="ivy__leaf" style="--d:795ms"><use href="#ivy-leaf" transform="translate(136,46) rotate(16) scale(0.36)"/></g><g class="ivy__leaf ivy__leaf--deep" style="--d:865ms"><use href="#ivy-leaf" transform="translate(112,40) rotate(192) scale(0.48)"/></g><g class="ivy__leaf" style="--d:982ms"><use href="#ivy-leaf" transform="translate(74,36) rotate(168) scale(0.4)"/></g><g class="ivy__leaf" style="--d:1070ms"><use href="#ivy-leaf" transform="translate(50,56) rotate(204) scale(0.32)"/></g></g></svg>'
 
@@ -196,12 +196,12 @@ COMPARE = [
     ('Time to production', 'Depends on availability', 'Hiring + ramp-up first', 'Typically ~2 months (see case studies)'),
     ('Scope & price', 'Hourly, open-ended', 'Salary + equity + overhead', 'Fixed scope, fixed price per phase'),
     ('If someone leaves', 'Project stalls', 'Knowledge walks out', 'Team continuity, documented handoff'),
-    ('Track record you can check', 'Varies', 'A résumé', f'120+ verified reviews, 96%+ JSS, {CASE_STUDIES} case studies'),
+    ('Track record you can check', 'Varies', 'A résumé', f'150+ verified reviews, 96%+ JSS, {CASE_STUDIES} case studies'),
 ]
 # Team changes made after the capture (the live site still shows the old list).
 TEAM_REMOVED = {'Sabina A'}
 # New members. The photo is a ready-made file in assets/img/team/: 865 x 817 with the same
-# blue-to-purple background as the others.
+# blue-to-purple background as the others. It is the original the card photo is cut from, so it stays there.
 TEAM_ADDED = [
     {'name': 'Mos R', 'role': 'FullStack Automation Engineer/VA', 'photo': 'team/mostafizur-rahman.webp'},
 ]
@@ -209,29 +209,107 @@ TEAM_ADDED = [
 # its order, its role names and its heading words; the number in the heading is counted from the list.
 # "No subcontractors, no bench" and "a PM, a solutions architect and an ML engineer by name" are the
 # reference's claims and need Artur's approval like the process banner.
+# Since 7 Dec 2026 it follows a second reference ("change the design to the new attached design"): heading
+# and intro in one column, Artur in a wide card of his own (full name, full title, one line about him and a
+# LinkedIn link), then the other seven as a row of cards, their names with a full stop after the initial.
+# "Ex-engineer at Google and NGINX/F5" is that reference's claim and needs Artur's approval too.
+# The LinkedIn link is written by scripts/build.mjs in place of the marker in his card, from FOUNDER.linkedin
+# in scripts/blog/config.mjs (one address for the whole site); while that is empty there is no link.
 TEAM_ROLE = {
-    'Artur A': 'Founder & MD',
     'Mosh H': 'Gen AI Engineer',
     'Mos R': 'Full Stack AI Engineer',
+    'Dmytro Z': 'UX/UI Designer',
 }
-TEAM_KICKER = 'The team'
-TEAM_INTRO = 'Every project gets a PM, a solutions architect and an ML engineer by name - the same people from the first call to handoff.'
-# Order on the page: left to right in one row (four per row on tablets, two on phones), as in the reference.
+TEAM_LEAD = {
+    'key': 'Artur A',
+    'name': 'Artur Abdullin',
+    'role': 'Founder & Managing Director',
+    'bio': 'Ex-engineer at Google and NGINX/F5. You talk to him on the first call, not a sales rep.',
+}
+TEAM_INTRO = 'Every project gets a PM, a solutions architect and an ML engineer by name. The same people from the first call to handoff.'
+# Order on the page: Artur's card first, then left to right in one row (four per row on tablets, two on phones).
 TEAM_ORDER = ['Artur A', 'Dmitry K', 'Dmitry S', 'Mosh H', 'Mos R', 'Kristina D', 'Dmytro Z', 'Tony B']
-members = {}
+# Card photos (7 Dec 2026, "full face are not visible and looks a bit unorganized"). The originals are
+# near-square head shots framed every which way: some heads fill the photo, some are small and sit low. A
+# wide crop cut hair and chins, and shown whole they looked uneven. So each card gets its own copy, cut from
+# the original so that the top of the hair and the chin sit on the same two lines in every card, and the card
+# shows that copy whole (.member__photo has the same 18:17 shape).
+# TEAM_FRAME: top of the hair, chin and middle of the face as fractions of the original, read off by eye.
+# None shows the photo whole: Kristina's is a close-up that fills its photo, so it cannot be set back.
+# After changing a line, delete that person's "-card.webp" so it is made again.
+# The founder's card has such a copy too since 7 Dec 2026 ("Artur image is smaller than other ... make it
+# similar"): same framing, and the CSS gives it the same size as the photos in the cards under it. The
+# strategy call box and the post pages keep his photo as it is (founder_photo).
+TEAM_CARD = (648, 612)
+TEAM_HAIR, TEAM_CHIN = 0.06, 0.85
+TEAM_FRAME = {
+    'Artur A': (0.106, 0.800, 0.52),
+    'Dmitry K': (0.058, 0.850, 0.47),
+    'Dmitry S': (0.037, 0.610, 0.52),
+    'Mosh H': (0.035, 0.830, 0.50),
+    'Mos R': (0.081, 0.840, 0.53),
+    'Kristina D': None,
+    'Dmytro Z': (0.177, 0.800, 0.51),
+    'Tony B': (0.141, 0.730, 0.47),
+}
+
+def portrait(src, name, frame):
+    """Cut a card photo out of a team photo (see TEAM_FRAME). Returns (relative path, width, height)."""
+    dst = os.path.join(IMG, name)
+    if not os.path.exists(dst):
+        im = Image.open(src).convert('RGB')
+        w, h = im.size
+        cw, ch = TEAM_CARD
+        if frame is None:
+            left, top = 5, 0                            # less the sliver of background down the left side
+            ww = w - left
+            wh = ww * ch / cw
+        else:
+            hair, chin, mid = frame
+            wh = (chin - hair) * h / (TEAM_CHIN - TEAM_HAIR)
+            ww = wh * cw / ch
+            top = min(hair * h - TEAM_HAIR * wh, h - wh)
+            left = mid * w - ww / 2
+            if ww <= w:
+                left = min(max(left, 0), w - ww)        # stay inside the photo sideways
+        assert top + wh <= h + .5, f'{name}: the photo would have to be stretched at the bottom'
+        # Where the window reaches past the top or the sides, repeat the edge pixels: the background is a
+        # left-to-right gradient, so that continues it without a seam.
+        pl, pt, pr = (math.ceil(max(0, v)) for v in (-left, -top, left + ww - w))
+        if pl or pt or pr:
+            canvas = Image.new('RGB', (w + pl + pr, h + pt))
+            canvas.paste(im, (pl, pt))
+            if pt:
+                canvas.paste(im.crop((0, 0, w, 1)).resize((w, pt)), (pl, 0))
+            if pl:
+                canvas.paste(canvas.crop((pl, 0, pl + 1, h + pt)).resize((pl, h + pt)), (0, 0))
+            if pr:
+                canvas.paste(canvas.crop((pl + w - 1, 0, pl + w, h + pt)).resize((pr, h + pt)), (pl + w, 0))
+            im, left, top = canvas, left + pl, top + pt
+        im.resize(TEAM_CARD, Image.LANCZOS, box=(left, top, left + ww, top + wh)).save(dst, 'WEBP', quality=88, method=6)
+    w, h = Image.open(dst).size
+    return 'assets/img/' + name, w, h
+
+def team_photo(name, src):
+    assert name in TEAM_FRAME, f'TEAM_FRAME has no line for {name}'
+    return portrait(src, f"team/{slug(name)}-card.webp", TEAM_FRAME[name])
+
+members, originals = {}, set()
 for t in data['team']:
     if t['name'] not in TEAM_REMOVED:
-        members[t['name']] = (webp(t['img'], f"team/{slug(t['name'])}.webp", q=88), t)
+        members[t['name']] = (team_photo(t['name'], local(t['img'])), t)
+        if t['name'] == TEAM_LEAD['key']:
+            founder_photo = webp(t['img'], f"team/{slug(t['name'])}.webp", q=88)
+            originals.add(os.path.basename(founder_photo[0]))
 for t in TEAM_ADDED:
-    w, h = Image.open(os.path.join(IMG, t['photo'])).size
-    members[t['name']] = (('assets/img/' + t['photo'], w, h), t)
+    originals.add(os.path.basename(t['photo']))
+    members[t['name']] = (team_photo(t['name'], os.path.join(IMG, t['photo'])), t)
 assert set(members) == set(TEAM_ORDER) and len(TEAM_ORDER) == len(members), 'TEAM_ORDER must list every team member once'
 team = [members[name] for name in TEAM_ORDER]
-shown = {os.path.basename(f[0]) for f, _ in team}
+shown = {os.path.basename(f[0]) for f, _ in team} | originals
 for name in os.listdir(os.path.join(IMG, 'team')):      # drop photos of people who are no longer shown
     if name not in shown:
         os.remove(os.path.join(IMG, 'team', name))
-platforms = [(copy(p['img'], f'{n}.avif'), p['href'], alt) for p, n, alt in zip(data['platforms'], ['fiverr-pro', 'upwork-expert-vetted'], ['Fiverr Pro', 'Upwork Expert-Vetted'])]
 # One card's text on the live site is a placeholder ("AI-powered legal services platform using GPT").
 # This is the summary its page uses (content/projects/ai-powered-legal-services-platform.md): keep the two the same.
 PROJECT_TEXT = {
@@ -248,9 +326,15 @@ def brand_group(hidden):
     return f'\n          <ul class="brands__group"{" aria-hidden=" + chr(34) + "true" + chr(34) if hidden else o("div.brands-loop_box")}>{items}\n          </ul>'
 
 def proof(i, num, text, who, href):
+    # A "before → after" figure gets a smaller, closer arrow so it fits the card, and is read out as "40 to 2 min".
+    value = escape(num)
+    if '→' in num:
+        before, after = (escape(part.strip()) for part in num.split('→', 1))
+        value = (f'<span aria-hidden="true">{before}<span class="proof__arrow">→</span>{after}</span>'
+                 f'<span class="visually-hidden">{before} to {after}</span>')
     return f'''
           <a class="proof__item" href="{href}">
-            <p class="proof__value">{escape(num)}</p>
+            <p class="proof__value">{value}</p>
             <p class="proof__text">{escape(text)}</p>
             <p class="proof__source">{escape(who)}</p>
           </a>'''
@@ -266,12 +350,25 @@ def service(i, s):
           </li>'''
 
 def member(f, t, i):
-    k = i == 0
+    name = t["name"]
+    if name == TEAM_LEAD["key"]:
+        return f'''
+          <li class="member member--lead"{o("div.team-item-wrap")}>
+            {img(f[0], f[1], f[2], "member__photo", key="img.member-avatar")}
+            <div class="member__about">
+              <h3 class="member__name"{o("h3.member-name")}>{escape(TEAM_LEAD["name"])}</h3>
+              <p class="member__title"{o("div.member-role")}>{escape(TEAM_LEAD["role"])}</p>
+              <p class="member__bio">{escape(TEAM_LEAD["bio"])}</p>
+            </div>
+            <!-- founder-linkedin -->
+          </li>'''
+    # "Dmitry K" is shown as "Dmitry K.": the letter stands for a surname
+    shown = name + "." if re.fullmatch(r".* [A-Z]", name) else name
     return f'''
-          <li class="member"{o("div.team-item-wrap") if k else ""}>
-            {img(f[0], f[1], f[2], "member__photo", key="img.member-avatar" if k else None)}
-            <h3 class="member__name"{o("h3.member-name") if k else ""}>{escape(t["name"])}</h3>
-            <p class="member__role"{o("div.member-role") if k else ""}>{escape(TEAM_ROLE.get(t["name"], t["role"]))}</p>
+          <li class="member">
+            {img(f[0], f[1], f[2], "member__photo")}
+            <h3 class="member__name">{escape(shown)}</h3>
+            <p class="member__role">{escape(TEAM_ROLE.get(name, t["role"]))}</p>
           </li>'''
 
 def audience(i, a):
@@ -589,6 +686,12 @@ HERO_SHOT = f'assets/img/projects/{HERO_CASE}/touchbase-ai-hero.webp'
 # "Our Latest Posts" holds a <!-- native-posts --> marker: at deploy time scripts/build.mjs puts the newest
 # blog posts (content/blog/*.md) there. The block shows only those: the old Webflow posts are not listed.
 # (The 22 older project cards in home-data.json are no longer written; their covers are still made above.)
+# Section order since 7 Dec 2026 (the site owner's list, "New section order, top to bottom"): header and
+# hero, client logos, results, case studies, reviews, who we work with, how we work, why us, free tools,
+# FAQ, strategy call, footer. Three sections the list does not name are kept where they fit: "What we
+# build" after "Who we work with", the team before the comparison (together they are "Why us"), and the
+# latest posts between the free tools and the FAQ. The free tools used to sit inside the strategy call
+# section; they are a section of their own now.
 NL = '\n'
 html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -615,7 +718,6 @@ html = f'''<!DOCTYPE html>
           <a class="site-nav__link" href="#Services"{o("a.header_nav-link.w-inline-block")}>Services</a>
           <a class="site-nav__link" href="#Projects">Projects</a>
           <a class="site-nav__link" href="#Reviews">Reviews</a>
-          <a class="site-nav__link" href="#About-us">About Us</a>
           <a class="site-nav__link" href="/blog">Blog</a>
           <a class="button button--outline" href="#Contact"{o("a.button-main.is-header.w-inline-block")}>Contact</a>
         </div>
@@ -662,6 +764,13 @@ html = f'''<!DOCTYPE html>
       </section>
 
       <section class="stats" id="Benefits"{o("section.section_counter")}>
+        <div class="brands">
+          <p class="brands__title"{o("div.subtitle-color_text.bold")}>Trusted by founders and business owners:</p>
+          <div class="brands__viewport"{o("div.brands-loop_wrapper")}>
+            <div class="brands__track">{brand_group(False)}{brand_group(True)}{brand_group(True)}
+            </div>
+          </div>
+        </div>
         <div class="proof">
           <div class="split-head">
             <div>
@@ -673,17 +782,52 @@ html = f'''<!DOCTYPE html>
           <div class="proof__grid"{o("div.wrapper-content_counter")}>{"".join(proof(i, *p) for i, p in enumerate(PROOF))}
           </div>
         </div>
-        <div class="brands">
-          <p class="brands__title"{o("div.subtitle-color_text.bold")}>Trusted by founders and business owners:</p>
-          <div class="brands__viewport"{o("div.brands-loop_wrapper")}>
-            <div class="brands__track">{brand_group(False)}{brand_group(True)}{brand_group(True)}
-            </div>
-          </div>
-        </div>
         <span class="rule rule--stats" aria-hidden="true"><span class="rule__line"></span></span>
       </section>
 
     </div>
+
+    <section class="cases" id="Projects"{o("section.section_projects")}>
+      <div class="cases__inner" data-slider="pages"{o("div.container-main.projects")}>
+        <div class="split-head">
+          <div>
+            <p class="split-head__kicker">Case studies</p>
+            <h2 class="split-head__title"{o("h2.title-section_projects")}>Three of {number_words(CASE_STUDIES)}</h2>
+          </div>
+          <a class="split-head__link" href="/projects">All case studies</a>
+        </div>
+        <div class="slider" data-slider-viewport>
+          <ul class="slider__track cases__track" data-slider-track><!-- native-projects -->
+          </ul>
+        </div>
+        <div class="slider-nav">
+          <button class="round-button round-button--prev" type="button" data-slider-prev aria-label="Previous case studies"></button>
+          <button class="round-button round-button--next" type="button" data-slider-next aria-label="Next case studies"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="Reviews"{o("section.section_reviews")}>
+      <div class="reviews__inner">
+        <div class="split-head">
+          <div>
+            <p class="split-head__kicker">Reviews</p>
+            <h2 class="split-head__title"{o("h2.title-section_reviews")}>What founders say about us</h2>
+          </div>
+          <p class="split-head__note">{len(REVIEWS)} founders, in their own words</p>
+        </div>
+        <ul class="wall"{o("div.swiper-wrapper.auto-height-list.w-dyn-items")}>{"".join(review(i, r) for i, r in enumerate(REVIEWS))}
+          <li class="wall__item">
+            <div class="wall__stat">
+              {IVY_SVG}
+              <p class="wall__value">150+</p>
+              <p class="wall__label">verified five-star reviews on <a class="reviews__verified-link" href="https://www.upwork.com/freelancers/aisoftwaredeveloper" rel="noopener">Upwork</a> and <a class="reviews__verified-link" href="https://www.fiverr.com/art_ab" rel="noopener">Fiverr</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="reviews__backdrop" aria-hidden="true"><span class="glow glow--reviews"></span></div>
+    </section>
 
     <section class="audience" id="Audience">
       <div class="audience__inner">
@@ -715,41 +859,6 @@ html = f'''<!DOCTYPE html>
       </div>
     </section>
 
-    <section class="cases" id="Projects"{o("section.section_projects")}>
-      <div class="cases__inner" data-slider="pages"{o("div.container-main.projects")}>
-        <div class="split-head">
-          <div>
-            <p class="split-head__kicker">Case studies</p>
-            <h2 class="split-head__title"{o("h2.title-section_projects")}>Three of {number_words(CASE_STUDIES)}</h2>
-          </div>
-          <a class="split-head__link" href="/projects">All case studies</a>
-        </div>
-        <div class="slider" data-slider-viewport>
-          <ul class="slider__track cases__track" data-slider-track><!-- native-projects -->
-          </ul>
-        </div>
-        <div class="slider-nav">
-          <button class="round-button round-button--prev" type="button" data-slider-prev aria-label="Previous case studies"></button>
-          <button class="round-button round-button--next" type="button" data-slider-next aria-label="Next case studies"></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="team"{o("section.section_team")}>
-      <div class="team__inner">
-        <div class="split-head split-head--intro">
-          <div>
-            <p class="split-head__kicker">{escape(TEAM_KICKER)}</p>
-            <h2 class="split-head__title split-head__title--wide">{number_words(len(team)).capitalize()} people. No subcontractors, no bench.</h2>
-          </div>
-          <p class="split-head__intro">{escape(TEAM_INTRO)}</p>
-        </div>
-        <ul class="team__grid"{o("div.collection-list-team.w-dyn-items")}>{"".join(member(f, t, i) for i, (f, t) in enumerate(team))}
-        </ul>
-      </div>
-      <div class="team__backdrop" aria-hidden="true"><span class="glow glow--team"></span></div>
-    </section>
-
     <section class="process" id="Process"{o("section.section_process")}>
       <div class="process__inner">
         <div class="split-head split-head--intro">
@@ -773,6 +882,18 @@ html = f'''<!DOCTYPE html>
       </div>
     </section>
 
+    <section class="team"{o("section.section_team")}>
+      <div class="team__inner">
+        <div class="team__head">
+          <h2 class="team__title">The team you get: {number_words(len(team))} people, no subcontractors, no bench.</h2>
+          <p class="team__intro">{escape(TEAM_INTRO)}</p>
+        </div>
+        <ul class="team__grid"{o("div.collection-list-team.w-dyn-items")}>{"".join(member(f, t, i) for i, (f, t) in enumerate(team))}
+        </ul>
+      </div>
+      <div class="team__backdrop" aria-hidden="true"><span class="glow glow--team"></span></div>
+    </section>
+
     <section class="compare" id="Compare">
       <div class="compare__inner">
         <div class="compare__head">
@@ -793,6 +914,43 @@ html = f'''<!DOCTYPE html>
       </div>
     </section>
 
+    <section class="tools-section">
+{tools_html()}
+    </section>
+
+    <section class="showcase showcase--blog" id="Blog"{o("section.section_blog.overflow-wrapper")}>
+      <div class="showcase__inner" data-slider="cards">
+        <div class="split-head">
+          <div>
+            <p class="split-head__kicker">Blog</p>
+            <h2 class="split-head__title">Our latest posts</h2>
+          </div>
+          <a class="split-head__link" href="/blog">All posts</a>
+        </div>
+        <div class="slider" data-slider-viewport>
+          <ul class="slider__track" data-slider-track><!-- native-posts -->
+          </ul>
+        </div>
+        <div class="slider-nav">
+          <button class="round-button round-button--prev" type="button" data-slider-prev aria-label="Previous posts"></button>
+          <button class="round-button round-button--next" type="button" data-slider-next aria-label="Next posts"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="FAQ">
+      <div class="faq__inner">
+        <div class="faq__head">
+          <p class="split-head__kicker">FAQ</p>
+          <h2 class="split-head__title">Questions founders ask us</h2>
+          <p class="split-head__intro">Straight answers before you book a call.</p>
+        </div>
+        <div class="faq__list">{"".join(faq_item(i, q, a) for i, (q, a) in enumerate(FAQ))}
+        </div>
+      </div>
+      <div class="faq__backdrop" aria-hidden="true"><span class="glow glow--faq"></span></div>
+    </section>
+
     <section class="contact" id="Contact"{o("section.section_call")}>
       <div class="contact__inner"{o("div.container-main.is-call")}>
         <div class="contact__intro"{o("div.column-wrapper.is-call")}>
@@ -803,7 +961,7 @@ html = f'''<!DOCTYPE html>
           </ol>
           <p class="contact__note">{escape(CALL_NOTE)}</p>
           <div class="host">
-            {img(team[0][0][0], team[0][0][1], team[0][0][2], "host__photo")}
+            {img(founder_photo[0], founder_photo[1], founder_photo[2], "host__photo")}
             <div class="host__text">
               <p class="host__name">{escape(team[0][1]["name"])}</p>
               <p class="host__role">{escape(CALL_HOST_ROLE)}</p>
@@ -823,7 +981,6 @@ html = f'''<!DOCTYPE html>
           </div>
         </div>
       </div>
-{tools_html()}
       <div class="contact__message">
         <div class="message">
           <div class="message__aside">
@@ -852,81 +1009,6 @@ html = f'''<!DOCTYPE html>
               <p class="message__thanks">Thank you. We got your message and will reply within one business day.</p>
             </div>
           </div>
-        </div>
-        <span class="rule rule--contact" aria-hidden="true"><span class="rule__line"></span></span>
-      </div>
-    </section>
-
-    <section class="about" id="About-us"{o("section.section_benefits")}>
-      <div class="about__inner"{o("div.limiter-width_benefits")}>
-        <div class="about__head">
-          <p class="split-head__kicker">Why Artech</p>
-          <h2 class="split-head__title"{o("h2.title-section_benefits")}>Proof, not promises</h2>
-        </div>
-        <div class="about__body">
-        <div class="about__copy"{o("div.text-content_benefits")}>
-          <p class="about__text">Our clients are experts in their field, not engineers. A construction professional. An HR executive. An insurance broker. They bring the knowledge. We bring the product team.</p>
-          <p class="about__text">You always know the cost. Your estimate is your ceiling for the agreed scope. You can pause when life gets in the way. You own the code and every account.</p>
-          <p class="about__text">Your part is your expertise and feedback every week. Ours is everything else. We are the tech partner who stays after launch.</p>
-        </div>
-        <div class="about__badges"{o("div.wrapper-platform_logos")}>{"".join(f"""
-          <a class="about__badge" href="{href}"{o("a.link_platform.w-inline-block") if n == 0 else ""}>{img(f[0], f[1], f[2], "about__badge-image", alt, key="img.icon_benefits" if n == 0 else None)}</a>""" for n, (f, href, alt) in enumerate(platforms))}
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="reviews" id="Reviews"{o("section.section_reviews")}>
-      <div class="reviews__inner">
-        <div class="split-head">
-          <div>
-            <p class="split-head__kicker">Reviews</p>
-            <h2 class="split-head__title"{o("h2.title-section_reviews")}>What founders say about us</h2>
-          </div>
-          <p class="split-head__note">{len(REVIEWS)} founders, in their own words</p>
-        </div>
-        <ul class="wall"{o("div.swiper-wrapper.auto-height-list.w-dyn-items")}>{"".join(review(i, r) for i, r in enumerate(REVIEWS))}
-          <li class="wall__item">
-            <div class="wall__stat">
-              {IVY_SVG}
-              <p class="wall__value">120+</p>
-              <p class="wall__label">verified five-star reviews on <a class="reviews__verified-link" href="https://www.upwork.com/freelancers/aisoftwaredeveloper" rel="noopener">Upwork</a> and <a class="reviews__verified-link" href="https://www.fiverr.com/art_ab" rel="noopener">Fiverr</a></p>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="reviews__backdrop" aria-hidden="true"><span class="glow glow--reviews"></span></div>
-    </section>
-
-    <section class="faq" id="FAQ">
-      <div class="faq__inner">
-        <div class="faq__head">
-          <p class="split-head__kicker">FAQ</p>
-          <h2 class="split-head__title">Questions founders ask us</h2>
-          <p class="split-head__intro">Straight answers before you book a call.</p>
-        </div>
-        <div class="faq__list">{"".join(faq_item(i, q, a) for i, (q, a) in enumerate(FAQ))}
-        </div>
-      </div>
-      <div class="faq__backdrop" aria-hidden="true"><span class="glow glow--faq"></span></div>
-    </section>
-
-    <section class="showcase showcase--blog" id="Blog"{o("section.section_blog.overflow-wrapper")}>
-      <div class="showcase__inner" data-slider="cards">
-        <div class="split-head">
-          <div>
-            <p class="split-head__kicker">Blog</p>
-            <h2 class="split-head__title">Our latest posts</h2>
-          </div>
-          <a class="split-head__link" href="/blog">All posts</a>
-        </div>
-        <div class="slider" data-slider-viewport>
-          <ul class="slider__track" data-slider-track><!-- native-posts -->
-          </ul>
-        </div>
-        <div class="slider-nav">
-          <button class="round-button round-button--prev" type="button" data-slider-prev aria-label="Previous posts"></button>
-          <button class="round-button round-button--next" type="button" data-slider-next aria-label="Next posts"></button>
         </div>
       </div>
     </section>

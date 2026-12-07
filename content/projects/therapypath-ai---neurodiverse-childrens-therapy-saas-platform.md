@@ -4,7 +4,7 @@ title: 'TherapyPath AI - Neurodiverse Children''s Therapy SaaS Platform'
 slug: therapypath-ai---neurodiverse-childrens-therapy-saas-platform
 moved: true
 order: 34
-category: 'SaaS'
+category: 'Medical'
 summary: 'A GDPR-compliant AI platform that generates personalized daily therapy plans for neurodiverse children - bridging the gap between clinic appointments by uniting parents, teachers, and therapists in one collaborative care loop.'
 cover: /assets/img/projects/therapypath-ai---neurodiverse-childrens-therapy-saas-platform.webp
 coverAlt: 'Cover image of the project TherapyPath AI - Neurodiverse Children''s Therapy SaaS Platform'

@@ -4,7 +4,7 @@ title: 'MediFlow AI - AI Intake Medical Paperwork Automation SaaS'
 slug: intake-agent--medical-paperwork-automation
 moved: true
 order: 14
-category: 'SaaS'
+category: 'Medical'
 summary: 'A HIPAA-ready AI intake assistant that replaces manual clinic paperwork with a 5–8 minute guided chat flow - delivering structured patient summaries to staff before the first appointment.'
 cover: /assets/img/projects/intake-agent--medical-paperwork-automation.webp
 coverAlt: 'Cover image of the project MediFlow AI - AI Intake Medical Paperwork Automation SaaS'

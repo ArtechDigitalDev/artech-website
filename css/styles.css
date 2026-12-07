@@ -5,7 +5,7 @@
      1. Tokens          5. Hero            9. Team          13. Reviews
      2. Fonts           6. Stats + logos  10. Process       14. Footer
      3. Base            7. Services       11. Contact       15. Tablet (768-1259px)
-     4. Shared parts    8. Card sliders   12. About         16. Phone  (<= 767px)
+     4. Shared parts    8. Card sliders   12. (removed)     16. Phone  (<= 767px)
                                                             17. Blog
                                                             18. FAQ
    ========================================================================== */
@@ -402,19 +402,24 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .stats { position: relative; padding: 3.0625rem var(--gutter) 4.375rem; }
 /* "Shipped, not slides": four results from real case studies, in one glass panel split by hairlines.
    Each cell draws its own top and left line; the panel clips the ones on its outer edge, so any column count works. */
-.proof { max-width: var(--container); margin: 0 auto 5.3125rem; }
+.proof { max-width: var(--container); margin: 0 auto; }
 .proof__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; border: 1px solid #ffffff1f; border-radius: var(--radius-small); background-color: #0a0d24b3; }
-.proof__item { position: relative; display: flex; flex-direction: column; padding: var(--space-10) var(--space-8) var(--space-8); box-shadow: -1px 0 0 #ffffff1f, 0 -1px 0 #ffffff1f; color: var(--color-text); transition: background-color var(--speed-card); }
+.proof__item { container-type: inline-size; position: relative; display: flex; flex-direction: column; padding: var(--space-10) var(--space-8) var(--space-8); box-shadow: -1px 0 0 #ffffff1f, 0 -1px 0 #ffffff1f; color: var(--color-text); transition: background-color var(--speed-card); }
 .proof__item:hover { background-color: #ffffff0d; }
 .proof__item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
 .proof__value { margin-bottom: var(--space-6); color: var(--color-lime); font-size: clamp(2.25rem, 3.6vw, 3.375rem); font-weight: var(--weight-bold); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+/* Never wider than the card: the longest figure, "40 → 2 min", is about 4.4 times the font size, so the size
+   is capped at 21.5% of the card's inner width (the cards are equal, so all four figures stay one size). */
+.proof__value { font-size: min(clamp(2.25rem, 3.6vw, 3.375rem), 21.5cqi); }
+.proof__arrow { margin: 0 .14em; font-size: .72em; vertical-align: .14em; }
 .proof__value.is-counting { font-variant-numeric: tabular-nums; }   /* digits keep one width while counting (main.js section 8) */
 .proof__text { margin-bottom: var(--space-6); font-size: var(--text-md); line-height: 1.45; text-wrap: pretty; }
 .proof__source { margin-top: auto; color: #ffffff80; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; }
 .proof__index { position: absolute; top: var(--space-4); right: var(--space-5); color: #ffffff59; font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1; }
 @media screen and (max-width: 1199px) { .proof__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.brands { max-width: var(--container); margin: 0 auto; }
+/* Since 7 Dec 2026 the logos come first, straight under the hero, and the results follow them. */
+.brands { max-width: var(--container); margin: 0 auto 5.3125rem; }
 .brands__title { margin-bottom: 1.375rem; color: var(--color-green); font-size: var(--text-md); font-weight: var(--weight-bold); line-height: var(--leading-copy); text-align: center; }
 .brands__viewport { position: relative; display: flex; max-width: 62.5rem; margin: 0 auto; overflow: hidden; }
 .brands__track { display: flex; flex: none; justify-content: flex-start; align-items: center; }
@@ -496,6 +501,26 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .case__title { margin-bottom: var(--space-3); font-size: 1.25rem; font-weight: var(--weight-bold); line-height: 1.3; text-wrap: balance; }
 .case__text { line-height: var(--leading-copy); text-wrap: pretty; opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .case, .case__image { transition: none; } .case:hover .case__image { transform: none; } }
+/* /projects: industry tags above the grid. A tag shows only that industry's case studies (js/blog.js section 3,
+   which also un-hides the row: without JavaScript the page is the full list). The chosen tag takes the lime of
+   the industry tag on the cards; the small number is how many case studies it holds. */
+.case-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-bottom: var(--space-8); }
+.blog-heading:has(+ .case-filter:not([hidden])) { margin-bottom: var(--space-8); }
+.case-filter__tag { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.5rem; padding: 0 var(--space-4); border: 1px solid var(--color-line-strong); border-radius: var(--radius-1); color: var(--color-text-2); font-size: var(--text-button-small); line-height: 1.2; white-space: nowrap; transition: border-color var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out); }
+.case-filter__tag:hover { border-color: #bcf34d80; color: var(--color-text); }
+.case-filter__tag[aria-pressed="true"] { border-color: var(--color-lime); background-color: #bcf34d1a; color: var(--color-lime); }
+.case-filter__count { color: var(--color-text-3); font-family: var(--font-mono); font-size: var(--text-xs); }
+.case-filter__tag[aria-pressed="true"] .case-filter__count { color: inherit; opacity: .8; }
+.cases__grid.is-filtered { animation: motion-in var(--dur-state) var(--ease-out); }
+@media (pointer: coarse) { .case-filter__tag { min-height: 2.75rem; } }
+/* Phones: the tags are one row that scrolls sideways, from screen edge to screen edge, so the first case study
+   stays near the top however many industries there are (wrapped, 15 tags take six rows). The row keeps room
+   above and below for the focus outline. With a mouse in a narrow window the tags wrap as on larger screens. */
+@media screen and (max-width: 767px) and (pointer: coarse) {
+  .case-filter { flex-wrap: nowrap; justify-content: flex-start; margin: -.5rem calc(var(--gutter) * -1) calc(var(--space-6) - .5rem); padding: .5rem var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .case-filter::-webkit-scrollbar { display: none; }
+  .case-filter__tag { flex: none; }
+}
 /* Home page: every case study in one row, three per view (two on tablets, one on phones). The arrows under
    the row move a full view (js/main.js section 2, "pages"); the next card shows at the edge of the screen. */
 .cases .slider { --per-view: 3; }
@@ -536,14 +561,40 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 /* 9. Team ------------------------------------------------------------------ */
 /* Team (4 Dec 2026, from a reference): heading left + intro right, then one flat strip of eight cells,
    each a square photo, the name and a mono role. Dotted backdrop like the audience section. */
-.team { position: relative; padding: var(--space-section) var(--gutter); overflow: hidden; background-image: radial-gradient(#ffffff26 1px, transparent 1.2px); background-size: 1.5rem 1.5rem; }
+/* Team, after the user's reference of 7 Dec 2026: heading and intro in one column; the founder in a wide card of
+   his own (photo, full name, title, one line about him, LinkedIn link at the right); then the others as a row
+   of cards. Seven per row on desktop, four on tablets, two on phones. The card photos are cut by the builder
+   so that every head has the same size and height (TEAM_FRAME in _tools/build.py) and are shown whole, in
+   their own 18:17 shape: the reference's wider box, and a 4:3 crop tried first, cut hair and chins. */
+.team { position: relative; padding: var(--space-section) var(--gutter); overflow: hidden; }
 .team__inner { position: relative; z-index: 1; max-width: var(--container); margin: 0 auto; }
-.team__grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid #ffffff1f; border-radius: var(--radius-small); background-color: #0a0d24; list-style: none; }
-.member { display: flex; flex-direction: column; padding: var(--space-4) var(--space-4) var(--space-6); box-shadow: -1px 0 0 #ffffff1f, 0 -1px 0 #ffffff1f; }
-.member__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; margin-bottom: var(--space-5); border: 1px solid #ffffff1a; border-radius: 0; object-fit: cover; }
-.member__name { margin-bottom: .25rem; font-size: var(--text-base); font-weight: var(--weight-bold); line-height: 1.3; }
-.member__role { color: #ffffff80; font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.5; }
-@media screen and (max-width: 1199px) { .team__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.team__head { margin-bottom: var(--space-10); }
+.team__title { margin-bottom: var(--space-5); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: var(--weight-bold); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.team__intro { max-width: 39rem; color: var(--color-text-2); font-size: var(--text-md); line-height: var(--leading-copy); text-wrap: pretty; }
+/* --team-cols and --team-gap also size the founder's photo, so set the columns and the gap only through them. */
+.team__grid { --team-cols: 7; --team-gap: var(--space-4); container-type: inline-size; display: grid; grid-template-columns: repeat(var(--team-cols), minmax(0, 1fr)); gap: var(--team-gap); margin: 0; padding: 0; list-style: none; }
+.member { display: flex; flex-direction: column; padding: var(--space-4) var(--space-4) var(--space-6); border: 1px solid var(--color-line); border-radius: var(--radius-2); background-color: var(--color-surface); }
+.member__photo { display: block; width: 100%; height: auto; aspect-ratio: 18 / 17; margin-bottom: var(--space-4); border: 1px solid #ffffff1a; border-radius: .375rem; object-fit: cover; }
+.member__name { margin-bottom: .25rem; font-size: var(--text-md); font-weight: var(--weight-bold); line-height: 1.3; }
+.member__role { color: var(--color-text-2); font-size: var(--text-sm); line-height: 1.5; }
+.member--lead { position: relative; grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--space-6); padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4); transition: border-color var(--dur-state) var(--ease-out); }
+/* The founder's photo is as large as the photos in the cards under it ("Artur image is smaller than other ...
+   make it similar"): one column of the grid, less a card's padding and border. With the card's own padding the
+   same as theirs, it stands exactly above the first card's photo. */
+.member--lead .member__photo { flex: none; width: calc((100cqi - (var(--team-cols) - 1) * var(--team-gap)) / var(--team-cols) - 2 * var(--space-4) - 2px); margin-bottom: 0; }
+.member__about { flex: 1; min-width: 0; }
+.member--lead .member__name { margin-bottom: var(--space-2); font-size: var(--text-step-title); line-height: 1.2; }
+.member__title { margin-bottom: var(--space-3); color: var(--color-text-3); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.4; }
+.member__bio { color: var(--color-text-2); font-size: var(--text-md); line-height: var(--leading-copy); text-wrap: pretty; }
+.member__link { flex: none; padding: var(--space-3) 0; color: var(--color-lime); font-size: var(--text-md); line-height: 1.2; text-decoration: underline; text-underline-offset: .25em; white-space: nowrap; }
+.member__link:hover { text-decoration-thickness: 2px; }
+/* The whole founder card opens his LinkedIn profile ("open in new tab if click on Artur Abdullin tile"): the
+   link's hit area is stretched over the card, so there is still one link to tab to and to read out. */
+.member__link::after { position: absolute; inset: 0; border-radius: var(--radius-2); content: ""; }
+.member--lead:has(.member__link:hover) { border-color: #bcf34d80; }
+.member__link:focus-visible { outline: none; }
+.member__link:focus-visible::after { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media screen and (max-width: 1199px) { .team__grid { --team-cols: 4; } }
 
 .team__backdrop { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; }
 .glow--team { position: relative; top: -40.4375rem; flex: none; width: 50.6875rem; height: 50.6875rem; border-radius: 31.25rem; background-color: var(--color-glow-soft); filter: blur(118px); opacity: 1; }
@@ -647,7 +698,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 /* Free tools, after a reference design: one bordered panel with a lime mono label, heading and intro, a flat
    strip of three cards ending in a lime "$ run ->", and the open tool joined under the strip (form left,
    live results right). Labels are mono and lowercase here, like the reference's forms. */
-.tools { position: relative; z-index: 1; max-width: var(--container-narrow); margin: 0 auto var(--space-15); }
+/* A section of its own since 7 Dec 2026 (it used to sit inside the strategy call section). It follows the
+   comparison, which brings the space above it. */
+.tools-section { padding: 0 var(--gutter) var(--space-section); }
+.tools { position: relative; z-index: 1; max-width: var(--container-narrow); margin: 0 auto; }
 .tools__panel { padding: var(--space-12); border: 1px solid #ffffff1f; border-radius: var(--radius-small); background-color: #0a0d2480; }
 .tools__head { margin-bottom: var(--space-10); }
 .tools__title { margin-bottom: var(--space-3); font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: var(--weight-bold); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
@@ -693,7 +747,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .tool__form { border-right: 0; border-bottom: 1px solid #ffffff1f; }
 }
 @media screen and (max-width: 767px) {
-  .tools { max-width: 100%; margin-bottom: var(--space-12); }
+  .tools-section { padding-bottom: 4rem; }
+  .tools { max-width: 100%; }
   .tools__panel { padding: var(--space-6) var(--space-5); }
   .tools__head { margin-bottom: var(--space-6); }
   .tools__grid { grid-template-columns: 1fr; }
@@ -802,28 +857,13 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .message__thanks { max-width: 24rem; font-size: var(--text-lead); line-height: var(--leading-copy); text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .field__label, .field__input { transition: none; } }
 
-/* 12. About ---------------------------------------------------------------- */
-.about { position: relative; display: flex; justify-content: center; align-items: center; padding: 5.75rem var(--gutter) 5.5625rem; }
-.about__inner { max-width: 48.4375rem; }
-.about__title { margin-bottom: var(--space-7); padding-bottom: .4rem; font-size: var(--text-about-title); line-height: var(--leading-tight); text-align: center; }
-.about__copy { display: grid; gap: var(--space-5); margin-bottom: var(--space-10); }
-.about__text { max-width: 48.375rem; font-size: var(--text-md); line-height: var(--leading-copy); text-align: center; text-wrap: balance; opacity: .85; }
-.about__badges { display: flex; justify-content: center; align-items: center; gap: var(--space-8); }
-.about__badge { max-width: 100%; transition: all var(--speed); }
-.about__badge:hover { opacity: .85; transform: scale(1.1); }
-.about__badge-image { width: auto; height: auto; max-height: 8.3125rem; }
-
-.about__backdrop { position: absolute; inset: 0; z-index: -1; }
-.about__backdrop-image { position: relative; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
-.about__backdrop::after { content: ""; position: absolute; inset: 0; background-color: var(--color-bg); opacity: .84; }
-
 /* 13. Reviews -------------------------------------------------------------- */
 .reviews { position: relative; padding: 8.25rem var(--gutter) 10.625rem; overflow: hidden; }
 .reviews__inner { max-width: var(--container); margin: 0 auto; }
 .split-head__note { padding-bottom: .25rem; color: #ffffff8c; font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--leading-base); }
 
 /* All six testimonials at once (4 Dec 2026, was a slider): one flat hairline grid like the other strips.
-   Desktop, three columns:  [ 1 wide ][ 2 ]  /  [ 3 ][ 4 ][ 5 ]  /  [ 6 wide ][ 120+ ]
+   Desktop, three columns:  [ 1 wide ][ 2 ]  /  [ 3 ][ 4 ][ 5 ]  /  [ 6 wide ][ 150+ ]
    The first three stay first. Each card: lime quote mark, quote, then photo, name, role and stars. */
 .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid #ffffff1f; border-radius: var(--radius-small); background-color: #0a0d24b3; list-style: none; }
 .wall__item { display: flex; box-shadow: -1px 0 0 #ffffff1f, 0 -1px 0 #ffffff1f; }
@@ -871,7 +911,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .review--video { display: flex; }
   .review--video .review__clip { order: -1; margin-bottom: var(--space-6); }
 }
-/* Ivy vine in the "120+" cell: hangs from the top on the right, fades out above the text (mask in the SVG).
+/* Ivy vine in the "150+" cell: hangs from the top on the right, fades out above the text (mask in the SVG).
    On first view the stem draws down and the leaves open one by one (js/main.js section 8 adds .is-waiting). */
 .wall__stat { position: relative; overflow: hidden; }
 .wall__value, .wall__label { position: relative; z-index: 1; }
@@ -1050,7 +1090,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .glow--hero-5 { bottom: -12rem; width: 15.5rem; height: 15.5rem; }
 
   .stats { padding-top: var(--space-6); padding-bottom: var(--space-12); }
-  .proof { margin-bottom: var(--space-12); }
+  .brands { margin-bottom: var(--space-12); }
   .split-head { flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-6); }
   .cases { padding-top: 4rem; padding-bottom: 4rem; }
   .cases__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
@@ -1104,7 +1144,18 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .card__more-label { font-size: .8rem; }
 
   .team { padding-top: 4rem; padding-bottom: 4rem; }
-  .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team__head { margin-bottom: var(--space-8); }
+  .team__intro { font-size: var(--text-base); }
+  .team__grid { --team-cols: 2; --team-gap: var(--space-3); }
+  /* Founder card on phones: the photo with his name and title beside it, then the line about him and the
+     link across the card (the link keeps its 44px tap height). */
+  .member--lead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-4); align-items: start; padding: var(--space-4); }
+  .member__about { display: contents; }
+  .member--lead .member__photo { grid-row: 1 / span 2; }
+  .member--lead .member__name { align-self: end; font-size: 1.25rem; }
+  .member__title { margin-bottom: 0; }
+  .member__bio { grid-column: 1 / -1; margin-top: var(--space-4); font-size: var(--text-base); }
+  .member__link { grid-column: 1 / -1; justify-self: start; }
 
   .process { padding-top: 4rem; padding-bottom: 4rem; }
   .split-head--intro { margin-bottom: var(--space-6); }
@@ -1136,14 +1187,6 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .message__submit { justify-self: stretch; min-width: 0; }
   .message__done { padding: var(--space-6) 0; }
   .message__thanks { font-size: var(--text-md); }
-
-  .about { padding-top: 4rem; padding-bottom: 4rem; }
-  .about__title { margin-bottom: var(--space-6); font-size: 1.6rem; }
-  .about__copy { gap: var(--space-4); margin-bottom: var(--space-8); }
-  .about__text { font-size: .9rem; }
-  .about__badges { gap: var(--space-4); }
-  .about__badge { padding: 0 1px; }
-  .about__badge-image { max-height: 4rem; }
 
   .reviews { padding-top: 4rem; padding-bottom: 4rem; }
   .wall { grid-template-columns: minmax(0, 1fr); }
@@ -1181,7 +1224,6 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 }
 @media screen and (min-width: 600px) and (max-width: 767px) {
   .services__grid { grid-template-columns: 1fr 1fr; column-gap: var(--space-5); }
-  .team__grid { display: grid; grid-template-columns: 1fr 1fr; }
 }
 
 /* 17. Blog ------------------------------------------------------------------
@@ -1573,7 +1615,7 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
 .hero__window:hover { border-color: #bcf34d80; }
 
 /* One container radius everywhere */
-.proof__grid, .audience__grid, .team__grid, .steps, .after, .compare__frame, .host, .tools__panel, .tools__grid, .wall { border-radius: var(--radius-2); }
+.proof__grid, .audience__grid, .steps, .after, .compare__frame, .host, .tools__panel, .tools__grid, .wall { border-radius: var(--radius-2); }
 .tool { border-radius: 0 0 var(--radius-2) var(--radius-2); }
 
 /* Process and call: numbers only where the order is real */
@@ -1632,15 +1674,6 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
 .message__title { font-size: 1.75rem; font-weight: var(--weight-bold); letter-spacing: -.01em; }
 .message__intro { color: var(--color-text-2); opacity: 1; }
 
-/* About: shared header on the left, copy and badges on the right */
-.about { display: block; padding: var(--space-section) var(--gutter); }
-.about__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-12); max-width: var(--container); margin: 0 auto; }
-.about__copy { gap: var(--space-5); margin-bottom: var(--space-8); }
-.about__text { max-width: 40rem; color: var(--color-text-2); font-size: var(--text-md); text-align: left; text-wrap: pretty; opacity: 1; }
-.about__text:first-child { color: var(--color-text); font-size: var(--text-lead); line-height: 1.45; }
-.about__badges { justify-content: flex-start; gap: var(--space-5); }
-.about__badge:hover { opacity: 1; transform: translateY(-2px); }
-.about__badge-image { max-height: 5rem; }
 
 /* Blog cards and slider */
 .post-card__media { border-radius: var(--radius-2); }
@@ -1658,19 +1691,23 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
 .showcase__inner, .contact__inner, .tools, .contact__message { max-width: var(--container); }
 
 /* One vertical rhythm */
-.cases, .showcase { padding-top: var(--space-section); padding-bottom: var(--space-section); }
+.cases, .showcase, .reviews { padding-top: var(--space-section); padding-bottom: var(--space-section); }
+/* The strategy call is the last section since 7 Dec 2026. The footer's own line closes it, so it ends with one
+   section space and no line of its own. */
+.contact { padding-bottom: var(--space-section); }
+.contact__message { padding-bottom: 0; }
 
-@media (prefers-reduced-motion: reduce) { .button, .faq__label { transition: none; } .button:hover, .about__badge:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .button, .faq__label { transition: none; } .button:hover { transform: none; } }
 @media screen and (max-width: 991px) {
   .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { border-color: var(--color-primary); background-color: #bcf34d14; }
   .site-nav__panel { border: 1px solid var(--color-line); background-color: #0a0d24; }
   .services__grid { grid-template-columns: 1fr 1fr; }
   .faq__inner { grid-template-columns: 1fr; gap: var(--space-8); }
   .faq__head { position: static; }
-  .about__inner { grid-template-columns: 1fr; gap: var(--space-6); }
 }
 @media screen and (max-width: 767px) {
-  .cases, .showcase, .about { padding-top: 4rem; padding-bottom: 4rem; }
+  .cases, .showcase, .reviews { padding-top: 4rem; padding-bottom: 4rem; }
+  .contact { padding-bottom: 4rem; }
   .services__grid { row-gap: 0; }
   .service { padding: var(--space-6) var(--space-5); text-align: left; }
   .service__icon { width: 2.5rem; height: 2.5rem; max-height: none; margin-bottom: var(--space-4); }
@@ -1679,9 +1716,6 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
   .faq__label { font-size: var(--text-base); }
   .faq__answer { padding: 0 var(--space-5) var(--space-5); }
   .message__title { font-size: 1.375rem; }
-  .about__text { font-size: var(--text-base); }
-  .about__text:first-child { font-size: var(--text-md); }
-  .about__badge-image { max-height: 4rem; }
 }
 @media screen and (max-width: 599px) {
   .services__grid { grid-template-columns: 1fr; }
@@ -1793,12 +1827,10 @@ html .reveal.is-in { opacity: 1; transform: none; transition: opacity var(--dur-
 .subscribe__submit { transition: box-shadow var(--dur-state) var(--ease-out), transform var(--dur-hover) var(--ease-out); }
 .subscribe__submit:active { transform: scale(.98); }
 
-/* About */
-.about__badge { transition: transform var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out); }
 
 /* Reduced motion: no movement anywhere. Hover colours still change, instantly. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .button:hover, .button:active, .round-button:active, .hero__window:hover, .case:hover .case__image, .post-card:hover .post-card__image, .about__badge:hover { transform: none; }
+  .button:hover, .button:active, .round-button:active, .hero__window:hover, .case:hover .case__image, .post-card:hover .post-card__image { transform: none; }
   .brands__group { animation: none !important; }
 }

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE_URL } from './blog/config.mjs';
 import { cloudflareFiles } from './cloudflare.mjs';
 import { loadPosts } from './blog/posts.mjs';
-import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts, withHomeSeo } from './blog/pages.mjs';
+import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts, withFounderLink, withHomeSeo } from './blog/pages.mjs';
 import { loadProjects } from './projects/projects.mjs';
 import { projectPage, projectsIndexPage, withHomeProjects } from './projects/pages.mjs';
 import { BASE_PATH, loadIndustries } from './industries/industries.mjs';
@@ -85,7 +85,7 @@ const write = (file, text) => {
 
 const home = withIndustryMenu(readFileSync(fromRoot('index.html'), 'utf8'), industries);    // the menu item reaches every page through the header
 const chrome = takeChrome(home);
-write('index.html', withHomeSeo(withHomeProjects(withHomePosts(home, posts), projects)));
+write('index.html', withHomeSeo(withFounderLink(withHomeProjects(withHomePosts(home, posts), projects))));
 write('blog.html', blogIndexPage(posts, chrome));                // served at /blog
 posts.forEach((post, i) => {
   write(`blog/${post.slug}.html`, postPage(post, { newer: posts[i - 1], older: posts[i + 1] }, chrome));

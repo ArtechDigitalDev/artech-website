@@ -4,7 +4,7 @@ title: 'Intent2Lead - AI Leadership SaaS Platform'
 slug: intent2lead---leadership-platform
 moved: true
 order: 12
-category: 'SaaS'
+category: 'Coaching'
 summary: 'An AI-powered leadership platform that turns manager training into measurable action through personalized micro-lessons, automated accountability loops, and real-time coach visibility.'
 cover: /assets/img/projects/intent2lead---leadership-platform.webp
 coverAlt: 'Cover image of the project Intent2Lead - AI Leadership SaaS Platform'

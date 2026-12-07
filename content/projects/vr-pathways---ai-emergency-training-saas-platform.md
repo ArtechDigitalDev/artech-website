@@ -4,7 +4,7 @@ title: 'VR Pathways - AI Emergency Training SaaS Platform'
 slug: vr-pathways---ai-emergency-training-saas-platform
 moved: true
 order: 32
-category: 'SaaS'
+category: 'Emergency Training'
 summary: 'An AI-powered 911 dispatcher training simulator that exposes operators to 200+ realistic emergency call scenarios - with diverse accents, emotional states, and difficulty levels - through voice-driven roleplay and real-time performance tracking.'
 cover: /assets/img/projects/vr-pathways---ai-emergency-training-saas-platform.webp
 coverAlt: 'Cover image of the project VR Pathways - AI Emergency Training SaaS Platform'

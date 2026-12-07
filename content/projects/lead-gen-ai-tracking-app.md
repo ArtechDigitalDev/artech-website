@@ -4,7 +4,7 @@ title: 'LeadRadar AI - AI Lead Gen Tracking System'
 slug: lead-gen-ai-tracking-app
 moved: true
 order: 16
-category: 'SaaS'
+category: 'Sales'
 summary: 'AI-powered LinkedIn tracking app that helps B2B sales teams identify and act on real-time engagement signals for smarter prospecting.'
 cover: /assets/img/projects/lead-gen-ai-tracking-app.webp
 coverAlt: 'Cover image of the project LeadRadar AI - AI Lead Gen Tracking System'

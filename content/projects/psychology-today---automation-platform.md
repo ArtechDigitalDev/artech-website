@@ -4,7 +4,7 @@ title: 'Psychology Today - AI Automation Application'
 slug: psychology-today---automation-platform
 moved: true
 order: 22
-category: 'SaaS'
+category: 'Medical'
 summary: 'A cloud-hosted Python automation system that keeps 30+ therapist profiles fresh on Psychology Today through AI-rewritten content, human-mimicking behavior, and a no-touch weekly schedule.'
 cover: /assets/img/projects/psychology-today---automation-platform.webp
 coverAlt: 'Cover image of the project Psychology Today - AI Automation Application'

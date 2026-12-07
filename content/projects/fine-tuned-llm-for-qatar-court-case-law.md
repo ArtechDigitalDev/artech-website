@@ -4,7 +4,7 @@ title: 'Fine-tuned LLM for Qatar Court Case Law'
 slug: fine-tuned-llm-for-qatar-court-case-law
 moved: true
 order: 18
-category: 'SaaS'
+category: 'Law'
 summary: 'Fine-tuned Arabic legal AI assistant trained on Qatari laws, delivering accurate, citation-rich answers for professional legal workflows.'
 cover: /assets/img/projects/fine-tuned-llm-for-qatar-court-case-law.webp
 coverAlt: 'Cover image of the project Fine-tuned LLM for Qatar Court Case Law'

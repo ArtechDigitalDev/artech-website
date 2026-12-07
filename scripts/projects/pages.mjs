@@ -108,12 +108,29 @@ export function caseCard(project, { level = 3, eager = false } = {}) {
 }
 
 /* ---- /projects: every case study ------------------------------------------------------------- */
+// Above the grid: one tag per industry (each case study's "category"), the industry with the most case studies
+// first. A tag shows only that industry's cards; "All", or the same tag again, brings the rest back
+// (js/blog.js section 3). The row stays hidden until that script runs, so without JavaScript the page is the
+// full list. A new category in a case study's front matter gets its tag by itself.
+const industryKey = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function industryFilter(projects) {
+  const counts = new Map();
+  for (const project of projects) counts.set(project.category, (counts.get(project.category) || 0) + 1);
+  if (counts.size < 2) return '';
+  const industries = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const tag = (key, label, count, pressed) => `
+        <button class="case-filter__tag" type="button" aria-pressed="${pressed}" data-industry="${esc(key)}" data-label="${esc(label)}">${esc(label)}<span class="case-filter__count" aria-hidden="true">${count}</span><span class="visually-hidden">, ${count} case ${count === 1 ? 'study' : 'studies'}</span></button>`;
+  return `
+      <div class="case-filter" role="group" aria-label="Filter case studies by industry" data-case-filter hidden>${tag('', 'All', projects.length, true)}${industries.map(([name, count]) => tag(industryKey(name), name, count, false)).join('')}
+      </div>
+      <p class="visually-hidden" role="status" data-case-filter-status></p>`;
+}
 export function projectsIndexPage(projects, chrome) {
   const title = 'Case studies';
   const intro = `${projects.length} products we built with founders and business owners: what each one does, how long it took and what it runs on.`;
   const head = seoHead({ title: `${title} | ${SITE_NAME}`, description: intro, url: `${SITE_URL}/projects` });
   const items = projects.map((project, i) => `
-          <li class="cases__item">
+          <li class="cases__item" data-industry="${esc(industryKey(project.category))}">
               ${caseCard(project, { level: 2, eager: i < 3 })}
           </li>`).join('');
   const main = `  <main id="main" class="blog-page">
@@ -122,7 +139,7 @@ ${backdrop}
       <header class="blog-heading">
         <h1 class="blog-heading__title">${title}</h1>
         <p class="blog-heading__intro">${esc(intro)}</p>
-      </header>
+      </header>${industryFilter(projects)}
       <ul class="cases__grid">${items}
       </ul>
     </div>
