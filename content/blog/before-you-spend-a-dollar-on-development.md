@@ -5,6 +5,8 @@ date: 2026-12-01
 excerpt: 'If you cannot name the first person who will pay, stop here. Five questions to answer before you spend a dollar on development.'
 cover: /assets/img/blog/before-you-spend-a-dollar-on-development/before-you-spend-a-dollar-on-development-cover.webp
 coverAlt: 'Article cover with the title "Before you spend a dollar on development, answer these 5 questions." and the Artech Digital logo.'
+cardImage: /assets/img/blog/before-you-spend-a-dollar-on-development/before-you-spend-a-dollar-on-development-card.webp
+cardImageAlt: 'LinkedIn graphic: "Budgets are not lost in the code. They are lost before it."'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_before-you-spend-a-dollar-on-development-share-7533561615648985089-RAKC
 tags: []
 draft: false

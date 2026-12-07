@@ -7,7 +7,7 @@ import { Marked } from 'marked';
 import { EXCERPT_MAX, WORDS_PER_MINUTE } from './config.mjs';
 import { imageSize } from './image-size.mjs';
 
-const FIELDS = new Set(['title', 'slug', 'date', 'excerpt', 'cover', 'coverAlt', 'linkedinUrl', 'tags', 'draft']);
+const FIELDS = new Set(['title', 'slug', 'date', 'excerpt', 'cover', 'coverAlt', 'cardImage', 'cardImageAlt', 'linkedinUrl', 'tags', 'draft']);
 const REQUIRED = ['title', 'slug', 'date', 'excerpt'];
 const RESERVED_SLUGS = new Set(['index', 'rss', 'page', 'feed', 'tag', 'tags', 'drafts']);
 const MODERN_IMAGE = /\.(webp|avif)$/i;
@@ -212,6 +212,15 @@ export function loadPosts({ contentDir, publicDir, includeDrafts, legacySlugs })
       }
     }
 
+    // cardImage: the picture on the post's card (home page and blog list) when it should differ from the cover.
+    // The posts from LinkedIn show their LinkedIn graphic there; the post page and link previews keep the cover.
+    let card = null;
+    if (typeof data.cardImage === 'string' && data.cardImage) {
+      if (!data.cardImageAlt) problems.error('cardImageAlt is missing: describe the card image for people who cannot see it');
+      card = checkImage(data.cardImage, { slug, publicDir, problems, what: 'card image' });
+      if (card) card.alt = typeof data.cardImageAlt === 'string' ? data.cardImageAlt : '';
+    }
+
     const { body: text, tags: hashtags } = takeTrailingHashtags(body);
     const html = renderMarkdown(text, { slug, publicDir, problems });
     posts.push({
@@ -221,6 +230,7 @@ export function loadPosts({ contentDir, publicDir, includeDrafts, legacySlugs })
       date: data.date || '',
       excerpt: data.excerpt || '',
       cover,
+      card,
       linkedinUrl,
       tags: mergeTags(Array.isArray(data.tags) ? data.tags : [], hashtags),
       draft,

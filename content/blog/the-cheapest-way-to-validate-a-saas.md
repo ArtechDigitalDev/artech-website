@@ -5,6 +5,8 @@ date: 2026-06-10
 excerpt: 'Before building SaaS, validate the workflow manually or with an AI agent. Here''s exactly how we did it.'
 cover: /assets/img/blog/the-cheapest-way-to-validate-a-saas/the-cheapest-way-to-validate-a-saas-cover.webp
 coverAlt: 'Article cover with the title "The cheapest way to validate a SaaS? Don''t build one." and the Artech Digital logo.'
+cardImage: /assets/img/blog/the-cheapest-way-to-validate-a-saas/the-cheapest-way-to-validate-a-saas-card.webp
+cardImageAlt: 'LinkedIn graphic: "From duct tape to product", with the n8n workflow of the follow-up agent'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_the-cheapest-way-to-validate-a-saas-dont-activity-7470410048033390592-8_3x
 tags: []
 draft: false

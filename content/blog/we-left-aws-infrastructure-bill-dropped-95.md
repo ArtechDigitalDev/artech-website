@@ -5,6 +5,8 @@ date: 2026-05-19
 excerpt: 'Last month, our entire production infrastructure cost us $34.86. Not per server. Not per project. Total.'
 cover: /assets/img/blog/we-left-aws-infrastructure-bill-dropped-95/we-left-aws-infrastructure-bill-dropped-95-cover.webp
 coverAlt: 'Article cover with the title "We left AWS. Our infrastructure bill dropped 95%." and the Artech Digital logo.'
+cardImage: /assets/img/blog/we-left-aws-infrastructure-bill-dropped-95/hetzner-data-center.webp
+cardImageAlt: 'A Hetzner data center building with the Hetzner logo on its front'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_we-left-aws-our-infrastructure-bill-dropped-activity-7462515233388019712-Ac1T
 tags: []
 draft: false

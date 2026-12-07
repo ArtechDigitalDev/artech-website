@@ -5,6 +5,8 @@ date: 2026-12-02
 excerpt: 'A founder with no technical background can build a working demo in a weekend. But I keep getting calls from founders after that weekend.'
 cover: /assets/img/blog/ai-made-demos-cheap-not-production/ai-made-demos-cheap-not-production-cover.webp
 coverAlt: 'Article cover with the title "AI made demos cheap. It did not make production cheap." and the Artech Digital logo.'
+cardImage: /assets/img/blog/ai-made-demos-cheap-not-production/ai-made-demos-cheap-not-production-card.webp
+cardImageAlt: 'LinkedIn graphic: "The price of software did not drop to zero. The price of a demo did."'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_ai-made-demos-cheap-it-did-not-make-production-share-7533924275255439360-fE3x
 tags: []
 draft: false

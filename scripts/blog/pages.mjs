@@ -88,8 +88,9 @@ export const backdrop = `  <div class="blog-page__backdrop" aria-hidden="true">
 /* ---- post card (blog index and home page) ---------------------------------------------------- */
 export function postCard(post, { level = 2, idPrefix = '', eager = false, featured = false } = {}) {
   const titleId = `${idPrefix}post-${post.slug}`;
-  const media = post.cover
-    ? `<img class="post-card__image" src="${esc(post.cover.src)}" width="${post.cover.width}" height="${post.cover.height}" alt="${esc(post.cover.alt)}"${eager ? (featured ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">`
+  const picture = post.card || post.cover;                      // cardImage, when the post names one
+  const media = picture
+    ? `<img class="post-card__image" src="${esc(picture.src)}" width="${picture.width}" height="${picture.height}" alt="${esc(picture.alt)}"${eager ? (featured ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">`
     : '<span class="post-card__placeholder"></span>';
   return `<a class="post-card${featured ? ' post-card--featured' : ''}" href="${postPath(post)}" aria-labelledby="${titleId}">
                 <div class="post-card__media">${media}</div>

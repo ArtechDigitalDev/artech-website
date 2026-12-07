@@ -5,6 +5,8 @@ date: 2026-06-16
 excerpt: 'The most expensive shortcut in software? Skipping discovery. I keep meeting founders who paid twice for the same product.'
 cover: /assets/img/blog/cheap-agencies-arent-cheap/cheap-agencies-arent-cheap-cover.webp
 coverAlt: 'Article cover with the title "Cheap agencies aren''t cheap. You just pay later." and the Artech Digital logo.'
+cardImage: /assets/img/blog/cheap-agencies-arent-cheap/cheap-agencies-arent-cheap-card.webp
+cardImageAlt: 'LinkedIn graphic: "Cheap agencies aren''t cheap. You just pay later. With interest."'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_cheap-agencies-arent-cheap-you-just-pay-activity-7472679848306622465-csje
 tags: []
 draft: false
