@@ -12,6 +12,14 @@
 //                                        exactly three case studies carry it)
 //   video: ebpwhs | Title | Caption      a Streamable video (the code at the end of its streamable.com address); it
 //                                        leads the page, and the screenshots follow the text
+//   videos:                              YouTube videos, one per line, written  address | length | caption
+//     - https://youtu.be/1Y15FS2Nkj0 | 1:06 | Buying a 3D plan and editing it
+//                                        Each is shown as a cover picture with a play button; YouTube loads only on
+//                                        click. The first leads the page with the first screenshot as its cover; the
+//                                        others follow the text. Two more parts may follow the caption, in any order:
+//                                        the video's size when it is not 16:9 (1280x582, or 576x1280 for a phone
+//                                        recording), and a cover image of its own (/assets/img/projects/<slug>/name.webp).
+//                                        Every video after the first needs its own cover.
 // Card tags are read from the text: the build time ("took about 2 months") and the first two items under "## Stack".
 // The first image leads the page (up to 1600 px wide, 300 KB); the rest follow the text (1200 px, 200 KB).
 // Works like the blog posts (see ../blog/posts.mjs): problems are collected and any error stops the build.
@@ -21,7 +29,7 @@ import { Marked } from 'marked';
 import { imageSize } from '../blog/image-size.mjs';
 import { escapeHtml, parseFrontMatter, readingMinutes } from '../blog/posts.mjs';
 
-const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date', 'website', 'images', 'moved', 'minutes', 'featured', 'video']);
+const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date', 'website', 'images', 'moved', 'minutes', 'featured', 'video', 'videos']);
 const REQUIRED = ['title', 'slug', 'category', 'summary', 'cover', 'coverAlt'];
 const IMAGE = /\.(webp|avif|jpe?g|png)$/i;
 
@@ -133,6 +141,39 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
       else video = { id, title, caption };
     }
 
+    if (data.videos !== undefined && data.videos !== '' && !Array.isArray(data.videos)) problems.error('videos must be a list, one "- address | length | caption" per line');
+    const videos = [];
+    (Array.isArray(data.videos) ? data.videos : []).forEach((line, n) => {
+      const [address = '', length = '', caption = '', ...rest] = String(line).split(' | ').map((part) => part.trim());
+      const id = /^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/watch\?v=)([\w-]{11})$/.exec(address)?.[1];
+      const time = /^(\d{1,2}):([0-5]\d)$/.exec(length);
+      if (!id) { problems.error(`video "${address}" must be a YouTube address, e.g.  https://youtu.be/1Y15FS2Nkj0 | 1:06 | caption`); return; }
+      if (!time) { problems.error(`video "${address}" needs its length as minutes:seconds after the address, e.g.  ${address} | 1:06 | caption`); return; }
+      if (!caption) { problems.error(`video "${address}" has no caption: write it as  address | length | what the video shows`); return; }
+      const folder = `/assets/img/projects/${slug}/`;
+      let [width, height] = [16, 9];
+      let cover = n === 0 ? images[0] : null;                 // the first video takes the first screenshot
+      let bad = false;
+      for (const part of rest.filter(Boolean)) {
+        const size = /^(\d{2,5})x(\d{2,5})$/.exec(part);
+        if (size) { [width, height] = [Number(size[1]), Number(size[2])]; continue; }
+        const file2 = path.join(publicDir, decodeURI(part));
+        const dims = part.startsWith(folder) && IMAGE.test(part) && existsSync(file2) ? imageSize(file2) : null;
+        if (dims) cover = { src: part, ...dims };
+        else { problems.error(`video "${address}": "${part}" is neither the video's size (e.g. 1280x720) nor a cover image found in public${folder}`); bad = true; }
+      }
+      if (bad) return;
+      if (!cover) {
+        problems.error(n === 0
+          ? `video "${address}" needs a cover: the first screenshot under "images" is used, and this case study has none`
+          : `video "${address}" needs its own cover image after the caption, e.g.  | ${folder}name.webp  (only the first video uses the first screenshot)`);
+        return;
+      }
+      const spoken = [[Number(time[1]), 'minute'], [Number(time[2]), 'second']].filter(([count]) => count).map(([count, word]) => `${count} ${word}${count === 1 ? '' : 's'}`).join(' ');
+      videos.push({ id, length, spoken, caption, width, height, cover });
+    });
+    if (video && videos.length) problems.error('"video" (Streamable) and "videos" (YouTube) cannot be used together; keep one');
+
     const html = renderMarkdown(body);
     projects.push({
       file: where,
@@ -146,6 +187,7 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
       website,
       images,
       video,
+      videos,
       date: typeof data.date === 'string' ? data.date : '',
       html,
       minutes: Number.isInteger(minutes) && minutes > 0 ? minutes : readingMinutes(html),

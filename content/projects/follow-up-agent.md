@@ -10,6 +10,8 @@ cover: /assets/img/projects/follow-up-agent.webp
 coverAlt: 'Cover image of the project Touchbase AI - AI Follow-Up Automation SaaS'
 date: 2026-04-06
 minutes: 1
+videos:
+  - https://youtu.be/p4uRAUyTLFY | 6:54 | The follow-up automation step by step: Google Sheets, Fathom and email
 images:
   - /assets/img/projects/follow-up-agent/touchbase-ai-dashboard-follow-ups.webp | Touchbase AI dashboard with drafts waiting for approval, follow-ups grouped by status and totals for leads, emails and SMS. Lead names are blurred.
   - /assets/img/projects/follow-up-agent/touchbase-ai-review-queue.webp | Review Queue in Touchbase AI with a drafted email and SMS follow-up waiting for approval, and Approve, Edit and Reject buttons. The message text is blurred.

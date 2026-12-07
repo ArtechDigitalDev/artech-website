@@ -10,6 +10,8 @@ cover: /assets/img/projects/nalo-ai-construction-permitting-saas.webp
 coverAlt: 'Title card: NALO - AI Construction Permitting SaaS. Client: Startup Founder.'
 date: 2026-12-02
 website: https://www.nalohq.com/
+videos:
+  - https://youtu.be/1Y15FS2Nkj0 | 1:06 | Buying a 3D plan and editing it | 1280x580
 images:
   - /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-home-page.webp | NALO home page with the headline: Plans for your home project. Within a few hours. | NALO's home page
   - /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-how-it-works.webp | The four steps in NALO: enter your address, answer a few questions, upload your files, download your plans | Four steps from an address to a set of plans

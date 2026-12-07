@@ -10,6 +10,8 @@ cover: /assets/img/projects/medical-app-ai-chatbot--happy-diab.webp
 coverAlt: 'Cover image of the project Happy Diab - Medical AI Chatbot & SaaS Platform'
 date: 2025-07-01
 minutes: 5
+videos:
+  - https://youtu.be/Bt4sz3ZitR0 | 3:20 | Demo of the AI medical assistant
 images:
   - /assets/img/projects/medical-app-ai-chatbot--happy-diab/happy-diab-chat.webp | Medical AI chat screen showing a question and a long answer
 ---

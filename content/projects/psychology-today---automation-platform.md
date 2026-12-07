@@ -10,6 +10,8 @@ cover: /assets/img/projects/psychology-today---automation-platform.webp
 coverAlt: 'Cover image of the project Psychology Today - AI Automation Application'
 date: 2026-04-06
 minutes: 1
+videos:
+  - https://youtu.be/jBcZqKn6cXg | 3:08 | Demo of the profile automation agent | 1280x604
 images:
   - /assets/img/projects/psychology-today---automation-platform/psychology-today-automation-dashboard.webp | Dashboard of the Psychology Today automation with a list of profiles and an activity log
   - /assets/img/projects/psychology-today---automation-platform/psychology-today-automation-login.webp | Login screen of the Psychology Today profile automation system

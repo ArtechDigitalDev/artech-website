@@ -10,6 +10,8 @@ cover: /assets/img/projects/urbanview-ai-gis-platform-for-urban-planning.webp
 coverAlt: 'Title card: UrbanView - AI GIS Platform for Urban Planning. Client: Real Estate Startup.'
 date: 2026-12-02
 website: https://urbanview.io/
+videos:
+  - https://youtu.be/owIW_cdJ9aw | 2:32 | Walkthrough of UrbanView | 1280x582
 images:
   - /assets/img/projects/urbanview-ai-gis-platform-for-urban-planning/urbanview-parcel-planning-rules.webp | UrbanView map of Podgorica with one parcel selected and its planning parameters shown in a side panel | A parcel selected on the map, with its planning parameters
   - /assets/img/projects/urbanview-ai-gis-platform-for-urban-planning/urbanview-map-pick-a-parcel.webp | UrbanView map of Podgorica with the urban parcels a user can click | The map before a parcel is picked

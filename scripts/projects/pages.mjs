@@ -48,7 +48,22 @@ export function projectPage(project, { previous, next, industry }, chrome) {
           <div class="project__video"><iframe src="https://streamable.com/o/${esc(project.video.id)}" title="${esc(project.video.title)} (video)" scrolling="no" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>${project.video.caption ? `
           <figcaption>${esc(project.video.caption)}</figcaption>` : ''}
         </figure>` : '';
-  const [leadImage, ...moreImages] = video ? [null, ...project.images] : project.images;
+  // YouTube videos are shown as a cover with a play button: the cover is a link to the video, and js/main.js
+  // (section 9) swaps it for the player on click. The first leads the page; the others follow the text. The box
+  // has the video's own shape, so the player fills it without black bars.
+  const clip = (v, lead) => `<figure class="project__shot${lead ? ' project__shot--lead project__wide' : ''}${v.height > v.width ? ' project__shot--portrait' : ''}">
+          <a class="clip" style="aspect-ratio: ${v.width} / ${v.height}" href="https://youtu.be/${esc(v.id)}" rel="noopener" data-clip="${esc(v.id)}" data-clip-host="youtube" data-clip-title="${esc(v.caption)}">
+            <img class="clip__cover" src="${esc(v.cover.src)}" width="${v.cover.width}" height="${v.cover.height}" alt=""${lead ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
+            <span class="clip__play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+            <span class="clip__time" aria-hidden="true">${esc(v.length)}</span>
+            <span class="visually-hidden">Play the video: ${esc(v.caption)}, ${esc(v.spoken)}</span>
+          </a>
+          <figcaption>${esc(v.caption)}</figcaption>
+        </figure>`;
+  const [leadClip, ...moreClips] = project.videos;
+  // A screenshot that is the first video's cover is not shown a second time.
+  const shots = leadClip && leadClip.cover === project.images[0] ? project.images.slice(1) : project.images;
+  const [leadImage, ...moreImages] = video || leadClip ? [null, ...shots] : shots;
   const navLink = (target, rel, label) => (target
     ? `<a class="post-nav__link post-nav__link--${rel}" href="${projectPath(target)}" rel="${rel}"><span class="post-nav__label">${label}</span><span class="post-nav__title">${esc(target.title)}</span></a>`
     : '');
@@ -70,11 +85,15 @@ ${backdrop}
         <p class="project__summary">${esc(project.summary)}</p>${links.length ? `
         <p class="project__links">${links.join('')}</p>` : ''}
       </header>${video ? `
-      ${video}` : leadImage ? `
+      ${video}` : leadClip ? `
+      ${clip(leadClip, true)}` : leadImage ? `
       ${shot(leadImage, true)}` : ''}
       <div class="post__body prose">
 ${project.html.trim()}
-      </div>${moreImages.length ? `
+      </div>${moreClips.length ? `
+      <div class="project__clips project__wide">
+        ${moreClips.map((v) => clip(v, false)).join('\n        ')}
+      </div>` : ''}${moreImages.length ? `
       <div class="project__gallery project__wide${moreImages.length === 1 ? ' project__gallery--single' : ''}">
         ${moreImages.map((image) => shot(image, false)).join('\n        ')}
       </div>` : ''}

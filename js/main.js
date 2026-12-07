@@ -535,8 +535,9 @@
 
   /* 9. Client videos -------------------------------------------------------
      A client video is shown as a cover image with a play button (.clip). The
-     hosted player (Streamable) is put in its place only when the visitor clicks,
-     so it costs nothing while the page loads and never starts on its own.
+     hosted player (Streamable, or YouTube for data-clip-host="youtube": the
+     case study videos) is put in its place only when the visitor clicks, so it
+     costs nothing while the page loads and never starts on its own.
      Without JavaScript the cover is a plain link to the video. */
   Array.prototype.forEach.call(document.querySelectorAll('a.clip[data-clip]'), function (link) {
     var play = function (event) {
@@ -545,8 +546,12 @@
       var id = link.getAttribute('data-clip');
       var box = document.createElement('div');
       box.className = link.className + ' clip--playing';
+      box.style.cssText = link.style.cssText;             // a case study video keeps its own shape
       var frame = document.createElement('iframe');
-      frame.src = 'https://streamable.com/e/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.src = link.getAttribute('data-clip-host') === 'youtube'
+        ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0'
+        : 'https://streamable.com/e/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube does not play without the page's origin
       frame.title = link.getAttribute('data-clip-title') || 'Video';
       frame.allow = 'autoplay; fullscreen; picture-in-picture';
       frame.allowFullscreen = true;

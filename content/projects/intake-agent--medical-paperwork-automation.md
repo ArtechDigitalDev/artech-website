@@ -11,6 +11,8 @@ coverAlt: 'Cover image of the project MediFlow AI - AI Intake Medical Paperwork 
 date: 2026-04-06
 minutes: 1
 website: https://ai-intake-sable.vercel.app/
+videos:
+  - https://youtu.be/XGh4KiMp4mM | 4:20 | Filling in the medical intake form
 images:
   - /assets/img/projects/intake-agent--medical-paperwork-automation/mediflow-ai-dashboard.webp | MediFlow AI dashboard with intake totals and a list of recent submissions
   - /assets/img/projects/intake-agent--medical-paperwork-automation/mediflow-ai-intake-welcome.webp | Welcome screen of the patient intake with notes on purpose, privacy and estimated time

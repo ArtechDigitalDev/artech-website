@@ -1381,12 +1381,21 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .project__shot img { display: block; width: 100%; height: auto; border: 1px solid #ffffff1f; border-radius: 1rem; }
 .project__video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #ffffff1f; border-radius: 1rem; background-color: #000211; }
 .project__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* A YouTube video: a screenshot as its cover with a play button, and the player in its place on click (.clip,
+   js/main.js section 9). The box takes the video's own shape, written on the element. Videos after the first
+   follow the text in a centred row; a phone recording gets a narrow, upright box. */
+.project__shot .clip { border-radius: 1rem; }
+.project__shot .clip__cover { height: 100%; border: 0; border-radius: 0; object-position: top; }
+.project__clips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8) var(--space-6); margin-top: var(--space-12); }
+.project__clips .project__shot { flex: 1 1 22rem; max-width: 31rem; }
+.project__clips .project__shot--portrait { flex: 1 1 12.5rem; max-width: 17rem; }
 .project__shot figcaption { margin-top: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-copy); text-align: center; opacity: .7; }
 .project__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); margin-top: var(--space-12); }
 .project__gallery--single { grid-template-columns: minmax(0, 1fr); }
 @media screen and (max-width: 767px) {
   .project__shot--lead { margin-bottom: var(--space-8); }
-  .project__shot img { border-radius: .75rem; }
+  .project__shot img, .project__shot .clip { border-radius: .75rem; }
+  .project__clips { gap: var(--space-6); margin-top: var(--space-8); }
   .project__gallery { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); margin-top: var(--space-8); }
 }
 .project .prose h2 { color: var(--color-accent); font-size: var(--text-h3); }

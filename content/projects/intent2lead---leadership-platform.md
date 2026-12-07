@@ -11,6 +11,10 @@ coverAlt: 'Cover image of the project Intent2Lead - AI Leadership SaaS Platform'
 date: 2026-04-06
 minutes: 1
 website: https://www.intent2lead.io/
+videos:
+  - https://youtu.be/auyEvEh6iVE | 3:13 | Walkthrough of the leadership platform
+  - https://youtu.be/edAMa260Af8 | 3:18 | The mobile app, version 2 | 288x640 | /assets/img/projects/intent2lead---leadership-platform/intent2lead-mobile-app-video.webp
+  - https://youtu.be/hroT5Upb6Fk | 3:59 | The Android app | 576x1280 | /assets/img/projects/intent2lead---leadership-platform/intent2lead-android-app-video.webp
 images:
   - /assets/img/projects/intent2lead---leadership-platform/intent2lead-leadership-profile.webp | Leadership profile screen in Intent2Lead showing strengths and growth areas
   - /assets/img/projects/intent2lead---leadership-platform/intent2lead-assessment-question.webp | A question from the 5Cs leadership assessment in Intent2Lead
