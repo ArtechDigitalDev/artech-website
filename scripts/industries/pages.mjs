@@ -22,6 +22,26 @@ const figure = (image, { lazy = true } = {}) => (image
   : '');
 const todoNote = (item) => `
         <p class="industry-todo">${inline(item.text)}</p>`;
+// The client's own words under the project story. A video is shown as its cover with a play button: the cover
+// is a link to the video, and js/main.js (section 9) swaps it for the player on click. The same markup is in
+// the reviews wall on the home page (_tools/build.py).
+const voice = (v) => (v ? `
+          <figure class="industry-voice${v.video ? '' : ' industry-voice--text'}">${v.video ? `
+            <a class="clip" href="https://streamable.com/${esc(v.video.id)}" rel="noopener" data-clip="${esc(v.video.id)}" data-clip-title="${esc(v.name)}: video testimonial">
+              <img class="clip__cover" src="${esc(v.video.cover.src)}" width="${v.video.cover.width}" height="${v.video.cover.height}" alt="" loading="lazy" decoding="async">
+              <span class="clip__play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="clip__time" aria-hidden="true">${esc(v.video.length)}</span>
+              <span class="visually-hidden">Play the video testimonial from ${esc(v.name)}, ${esc(v.video.spoken)}</span>
+            </a>` : ''}
+            <blockquote class="industry-voice__text">${inline(v.quote)}</blockquote>
+            <figcaption class="industry-voice__head">${v.photo ? `
+              <img class="review__photo" src="${esc(v.photo.src)}" width="${v.photo.width}" height="${v.photo.height}" alt="" loading="lazy" decoding="async">` : ''}
+              <div class="review__author">
+                <p class="review__name">${inline(v.name)}</p>${v.role ? `
+                <p class="review__role">${inline(v.role)}</p>` : ''}
+              </div>
+            </figcaption>
+          </figure>` : '');
 
 /* ---- the blocks, in the order the page file gives them --------------------------------------- */
 const render = {
@@ -95,7 +115,7 @@ const render = {
         <div class="industry-project__panel">
           <h2 class="industry-project__title">${inline(b.heading)}</h2>
           <div class="industry-project__body">${out.join('')}${link}
-          </div>${figure(page.images.project)}
+          </div>${voice(page.voice)}${figure(page.images.project)}
         </div>
       </div>
     </section>`;

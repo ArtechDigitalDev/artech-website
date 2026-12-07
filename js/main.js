@@ -7,7 +7,8 @@
    6. Analytics (only on artech-digital.com)
    7. Client logos: the strip waits until it is on screen, so visitors see the newest logos first
    8. Entrances: blocks below the fold rise in as they scroll into view (styles: section 21 of styles.css),
-      and the large numbers in "Shipped, not slides" count up from 0 the first time they are seen */
+      and the large numbers in "Shipped, not slides" count up from 0 the first time they are seen
+   9. Client videos: a cover image with a play button; the hosted player loads only on click */
 (function () {
   'use strict';
 
@@ -476,4 +477,33 @@
       }
     }
   }
+
+  /* 9. Client videos -------------------------------------------------------
+     A client video is shown as a cover image with a play button (.clip). The
+     hosted player (Streamable) is put in its place only when the visitor clicks,
+     so it costs nothing while the page loads and never starts on its own.
+     Without JavaScript the cover is a plain link to the video. */
+  Array.prototype.forEach.call(document.querySelectorAll('a.clip[data-clip]'), function (link) {
+    var play = function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;   // "open in a new tab" still works
+      event.preventDefault();
+      var id = link.getAttribute('data-clip');
+      var box = document.createElement('div');
+      box.className = link.className + ' clip--playing';
+      var frame = document.createElement('iframe');
+      frame.src = 'https://streamable.com/e/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = link.getAttribute('data-clip-title') || 'Video';
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.allowFullscreen = true;
+      box.appendChild(frame);
+      link.parentNode.replaceChild(box, link);
+      frame.focus();
+      if (typeof window.gtag === 'function') window.gtag('event', 'video_play', { video: id });
+    };
+    link.setAttribute('role', 'button');
+    link.addEventListener('click', play);
+    link.addEventListener('keydown', function (event) {
+      if (event.key === ' ' || event.key === 'Spacebar') play(event);
+    });
+  });
 })();

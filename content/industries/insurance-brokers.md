@@ -13,6 +13,16 @@ lead: 'Drop in the insurers'' documents. Get a client-ready presentation. Your b
 button: 'Book a Strategy Call'
 caseStudy: /projects/ai-insurance-quote-comparison-tool
 related: [healthcare, law-firms]
+# The client's video testimonial and quote, shown under "A real project" (added 7 Dec 2026 from the launch checklist).
+# The client gave written OK for the video, the quote, his name, title and company.
+#   video: the code at the end of the video's streamable.com address
+video: nr9tbd
+videoLength: 1:09
+videoCover: /assets/img/reviews/david-gurnett-video.webp
+quote: 'Before we were using the tool, it would probably take us 30 to 40 minutes to put the presentation together. Now it probably takes two minutes. I drag and drop my bits in and 95% of it is done.'
+quoteName: 'David Gurnett'
+quoteRole: 'Founder, UK Credit Insurance Brokers'
+quotePhoto: /assets/img/reviews/david-gurnett.webp
 # Questions this page should answer: AI software for insurance brokers. Insurance quote comparison tool. How can a broker compare quotes faster. Automate insurance client presentations. Who builds AI tools for insurance brokers.
 ---
 ## The problem

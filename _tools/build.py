@@ -306,8 +306,12 @@ def step(i, s):
 # new ones go after them. The six that the live site shows were removed on request on 2 Dec 2026.
 #   photo: a file in assets/img/reviews/ (square, 160x160 or larger; it is shown as a circle); None shows the initials instead
 #   stars: True shows five stars under the role (the first three show them on request, 1 Dec 2026)
+#   video: the client's video testimonial (optional, added 7 Dec 2026 from the launch checklist). id is the code
+#          at the end of its streamable.com address, length is what the cover shows, cover is a 16:9 picture in
+#          assets/img/reviews/. The card then shows the video beside the quote; it plays on click only.
 REVIEWS = [
     {'name': 'David Gurnett', 'role': 'UK Credit Insurance Brokers', 'photo': 'david-gurnett.webp', 'stars': True,
+     'video': {'id': 'nr9tbd', 'length': '1:09', 'cover': 'david-gurnett-video.webp'},
      'text': 'Before we were using the tool, it would probably take us 30 to 40 minutes to put the presentation together. Now it probably takes two minutes. I drag and drop my bits in and 95% of it is done.'},
     {'name': 'Antoine Harvengt', 'role': 'HappyDoc', 'photo': 'antoine-harvengt.webp', 'stars': True,
      'text': 'I just tried the chatbot with different medical situations. Very good work, the answers are good, the explanations provided are correct and precise.'},
@@ -335,9 +339,23 @@ def review(i, r):
     stars = f'''
                 {img(ui["stars"][0], 116, 19, "review__stars", "Rated 5 out of 5", key="img.icon_stars" if k else None)}''' if r['stars'] else ''
     wide = ' review--wide' if i in (0, 5) else ''
+    clip = ''
+    video = r.get('video')
+    if video:
+        # The cover is a link to the video; js/main.js (section 9) swaps it for the player on click.
+        mins, secs = (int(n) for n in video['length'].split(':'))
+        spoken = ' '.join(f'{n} {word}{"" if n == 1 else "s"}' for n, word in ((mins, 'minute'), (secs, 'second')) if n)
+        wide += ' review--video'
+        clip = f'''
+              <a class="clip review__clip" href="https://streamable.com/{video["id"]}" rel="noopener" data-clip="{video["id"]}" data-clip-title="{escape(r["name"])}: video testimonial">
+                {img('assets/img/reviews/' + video['cover'], 1280, 720, 'clip__cover', '', lazy=True)}
+                <span class="clip__play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                <span class="clip__time" aria-hidden="true">{video["length"]}</span>
+                <span class="visually-hidden">Play the video testimonial from {escape(r["name"])}, {spoken}</span>
+              </a>'''
     return f'''
           <li class="wall__item">
-            <figure class="review{wide}"{o("div.auto-height_content") if k else ""}>
+            <figure class="review{wide}"{o("div.auto-height_content") if k else ""}>{clip}
               <blockquote class="review__text"{o("div.reviews_text") if k else ""}>{escape(r["text"])}</blockquote>
               <figcaption class="review__head">
                 {photo}

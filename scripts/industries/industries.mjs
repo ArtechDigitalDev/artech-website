@@ -11,6 +11,12 @@
 //   ## FAQ                         each "### question" followed by its answer
 //   ## Final call to action        heading + one paragraph
 //
+// A client's own words can stand under "A real project", named in the front matter:
+//   quote, quoteName, quoteRole, quotePhoto      the written quote, who said it, and a square photo
+//   video, videoLength, videoCover               a video testimonial on Streamable: the code at the end of its
+//                                                streamable.com address, its length (1:09) and a 16:9 cover picture
+// A video always needs the quote too: it is the text for people who cannot play the video.
+//
 // Text in [SQUARE BRACKETS] is a fact that is still missing. Following the page SOP, a page with brackets
 // can be built for review but cannot be published: the build stops if one is marked "status: published".
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -31,6 +37,7 @@ const HERO_MAX_KB = 300;
 
 const IMAGES = ['hero', 'steps', 'project', 'share'];
 const FIELDS = new Set(['title', 'description', 'slug', 'name', 'order', 'status', 'h1', 'lead', 'button', 'caseStudy', 'related',
+  'quote', 'quoteName', 'quoteRole', 'quotePhoto', 'video', 'videoLength', 'videoCover',
   ...IMAGES.flatMap((k) => [`${k}Image`, `${k}Alt`, `${k}Caption`])]);
 const REQUIRED = ['title', 'description', 'slug', 'name', 'status', 'h1', 'lead', 'button'];
 const STATUSES = new Set(['review', 'published', 'waiting']);
@@ -137,6 +144,45 @@ function checkImage(data, key, { slug, publicDir, problems }) {
   return { src, ...size, alt, caption: typeof data[`${key}Caption`] === 'string' ? data[`${key}Caption`] : '' };
 }
 
+// A picture named by its site address. Files that are not built live in the project folder, the rest in public/.
+function checkPicture(data, key, { publicDir, problems }) {
+  const src = data[key];
+  if (!src) return null;
+  if (typeof src !== 'string' || !src.startsWith('/assets/img/') || !/\.(webp|avif|jpe?g|png)$/i.test(src)) {
+    problems.error(`${key} "${src}" must be the address of an image under /assets/img/`);
+    return null;
+  }
+  const file = [publicDir, path.dirname(publicDir)].map((dir) => path.join(dir, decodeURI(src))).find((f) => existsSync(f));
+  if (!file) { problems.error(`${key} "${src}" was not found`); return null; }
+  const size = imageSize(file);
+  if (!size) { problems.error(`${key} "${src}" could not be read`); return null; }
+  return { src, ...size };
+}
+
+// The client's quote and video testimonial for "A real project". Publish them only with the client's approval.
+function checkVoice(data, context) {
+  const { problems } = context;
+  const text = (key) => (typeof data[key] === 'string' ? data[key].trim() : '');
+  const quote = text('quote');
+  const id = text('video');
+  if (!quote && !id) return null;
+  if (!quote) problems.error('"video" needs a "quote" too: the client\'s words as text, for people who cannot play the video');
+  if (!text('quoteName')) problems.error('"quoteName" is missing: the name of the person quoted');
+  let video = null;
+  if (id) {
+    const length = /^(\d{1,2}):([0-5]\d)$/.exec(text('videoLength'));
+    if (!/^[a-z0-9]+$/i.test(id)) problems.error(`video "${id}" must be the Streamable code only, e.g.  video: nr9tbd`);
+    if (!length) problems.error('videoLength is missing or not written as minutes:seconds, e.g.  videoLength: 1:09');
+    if (!data.videoCover) problems.error('videoCover is missing: the 16:9 picture shown before the video plays');
+    const cover = checkPicture(data, 'videoCover', context);
+    if (length && cover) {
+      const spoken = [[Number(length[1]), 'minute'], [Number(length[2]), 'second']].filter(([n]) => n).map(([n, word]) => `${n} ${word}${n === 1 ? '' : 's'}`).join(' ');
+      video = { id, length: text('videoLength'), spoken, cover };
+    }
+  }
+  return { quote, name: text('quoteName'), role: text('quoteRole'), photo: checkPicture(data, 'quotePhoto', context), video };
+}
+
 // includeWaiting: also build pages marked "status: waiting" (local checks only, never on the live site).
 export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
   const errors = [];
@@ -171,7 +217,8 @@ export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
     const blocks = parseBlocks(body, problems);
     checkBlocks(blocks, problems);
 
-    const todos = countTodos(body) + countTodos(data.h1 || '') + countTodos(data.lead || '') + countTodos(data.title || '') + countTodos(data.description || '');
+    const todos = countTodos(body) + countTodos(data.h1 || '') + countTodos(data.lead || '') + countTodos(data.title || '') + countTodos(data.description || '')
+      + countTodos(data.quote || '') + countTodos(data.quoteName || '') + countTodos(data.quoteRole || '');
     if (status === 'published' && todos) {
       problems.error(`cannot be published: ${todos} [SQUARE BRACKETS] ${todos === 1 ? 'is' : 'are'} still open. Fill them in or remove them, or set "status: review".`);
     }
@@ -190,6 +237,7 @@ export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
       caseStudy: typeof data.caseStudy === 'string' ? data.caseStudy : '',
       related: Array.isArray(data.related) ? data.related : [],
       blocks, todos, images,
+      voice: checkVoice(data, { publicDir, problems }),
     });
   }
 
