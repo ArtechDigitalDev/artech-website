@@ -579,8 +579,10 @@ def faq_item(i, q, a):
 
 # Hero showcase: a real case study (facts from content/projects/<HERO_CASE>.md). The screenshot lives in
 # public/, which the blog build copies to the top of dist/, so the relative path works on the built site.
-HERO_CASE = 'intake-agent--medical-paperwork-automation'
-HERO_SHOT = f'assets/img/projects/{HERO_CASE}/mediflow-ai-dashboard.webp'
+# Since 7 Dec 2026 it is Touchbase AI (before that MediFlow AI). The picture is cut from the dark dashboard
+# screenshot with lead names and message text blurred.
+HERO_CASE = 'follow-up-agent'
+HERO_SHOT = f'assets/img/projects/{HERO_CASE}/touchbase-ai-hero.webp'
 
 # "Projects" shows three case-study cards: scripts/build.mjs puts the ones marked featured: 1-3 in
 # content/projects/*.md at its <!-- native-projects --> marker. All case studies are listed at /projects.
@@ -637,13 +639,13 @@ html = f'''<!DOCTYPE html>
             <p class="hero__note">A 30-minute call. You leave with a clear next step and a rough budget.</p>
           </div>
           <figure class="hero__media"{o("div.column-wrapper.is-hero-img")}>
-            <a class="hero__window" href="/projects/{HERO_CASE}" aria-label="MediFlow AI, read the case study">
-              <span class="hero__chrome" aria-hidden="true"><span class="hero__dots"><i></i><i></i><i></i></span><span class="hero__address">MediFlow AI dashboard</span><span class="hero__open">Case study</span></span>
-              {img(HERO_SHOT, 1065, 618, "hero__shot", alt="MediFlow AI dashboard with intake totals and recent patient submissions")}
+            <a class="hero__window" href="/projects/{HERO_CASE}" aria-label="Touchbase AI, read the case study">
+              <span class="hero__chrome" aria-hidden="true"><span class="hero__dots"><i></i><i></i><i></i></span><span class="hero__address">Touchbase AI dashboard</span><span class="hero__open">Case study</span></span>
+              {img(HERO_SHOT, 1327, 770, "hero__shot", alt="Touchbase AI dashboard with drafts waiting for approval and follow-ups grouped by status")}
             </a>
             <figcaption class="hero__facts">
-              <dl class="hero__fact"><dt>Client</dt><dd>MediFlow AI</dd></dl>
-              <dl class="hero__fact"><dt>Compliance</dt><dd>HIPAA-ready</dd></dl>
+              <dl class="hero__fact"><dt>Our own SaaS</dt><dd>Touchbase AI</dd></dl>
+              <dl class="hero__fact"><dt>Deals closed</dt><dd>50% more</dd></dl>
               <dl class="hero__fact"><dt>Kickoff to production</dt><dd>About 2 months</dd></dl>
             </figcaption>
           </figure>
