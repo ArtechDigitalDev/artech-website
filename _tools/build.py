@@ -854,11 +854,10 @@ html = f'''<!DOCTYPE html>
         </div>
         <ul class="services__grid"{o("div.inner-container.is-services")}>{"".join(service(i, s) for i, s in enumerate(data["services"]))}
         </ul>
-        <div class="services__backdrop" aria-hidden="true">
-          <span class="glow glow--services-1"></span>
-          <span class="glow glow--services-2"></span>
-          <span class="glow glow--services-3"></span>
-        </div>
+      </div>
+      <div class="services__backdrop" aria-hidden="true">
+        <span class="glow glow--services-1"></span>
+        <span class="glow glow--services-2"></span>
       </div>
     </section>
 
@@ -877,18 +876,18 @@ html = f'''<!DOCTYPE html>
           <p class="after__text">{escape(PROCESS_BANNER)}</p>
           <a class="button button--lime" href="#Contact"{o("div.button-wrap_process")}>{escape(PROCESS_BUTTON)}</a>
         </div>
-        <div class="process__backdrop" aria-hidden="true">
-          <span class="glow glow--process-1"></span>
-          <span class="glow glow--process-2"></span>
-          <span class="glow glow--process-3"></span>
-        </div>
+      </div>
+      <div class="process__backdrop" aria-hidden="true">
+        <span class="glow glow--process-1"></span>
+        <span class="glow glow--process-2"></span>
       </div>
     </section>
 
     <section class="team"{o("section.section_team")}>
       <div class="team__inner">
         <div class="team__head">
-          <h2 class="team__title">The team you get: {number_words(len(team))} people, no subcontractors, no bench.</h2>
+          <p class="split-head__kicker">The team</p>
+          <h2 class="split-head__title split-head__title--wide team__title">The team you get: {number_words(len(team))} people, no subcontractors, no bench.</h2>
           <p class="team__intro">{escape(TEAM_INTRO)}</p>
         </div>
         <ul class="team__grid"{o("div.collection-list-team.w-dyn-items")}>{"".join(member(f, t, i) for i, (f, t) in enumerate(team))}

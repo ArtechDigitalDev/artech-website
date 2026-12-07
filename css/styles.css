@@ -24,7 +24,6 @@
   --color-lime: #bcf34d;             /* outlines, scrollbar thumb */
   --color-glow: #3138a8;             /* blurred background lights */
   --color-glow-soft: #3138a84f;
-  --color-glow-olive: #53591a;
   --color-glass: #ffffff1a;          /* translucent panels and header */
   --color-glass-border: #ffffff4d;
   --color-hairline: #ffffff38;       /* circle link outline */
@@ -341,7 +340,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .menu-toggle { display: none; }
 
 /* Section heading on one line: title on the left, a link to the full list on the right */
-.split-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); margin-bottom: var(--space-8); }
+.split-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); margin-bottom: var(--space-10); }
 .split-head__title { max-width: 40rem; font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: var(--weight-bold); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .split-head__title--wide { max-width: 44rem; }
 .split-head__link { padding-bottom: .25rem; color: var(--color-link); font-size: var(--text-sm); line-height: var(--leading-base); text-decoration: underline; text-decoration-color: #6ea8e74d; text-underline-offset: .3em; transition: text-decoration-color var(--speed-card); }
@@ -449,10 +448,13 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 /* 7. Services -------------------------------------------------------------- */
 /* Audience ("Built for three kinds of teams"): a dotted backdrop, then one flat three-cell strip in the
    process section's style; each cell ends with a lime mono link. */
-.audience { position: relative; padding: var(--space-section) var(--gutter); background-image: radial-gradient(#ffffff26 1px, transparent 1.2px); background-size: 1.5rem 1.5rem; }
+.audience { position: relative; padding: var(--space-section) var(--gutter); }
+/* The dots sit on a layer of their own and fade out toward every edge, the way the hero grid does, so the
+   pattern never stops in a line where the next section starts. */
+.audience::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(#ffffff26 1px, transparent 1.2px); background-size: 1.5rem 1.5rem; background-position: center top; -webkit-mask-image: radial-gradient(ellipse 72% 74% at 50% 50%, #000 32%, transparent 100%); mask-image: radial-gradient(ellipse 72% 74% at 50% 50%, #000 32%, transparent 100%); }
 .audience__inner { max-width: var(--container); margin: 0 auto; }
 .audience__head { margin-bottom: var(--space-10); }
-.audience__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid #ffffff1f; border-radius: var(--radius-small); background-color: #0a0d24; list-style: none; }
+.audience__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid #ffffff1f; border-radius: var(--radius-small); background-color: #070a1e; list-style: none; }   /* --color-surface as it looks on the navy, but solid: the dots must not show through the text */
 .team-type { display: flex; flex-direction: column; padding: var(--space-8) var(--space-7); box-shadow: -1px 0 0 #ffffff1f, 0 -1px 0 #ffffff1f; }
 .team-type__label { margin-bottom: var(--space-5); color: #ffffff80; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.3; }
 .team-type__title { margin-bottom: var(--space-5); font-size: 1.25rem; font-weight: var(--weight-bold); line-height: 1.3; }
@@ -469,7 +471,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .team-type__link { margin: -.75rem 0; padding: .75rem 0; }   /* a 44px tap target without moving the text */
 }
 
-.services { padding: var(--space-section) var(--gutter); overflow: hidden; }
+.services { position: relative; padding: var(--space-section) var(--gutter); overflow: hidden; }
 .services__inner { position: relative; z-index: 1; max-width: var(--container); margin: 0 auto; }
 .services__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-5); }
 .service { min-height: 17.3125rem; padding: var(--space-7) var(--space-5); }
@@ -478,9 +480,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .service__text { line-height: var(--leading-copy); text-align: center; opacity: .6; }
 
 .services__backdrop { position: absolute; inset: 0; z-index: -1; }
-.glow--services-1 { inset: 1.9375rem auto auto 2.25rem; width: 39.625rem; height: 39.625rem; }
-.glow--services-2 { inset: 23.5rem .8125rem auto auto; width: 31.3125rem; height: 31.3125rem; }
-.glow--services-3 { inset: 2.8125rem -7.625rem auto auto; width: 18.75rem; height: 18.75rem; background-color: var(--color-glow-olive); opacity: .48; }
+.glow--services-1 { inset: 5rem auto auto calc(50% - 35.25rem); width: 39.625rem; height: 39.625rem; }
+.glow--services-2 { inset: auto calc(50% - 36.6875rem) 4rem auto; width: 31.3125rem; height: 31.3125rem; }
 
 /* Case studies: three on the home page, all of them at /projects. A product screen on a raised panel,
    then tags (industry, build time, stack), title and summary. The whole card is one link. */
@@ -569,8 +570,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .team { position: relative; padding: var(--space-section) var(--gutter); overflow: hidden; }
 .team__inner { position: relative; z-index: 1; max-width: var(--container); margin: 0 auto; }
 .team__head { margin-bottom: var(--space-10); }
-.team__title { margin-bottom: var(--space-5); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: var(--weight-bold); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
-.team__intro { max-width: 39rem; color: var(--color-text-2); font-size: var(--text-md); line-height: var(--leading-copy); text-wrap: pretty; }
+.team__title { margin-bottom: var(--space-5); }   /* size and weight come from .split-head__title, like every section */
+.team__intro { max-width: 39rem; color: var(--color-text-2); font-size: var(--text-md); font-weight: var(--weight-light); line-height: var(--leading-copy); text-wrap: pretty; }
 /* --team-cols and --team-gap also size the founder's photo, so set the columns and the gap only through them. */
 .team__grid { --team-cols: 7; --team-gap: var(--space-4); container-type: inline-size; display: grid; grid-template-columns: repeat(var(--team-cols), minmax(0, 1fr)); gap: var(--team-gap); margin: 0; padding: 0; list-style: none; }
 .member { display: flex; flex-direction: column; padding: var(--space-4) var(--space-4) var(--space-6); border: 1px solid var(--color-line); border-radius: var(--radius-2); background-color: var(--color-surface); }
@@ -598,8 +599,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .member__link:focus-visible::after { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 @media screen and (max-width: 1199px) { .team__grid { --team-cols: 4; } }
 
-.team__backdrop { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; }
-.glow--team { position: relative; top: -40.4375rem; flex: none; width: 50.6875rem; height: 50.6875rem; border-radius: 31.25rem; background-color: var(--color-glow-soft); filter: blur(118px); opacity: 1; }
+.team__backdrop { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; }
+.glow--team { position: relative; flex: none; width: 56rem; height: 22rem; border-radius: 31.25rem; background-color: var(--color-glow-soft); filter: blur(118px); opacity: 1; }
 
 /* 10. Process -------------------------------------------------------------- */
 .process { position: relative; padding: var(--space-section) var(--gutter); overflow: hidden; }
@@ -642,7 +643,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .compare__inner { max-width: var(--container); margin: 0 auto; }
 .compare__head { margin-bottom: var(--space-10); }
 .compare__head .split-head__title { max-width: none; }
-.compare__sub { margin-top: var(--space-3); color: #ffffff8c; font-size: var(--text-md); font-weight: var(--weight-light); line-height: var(--leading-copy); }
+.compare__sub { margin-top: var(--space-3); color: var(--color-text-2); font-size: var(--text-md); font-weight: var(--weight-light); line-height: var(--leading-copy); }
 .compare__frame { overflow: hidden; border: 1px solid #ffffff1f; border-radius: var(--radius-small); background-color: #0a0d24b3; }
 .compare__table { width: 100%; border-collapse: collapse; text-align: left; }
 .compare__col, .compare__metric, .compare__cell { padding: var(--space-5) var(--space-4); border-top: 1px solid #ffffff1f; vertical-align: top; }
@@ -677,9 +678,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .compare__cell--us::before { color: var(--color-lime); }
 }
 
-.glow--process-1 { inset: 2.1875rem auto auto -2.1875rem; width: 39.625rem; height: 39.625rem; border-radius: 0; background-color: var(--color-glow-soft); filter: blur(118px); opacity: 1; }
-.glow--process-2 { inset: 23.75rem auto auto 47.5625rem; width: 31.3125rem; height: 31.3125rem; border-radius: 0; background-color: var(--color-glow-soft); filter: blur(118px); opacity: 1; }
-.glow--process-3 { inset: 3rem -7.5625rem auto auto; width: 18.75rem; height: 18.75rem; border-radius: 0; background-color: #53591a7a; filter: blur(118px); opacity: 1; }
+.glow--process-1 { inset: 5rem auto auto calc(50% - 39.6875rem); width: 39.625rem; height: 39.625rem; border-radius: 0; background-color: var(--color-glow-soft); filter: blur(118px); opacity: 1; }
+.glow--process-2 { inset: auto auto 4rem calc(50% + 10.0625rem); width: 31.3125rem; height: 31.3125rem; border-radius: 0; background-color: var(--color-glow-soft); filter: blur(118px); opacity: 1; }
 
 /* 11. Contact -------------------------------------------------------------- */
 .contact { position: relative; padding: 6rem var(--gutter) 8.625rem; overflow: hidden; }
@@ -707,7 +707,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .tools__panel { padding: var(--space-12); border: 1px solid #ffffff1f; border-radius: var(--radius-small); background-color: #0a0d2480; }
 .tools__head { margin-bottom: var(--space-10); }
 .tools__title { margin-bottom: var(--space-3); font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: var(--weight-bold); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
-.tools__intro { max-width: 36rem; color: #ffffffa6; font-size: var(--text-md); line-height: var(--leading-copy); text-wrap: pretty; }
+.tools__intro { max-width: 36rem; color: var(--color-text-2); font-size: var(--text-md); font-weight: var(--weight-light); line-height: var(--leading-copy); text-wrap: pretty; }
 .tools__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid #ffffff1f; border-radius: var(--radius-small); background-color: #000211b3; list-style: none; }
 .tool-card { display: flex; flex-direction: column; padding: var(--space-6); box-shadow: -1px 0 0 #ffffff1f, 0 -1px 0 #ffffff1f; transition: background-color var(--speed); }
 .tool-card.is-open { background-color: #bcf34d0f; }
@@ -1093,7 +1093,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 
   .stats { padding-top: var(--space-6); padding-bottom: var(--space-12); }
   .brands { margin-bottom: var(--space-12); }
-  .split-head { flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-6); }
+  .split-head { flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-8); }
   .cases { padding-top: 4rem; padding-bottom: 4rem; }
   .cases__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .cases .slider { --per-view: 1; }
@@ -1129,9 +1129,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .service { min-height: auto; padding-top: var(--space-6); padding-bottom: var(--space-6); text-align: center; }
   .service__icon { max-height: 3rem; margin-bottom: var(--space-5); }
   .service__title { margin-bottom: var(--space-3); font-size: 1.5rem; }
-  .glow--services-1 { inset: .96875rem auto auto 1.125rem; width: 19.8125rem; height: 19.8125rem; filter: blur(59.25px); }
-  .glow--services-2 { inset: 11.75rem .40625rem auto auto; width: 15.6563rem; height: 15.6563rem; filter: blur(59.25px); }
-  .glow--services-3 { inset: 1.40625rem -3.8125rem auto auto; width: 9.375rem; height: 9.375rem; filter: blur(59.25px); }
+  .glow--services-1 { inset: 4rem auto auto 1.125rem; width: 19.8125rem; height: 19.8125rem; filter: blur(59.25px); }
+  .glow--services-2 { inset: auto .40625rem 4rem auto; width: 15.6563rem; height: 15.6563rem; filter: blur(59.25px); }
 
   .showcase { padding-top: 4rem; padding-bottom: 4rem; }
   .showcase--blog { padding-top: 3rem; }
@@ -1148,6 +1147,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .team { padding-top: 4rem; padding-bottom: 4rem; }
   .team__head { margin-bottom: var(--space-8); }
   .team__intro { font-size: var(--text-base); }
+  .glow--team { width: 24rem; height: 18rem; filter: blur(59px); }
   .team__grid { --team-cols: 2; --team-gap: var(--space-3); }
   /* Founder card on phones: the photo with his name and title beside it, then the line about him and the
      link across the card (the link keeps its 44px tap height). */
@@ -1160,15 +1160,14 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .member__link { grid-column: 1 / -1; justify-self: start; }
 
   .process { padding-top: 4rem; padding-bottom: 4rem; }
-  .split-head--intro { margin-bottom: var(--space-6); }
+  .split-head--intro { margin-bottom: var(--space-8); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .step, .step:nth-child(n+4) { grid-column: auto; padding: var(--space-5); }
   .step__label { min-height: 0; }
   .after { align-items: stretch; padding: var(--space-5); }
   .button--lime { text-align: center; }
-  .glow--process-1 { top: 1.09375rem; left: -1.09375rem; width: 19.8125rem; height: 19.8125rem; }
-  .glow--process-2 { top: 11.875rem; left: 23.7813rem; width: 15.6563rem; height: 15.6563rem; }
-  .glow--process-3 { top: 1.5rem; right: -3.78125rem; width: 9.375rem; height: 9.375rem; filter: blur(59px); }
+  .glow--process-1 { inset: 4rem auto auto -1.09375rem; width: 19.8125rem; height: 19.8125rem; filter: blur(59px); }
+  .glow--process-2 { inset: auto -1.09375rem 4rem auto; width: 15.6563rem; height: 15.6563rem; filter: blur(59px); }
 
   .contact { padding-top: 4rem; padding-bottom: 4rem; }
   .contact__inner { flex-flow: column; gap: var(--space-10); max-width: 100%; padding-bottom: 0; }
@@ -1602,7 +1601,20 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
    Header   label (mono, lime, plain words, no numbers) + title + optional intro or "All ..." link, left aligned.
    Shape    --radius-2 (.5rem) for every panel, strip, card, button and image; --radius-1 for tags and inputs.
             Cells inside a strip are split by 1px hairlines, never by gaps or shadows.
-   Texture  the dotted grid or one soft blue glow behind a section; no photo or image textures. */
+   Texture  the dotted grid or soft blue light behind a section; no photo or image textures. Every backdrop
+            fades to plain navy before its section's top and bottom edge (see "Backdrops" below), so two
+            sections always meet without a line, whatever order they are in.
+   Rhythm   every section has --space-section above and below (4rem on phones) and 2.5rem between its header
+            and its content. */
+
+/* Backdrops: the lights and the dot grid stop short of the section's edges. The fade is one section padding
+   deep, so the texture is at full strength behind the content and gone where the next section begins. */
+:root {
+  --backdrop-fade: 7rem;
+  --backdrop-mask: linear-gradient(to bottom, transparent, #00000029 calc(var(--backdrop-fade) * .25), #00000080 calc(var(--backdrop-fade) * .5), #000000d6 calc(var(--backdrop-fade) * .75), #000 var(--backdrop-fade), #000 calc(100% - var(--backdrop-fade)), #000000d6 calc(100% - var(--backdrop-fade) * .75), #00000080 calc(100% - var(--backdrop-fade) * .5), #00000029 calc(100% - var(--backdrop-fade) * .25), transparent);
+}
+.reviews__backdrop, .services__backdrop, .process__backdrop, .team__backdrop, .faq__backdrop { pointer-events: none; -webkit-mask-image: var(--backdrop-mask); mask-image: var(--backdrop-mask); }
+@media screen and (max-width: 767px) { :root { --backdrop-fade: 4rem; } }
 
 /* Buttons: one solid lime action, one outline */
 .button { min-width: 0; padding: .9375rem 1.75rem; border: 1px solid var(--color-primary); border-radius: var(--radius-2); background-image: none; background-color: var(--color-primary); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; color: var(--color-on-primary); font-weight: var(--weight-medium); line-height: 1.2; transition: transform var(--speed-card), box-shadow var(--speed-card), background-color var(--speed-card), border-color var(--speed-card); }
@@ -1644,7 +1656,6 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
 .service__icon { width: 2.75rem; height: 2.75rem; max-height: none; margin-bottom: var(--space-6); padding: .625rem; border: 1px solid #bcf34d40; border-radius: var(--radius-2); background-color: #bcf34d0f; }
 .service__title { margin-bottom: var(--space-3); font-size: 1.25rem; line-height: 1.3; text-align: left; }
 .service__text { color: var(--color-text-2); line-height: var(--leading-copy); text-align: left; opacity: 1; }
-.glow--services-3, .glow--process-3 { display: none; }   /* olive lights muddied the navy */
 
 /* Case cards */
 .case { border-color: var(--color-line); border-radius: var(--radius-2); background-color: var(--color-surface); }
@@ -1706,11 +1717,11 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
 /* One page width: every section lines up on the same left edge */
 .showcase__inner, .contact__inner, .tools, .contact__message { max-width: var(--container); }
 
-/* One vertical rhythm */
-.cases, .showcase, .reviews { padding-top: var(--space-section); padding-bottom: var(--space-section); }
+/* One vertical rhythm: the same space above and below every section. Comparison and Free tools used to sit
+   close under the section before them; since the reorder of 7 Dec 2026 they stand on their own. */
+.cases, .showcase, .reviews, .compare, .tools-section, .contact { padding-top: var(--space-section); padding-bottom: var(--space-section); }
 /* The strategy call is the last section since 7 Dec 2026. The footer's own line closes it, so it ends with one
    section space and no line of its own. */
-.contact { padding-bottom: var(--space-section); }
 .contact__message { padding-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) { .button, .faq__label { transition: none; } .button:hover { transform: none; } }
@@ -1722,8 +1733,7 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
   .faq__head { position: static; }
 }
 @media screen and (max-width: 767px) {
-  .cases, .showcase, .reviews { padding-top: 4rem; padding-bottom: 4rem; }
-  .contact { padding-bottom: 4rem; }
+  .cases, .showcase, .reviews, .audience, .compare, .tools-section, .contact { padding-top: 4rem; padding-bottom: 4rem; }
   .services__grid { row-gap: 0; }
   .service { padding: var(--space-6) var(--space-5); text-align: left; }
   .service__icon { width: 2.5rem; height: 2.5rem; max-height: none; margin-bottom: var(--space-4); }

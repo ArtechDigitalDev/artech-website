@@ -79,7 +79,8 @@ Every pairing passes WCAG AA, and all but Text 3 pass AAA.
 
 ### Spacing
 - **Scale:** `--space-2` .5rem, `3` .75rem, `4` 1rem, `5` 1.25rem, `6` 1.5rem, `7` 1.875rem, `8` 2rem, `10` 2.5rem, `12` 3rem, `15` 3.75rem.
-- **Section padding:** `--space-section` (6.25rem) top and bottom; 4rem on phones.
+- **Section padding:** `--space-section` (6.25rem) top and bottom on every section; 4rem on phones. No section sits closer to its neighbour than that.
+- **Header to content:** `--space-10` (2.5rem) under every section header; 2rem on phones.
 - **Page width:** one container, `--container` (75rem), for every section.
 
 ### Components
@@ -107,7 +108,9 @@ Every pairing passes WCAG AA, and all but Text 3 pass AAA.
 - Circles only for avatars and round slider arrows.
 
 ### Texture and imagery
-- **Backgrounds:** the dotted grid or one soft blue glow behind a section, nothing else. No photo or image textures.
+- **Backgrounds:** the dotted grid or soft blue light behind a section, nothing else. No photo or image textures.
+- **Backdrops never reach a section's edge.** Each backdrop layer spans its whole section and fades to plain navy over `--backdrop-fade` (7rem; 4rem on phones) at the top and the bottom (`--backdrop-mask`). The dot grid fades toward every edge, like the hero grid. Two sections therefore always meet on plain navy, so the order can change without a line showing where one section's light is cut off.
+- **Home page, top to bottom (7 Dec 2026):** hero and results: blueprint grid and blue lights; case studies: plain; reviews: one wide light in the centre; who we work with: dots; what we build: light at the upper left and lower right; how we work: the same; the team: one light behind the cards; comparison, free tools and latest posts: plain; FAQ: one light at the left; strategy call: plain.
 - **Images:** real product screenshots, team photos and client logos only.
 
 ---
@@ -123,7 +126,7 @@ Every pairing passes WCAG AA, and all but Text 3 pass AAA.
 | Who we work with | "02 / audience" | Label "Who we work with" | Strip |
 | Services | ALL-CAPS heading, orange subtitle, dotted cards, purple icon circles, olive glow | Shared header ("Services" / "What we build" / intro); one flat strip; lime line icons in tiles; 3 → 2 → 1 columns | Six services and copy |
 | Case studies | - | Label "Case studies"; cards on surface, radius .5rem | Three cards, "All case studies" link |
-| Team | "04 / team", "case 01:" labels | Label "The team" | Strip and photos |
+| Team | "04 / team", "case 01:" labels | Label "The team" over the title, both in the shared header style | Founder card, seven cards and photos |
 | How we work | "05 / pipeline", `[01]` brackets | Label "How we work"; numbers lime `01`–`05` | Five stages, outcomes, banner |
 | Comparison | "06 / comparison", code column names | Plain names: Freelancer, In-house hire, Artech Digital (first header visually hidden) | Table and rows |
 | FAQ | Centred Title Case header, caps subtitle, separate cards | Header left (sticky), flat list on the right; lime plus/minus; open item tinted | Questions and answers |
