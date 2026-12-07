@@ -11,6 +11,10 @@ coverAlt: 'Cover image of the project Touchbase AI - AI Follow-Up Automation Saa
 date: 2026-04-06
 minutes: 1
 images:
+  - /assets/img/projects/follow-up-agent/touchbase-ai-dashboard-follow-ups.webp | Touchbase AI dashboard with drafts waiting for approval, follow-ups grouped by status and totals for leads, emails and SMS. Lead names are blurred.
+  - /assets/img/projects/follow-up-agent/touchbase-ai-review-queue.webp | Review Queue in Touchbase AI with a drafted email and SMS follow-up waiting for approval, and Approve, Edit and Reject buttons. The message text is blurred.
+  - /assets/img/projects/follow-up-agent/touchbase-ai-tasks.webp | AI Tasks in Touchbase AI with a list of instructions and the steps one task went through, from understanding the task to finished. The instruction text is blurred.
+  - /assets/img/projects/follow-up-agent/touchbase-ai-dashboard-dark.webp | Touchbase AI dashboard in dark mode
   - /assets/img/projects/follow-up-agent/touchbase-ai-dashboard.webp | Dashboard overview in Touchbase AI with summary cards and charts for leads and sequences
   - /assets/img/projects/follow-up-agent/touchbase-ai-create-account.webp | Create your account screen in Touchbase AI
   - /assets/img/projects/follow-up-agent/touchbase-ai-import-leads.webp | Import leads dialog in Touchbase AI with a box to drop a CSV file
