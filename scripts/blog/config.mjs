@@ -36,9 +36,9 @@ export const COMPANY = {
   logo: { src: '/assets/img/artech-digital-logo.png', width: 640, height: 240 },
   email: 'artur@artech-digital.com',
   address: { street: '2900 W Anderson Lane, Ste C 200 PMB 1063', city: 'Austin', region: 'TX', postalCode: '78757', country: 'US' },
-  // The company's LinkedIn page (https://www.linkedin.com/company/...). Not supplied yet: while this is empty
-  // the company data lists only the profiles below. Do not put Artur's own profile here, that is FOUNDER.linkedin.
-  linkedin: '',
+  // The company's LinkedIn page (supplied 8 Dec 2026). If this is ever empty the company data lists only the
+  // profiles below. Do not put Artur's own profile here, that is FOUNDER.linkedin.
+  linkedin: 'https://www.linkedin.com/company/artech-digital-ai',
   // Other public profiles of the company. Upwork and Fiverr are the links on the home page. Add Clutch and
   // Crunchbase here once those profiles exist.
   profiles: ['https://www.upwork.com/freelancers/aisoftwaredeveloper', 'https://www.fiverr.com/art_ab'],
