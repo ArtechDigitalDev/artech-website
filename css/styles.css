@@ -1466,6 +1466,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .industry-hero--media .industry-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-15); max-width: var(--container); }
 .industry-hero--media .industry-hero__copy { align-items: flex-start; text-align: left; }
 .industry-hero__media img { display: block; width: 100%; height: auto; border: 1px solid #ffffff1f; border-radius: 1rem; }
+.industry-hero__caption { margin-top: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-copy); text-align: center; opacity: .7; }
 
 .industry-block { padding: var(--space-15) var(--gutter); }
 .industry-block__inner { position: relative; max-width: var(--container); margin: 0 auto; }
@@ -1481,11 +1482,39 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .industry-card { padding: var(--space-6); border: 1px solid #ffffff1f; border-radius: 1rem; background-image: linear-gradient(#6ea8e71f, #6ea8e705); }
 .industry-card__title { margin-bottom: .625rem; font-size: 1.3125rem; font-weight: 600; line-height: 1.25; }
 .industry-card__text { line-height: 1.55; opacity: .75; }
+/* An icon on a card, named in the page file as "- {compass} **Lead.** text" (scripts/industries/icons.mjs).
+   It sits in the same lime tile as the service icons on the home page. */
+.card-icon { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin-bottom: var(--space-5); border: 1px solid #bcf34d40; border-radius: var(--radius-2); background-color: #bcf34d0f; color: var(--color-lime); }
+.card-icon svg { display: block; width: 1.375rem; height: 1.375rem; }
 
-/* How it works in practice: numbered steps, then the screenshot */
-.industry-steps__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-5); }      /* two steps share the row as well as three do */
-.industry-steps__item { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); border: 1px dashed #f4bd3073; border-radius: 1rem; background-color: #f4bd300a; }
-.industry-steps__text { font-size: var(--text-md); line-height: var(--leading-copy); }
+/* Product screenshots, each with its short story under it: side by side under "Real projects" and on the
+   company pages. Every picture is cut to the same shape so the row lines up. */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+.shot__image { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; margin-bottom: var(--space-5); border: 1px solid #ffffff1f; border-radius: .75rem; }
+.shot__title { margin-bottom: .5rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
+.shot__text { font-size: var(--text-base); line-height: 1.55; opacity: .8; }
+.shot__text a { display: inline; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.shot__text a:hover { color: var(--color-accent); }
+.industry-project__body .shots { margin-top: var(--space-8); }
+.industry-project .industry-project__panel--wide { max-width: var(--container); }      /* a panel with picture cards uses the full width */
+
+/* How it works in practice: a timeline, then the screenshot. Each step is a numbered node with its sentence, and a
+   line joins it to the next one: top to bottom on a phone or a tablet, in one row on a wide screen when there are
+   two to four steps (the page builder adds --row). On first view the steps arrive in order and each line draws to
+   the next step (section 21; js/main.js section 8 adds .is-waiting, and without it everything is simply there). */
+.industry-steps__list { --node: 2.75rem; --steps-gap: var(--space-8); --line: 1px; --line-from: #bcf34d99; --line-to: #bcf34d33; display: grid; max-width: 40rem; margin: 0 auto; }
+.industry-steps__item { position: relative; display: flex; gap: var(--space-5); padding-bottom: var(--steps-gap); }
+.industry-steps__item:last-child { padding-bottom: 0; }
+.industry-steps__item:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--node) + .5rem); bottom: .5rem; left: calc((var(--node) - var(--line)) / 2); width: var(--line); background-image: linear-gradient(var(--line-from), var(--line-to)); transform-origin: 50% 0; }
+.industry-steps__node { display: flex; flex: none; align-items: center; justify-content: center; width: var(--node); height: var(--node); border: 1px solid #bcf34d66; border-radius: 50%; background-color: #bcf34d0f; color: var(--color-lime); font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 500; line-height: 1; box-shadow: 0 0 0 .3125rem #bcf34d0d; }
+.industry-steps__text { padding-top: .5rem; padding-top: calc((var(--node) - 1lh) / 2); font-size: var(--text-md); line-height: var(--leading-copy); text-wrap: pretty; }      /* the first line sits level with the number */
+@media screen and (min-width: 992px) {
+  .industry-steps__list--row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--steps-gap); max-width: 62rem; }      /* as wide as the cards above it */
+  .industry-steps__list--2 { --steps-gap: var(--space-5); }      /* two steps start where the two columns of cards start */
+  .industry-steps__list--row .industry-steps__item { flex-direction: column; gap: var(--space-6); padding-bottom: 0; }
+  .industry-steps__list--row .industry-steps__item:not(:last-child)::after { top: calc((var(--node) - var(--line)) / 2); bottom: auto; left: calc(var(--node) + .75rem); right: calc(.75rem - var(--steps-gap)); width: auto; height: var(--line); background-image: linear-gradient(90deg, var(--line-from), var(--line-to)); transform-origin: 0 50%; }
+  .industry-steps__list--row .industry-steps__text { max-width: 26rem; padding-top: 0; }
+}
 .industry-figure { max-width: 62rem; margin: var(--space-10) auto 0; }
 .industry-figure img { display: block; width: 100%; height: auto; border: 1px solid #ffffff1f; border-radius: 1rem; }
 .industry-figure figcaption { margin-top: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-copy); text-align: center; opacity: .7; }
@@ -1532,9 +1561,23 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
 .industry-todo { max-width: 62rem; margin: var(--space-8) auto 0; line-height: 1.9; text-align: center; }
 .industry-project__body .industry-todo { text-align: left; }
 
+/* Company pages (/about, /contact) use the hero, blocks and cards above. Their own parts: a block of running
+   text, links inside cards, and the three contact cards. The team and the booking calendar on them are the
+   home page's own sections (scripts/pages/company.mjs). */
+.company-text__body { max-width: 46rem; margin: 0 auto; font-size: var(--text-md); }
+.company .industry-card a { display: inline; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.company .industry-card a:hover { color: var(--color-accent); }
+.company .industry-card address { font-style: normal; }
+.company-details { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: var(--container); }
+.company-details .industry-card__text { overflow-wrap: anywhere; }
+
 @media screen and (min-width: 768px) and (max-width: 991px) {
   .industry-hero__title { font-size: 2.75rem; }
   .industry-hero--media .industry-hero__inner { grid-template-columns: 1fr; }
+  .company-details { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: 1fr; }
+  .shot { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; column-gap: var(--space-6); }
+  .shot__image { grid-row: 1 / span 2; margin-bottom: 0; }
 }
 @media screen and (max-width: 767px) {
   .industry { padding-bottom: 4rem; }
@@ -1545,7 +1588,8 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
   .industry-hero .button { width: 100%; min-width: 0; }
   .industry-block { padding-top: var(--space-10); padding-bottom: var(--space-10); }
   .industry-block__title { margin-bottom: var(--space-6); font-size: 1.625rem; }
-  .industry-problem__list, .industry-build__grid, .industry-steps__list { grid-template-columns: 1fr; }
+  .industry-problem__list, .industry-build__grid { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: 1fr; }
   .industry-problem__item { padding: var(--space-4) var(--space-5) var(--space-4) 3rem; font-size: var(--text-base); }
   .industry-problem__item::before { top: calc(var(--space-4) + .75em - 1px); left: var(--space-5); }
   .industry-steps__text { font-size: var(--text-base); }
@@ -1852,6 +1896,30 @@ html .reveal.is-in { opacity: 1; transform: none; transition: opacity var(--dur-
 .subscribe__field { transition: border-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
 .subscribe__submit { transition: box-shadow var(--dur-state) var(--ease-out), transform var(--dur-hover) var(--ease-out); }
 .subscribe__submit:active { transform: scale(.98); }
+
+/* Industry, service and company pages: the hero arrives like the home page's, line by line, then its picture */
+.industry-hero__kicker, .industry-hero__title, .industry-hero__lead, .industry-hero__copy > .button { animation: motion-rise var(--dur-enter) var(--ease-out) backwards; }
+.industry-hero__title { animation-delay: 80ms; }
+.industry-hero__lead { animation-delay: 160ms; }
+.industry-hero__copy > .button { animation-delay: 240ms; }
+.industry-hero__media { --rise: 1rem; animation: motion-rise 720ms var(--ease-out) 160ms backwards; }
+
+/* The timeline on those pages plays once, when it scrolls into view: the steps arrive in order, 120ms apart, and
+   each line draws to the next step. js/main.js (section 8) holds it with .is-waiting until then. */
+.industry-steps__item:nth-child(2) { --step-delay: 120ms; }
+.industry-steps__item:nth-child(3) { --step-delay: 240ms; }
+.industry-steps__item:nth-child(4) { --step-delay: 360ms; }
+.industry-steps__item:nth-child(n+5) { --step-delay: 480ms; }
+.industry-steps__list:not(.is-waiting) .industry-steps__item { transition: opacity var(--dur-enter) var(--ease-out) var(--step-delay, 0ms), transform var(--dur-enter) var(--ease-out) var(--step-delay, 0ms); }
+.industry-steps__list:not(.is-waiting) .industry-steps__item::after { transition: transform var(--dur-enter) var(--ease-out) calc(var(--step-delay, 0ms) + 200ms); }
+.industry-steps__list.is-waiting .industry-steps__item { opacity: 0; transform: translateY(.5rem); }
+.industry-steps__list.is-waiting .industry-steps__item::after { transform: scale(0); }
+
+/* Cards and steps on those pages answer the pointer with a tint; nothing moves */
+.industry-card { transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out); }
+.industry-card:hover { border-color: #ffffff38; }
+.card-icon, .industry-steps__node { transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out); }
+.industry-card:hover .card-icon, .industry-steps__item:hover .industry-steps__node { border-color: #bcf34d99; background-color: #bcf34d1f; }
 
 
 /* Reduced motion: no movement anywhere. Hover colours still change, instantly. */

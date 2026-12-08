@@ -1,17 +1,19 @@
-// HTML for the industry pages (/industries/<slug>), the "Industries" item in the top menu and the search
-// engine data on each page. Layout, header, footer and search tags are shared with the blog (../blog/pages.mjs).
+// HTML for the industry pages (/industries/<slug>) and the service pages built the same way (/<slug>, from
+// content/services/), the "Industries" item in the top menu and the search engine data on each page.
+// Layout, header, footer and search tags are shared with the blog (../blog/pages.mjs).
 import { SITE_NAME, SITE_URL } from '../blog/config.mjs';
 import { jsonLd, layout, ORGANIZATION_ID, seoHead } from '../blog/pages.mjs';
 import { escapeHtml as esc } from '../blog/posts.mjs';
-import { BASE_PATH, MENU_LABEL, countTodos, inline, plain, splitLead } from './industries.mjs';
+import { cardIcon } from './icons.mjs';
+import { MENU_LABEL, countTodos, inline, plain, splitLead } from './industries.mjs';
 
-export const industryPath = (page) => `${BASE_PATH}/${page.slug}`;
+export const industryPath = (page) => page.path;
 const CONTACT = '/#Contact';
 // True once the site is served from the company's own domain. Until then it is the preview site, where the
 // menu also lists pages that are still in review, so the team can reach them. On the real domain the menu
 // lists published pages only: an unfinished page is never offered to visitors there.
 const ON_LIVE_DOMAIN = /(^|\.)artech-digital\.com$/i.test(new URL(SITE_URL).hostname);
-const inMenu = (page) => page.status === 'published' || (page.status === 'review' && !ON_LIVE_DOMAIN);
+const inMenu = (page) => page.listed && (page.status === 'published' || (page.status === 'review' && !ON_LIVE_DOMAIN));
 
 const figure = (image, { lazy = true } = {}) => (image
   ? `
@@ -20,6 +22,16 @@ const figure = (image, { lazy = true } = {}) => (image
           <figcaption>${esc(image.caption)}</figcaption>` : ''}
         </figure>`
   : '');
+// Product screenshots, each with its short story under it. Used under "Real projects" here and on the company
+// pages (../pages/company.mjs). Each card is { picture: { src, width, height, alt }, lead, text }.
+export const shots = (cards) => `
+          <ul class="shots">${cards.map((c) => `
+            <li class="shot">
+              <img class="shot__image" src="${esc(c.picture.src)}" width="${c.picture.width}" height="${c.picture.height}" alt="${esc(c.picture.alt)}" loading="lazy" decoding="async">${c.lead ? `
+              <h3 class="shot__title">${inline(c.lead)}</h3>` : ''}
+              <p class="shot__text">${inline(c.text)}</p>
+            </li>`).join('')}
+          </ul>`;
 const todoNote = (item) => `
         <p class="industry-todo">${inline(item.text)}</p>`;
 // The client's own words under the project story. A video is shown as its cover with a play button: the cover
@@ -64,10 +76,10 @@ const render = {
       <div class="industry-block__inner">
         <h2 class="industry-block__title">${inline(b.heading)}</h2>
         <ul class="industry-build__grid">${b.items.filter((i) => i.kind === 'bullet').map((i) => {
-    const { lead, text } = splitLead(i.text);
+    const { icon, lead, text } = splitLead(i.text);
     return `
           <li class="industry-card">
-            <h3 class="industry-card__title">${inline(lead)}</h3>
+            ${cardIcon(icon)}<h3 class="industry-card__title">${inline(lead)}</h3>
             <p class="industry-card__text">${inline(text)}</p>
           </li>`;
   }).join('')}
@@ -78,12 +90,17 @@ const render = {
 
   steps(b, page) {
     const steps = b.items.filter((i) => i.kind === 'step');
+    // A timeline: each step is a numbered node with its sentence, and a line joins it to the next one
+    // (styles.css, sections 19 and 21). Two to four steps sit in one row on a wide screen; any other
+    // number stays top to bottom, as every timeline does on a phone. The list itself carries the order
+    // for screen readers, so the printed number is hidden from them.
+    const row = steps.length >= 2 && steps.length <= 4 ? ` industry-steps__list--row industry-steps__list--${steps.length}` : '';
     return `
     <section class="industry-block industry-steps">
       <div class="industry-block__inner">
         <h2 class="industry-block__title">${inline(b.heading)}</h2>
-        <ol class="industry-steps__list">${steps.map((i, n) => `
-          <li class="industry-steps__item"><span class="step__number" aria-hidden="true">${n + 1}</span><p class="industry-steps__text">${inline(i.text)}</p></li>`).join('')}
+        <ol class="industry-steps__list${row}">${steps.map((i, n) => `
+          <li class="industry-steps__item"><span class="industry-steps__node" aria-hidden="true">${String(n + 1).padStart(2, '0')}</span><p class="industry-steps__text">${inline(i.text)}</p></li>`).join('')}
         </ol>${figure(page.images.steps)}${b.items.filter((i) => i.kind === 'todo').map(todoNote).join('')}
       </div>
     </section>`;
@@ -92,15 +109,28 @@ const render = {
   project(b, page) {
     const out = [];
     let list = [];
+    let cards = [];
     const flush = () => {
       if (list.length) out.push(`
           <ul class="industry-project__list">${list.map((t) => `
             <li>${inline(t)}</li>`).join('')}
           </ul>`);
+      if (cards.length) out.push(shots(cards));
       list = [];
+      cards = [];
     };
-    for (const i of b.items) {
-      if (i.kind === 'bullet') { list.push(i.text); continue; }
+    for (let n = 0; n < b.items.length; n += 1) {
+      const i = b.items[n];
+      if (i.kind === 'bullet') { if (cards.length) flush(); list.push(i.text); continue; }
+      // A screenshot and the paragraph under it make one picture card; cards in a row stand side by side.
+      if (i.kind === 'image') {
+        const next = b.items[n + 1];
+        if (!i.picture || !next || next.kind !== 'text') continue;
+        if (list.length) flush();
+        cards.push({ picture: i.picture, ...splitLead(next.text) });
+        n += 1;
+        continue;
+      }
       flush();
       out.push(i.kind === 'todo' ? `
           <p class="industry-todo">${inline(i.text)}</p>` : `
@@ -112,7 +142,7 @@ const render = {
     return `
     <section class="industry-block industry-project">
       <div class="industry-block__inner">
-        <div class="industry-project__panel">
+        <div class="industry-project__panel${b.items.some((i) => i.kind === 'image' && i.picture) ? ' industry-project__panel--wide' : ''}">
           <h2 class="industry-project__title">${inline(b.heading)}</h2>
           <div class="industry-project__body">${out.join('')}${link}
           </div>${voice(page.voice)}${figure(page.images.project)}
@@ -211,7 +241,7 @@ export function industryPage(page, pages, chrome) {
 
   const review = isPublic ? '' : `
       <aside class="review-note" aria-label="Note for reviewers">
-        <p><strong>${page.status === 'waiting' ? 'Waiting page, not on the live site.' : 'Draft for review, not public.'}</strong> Search engines and the sitemap do not show this page${page.status === 'review' && !ON_LIVE_DOMAIN ? ', and the menu lists it only on this preview site' : ''}. ${page.todos
+        <p><strong>${page.status === 'waiting' ? 'Waiting page, not on the live site.' : 'Draft for review, not public.'}</strong> Search engines and the sitemap do not show this page${inMenu(page) && page.status === 'review' ? ', and the menu lists it only on this preview site' : ''}${page.listed ? '' : ', and no page links to it yet'}. ${page.todos
     ? `${page.todos} missing ${page.todos === 1 ? 'fact is' : 'facts are'} marked like <mark class="todo">[THIS]</mark>.`
     : 'No facts are missing.'}</p>
       </aside>`;
@@ -224,12 +254,13 @@ export function industryPage(page, pages, chrome) {
     <section class="industry-hero${hero ? ' industry-hero--media' : ''}">${review}
       <div class="industry-hero__inner">
         <div class="industry-hero__copy">
-          <p class="industry-hero__kicker">${esc(page.name)}</p>
+          <p class="industry-hero__kicker">${esc(page.kicker || page.name)}</p>
           <h1 class="industry-hero__title">${inline(page.h1)}</h1>
           <p class="industry-hero__lead">${inline(page.lead)}</p>
           <a class="button" href="${CONTACT}">${esc(page.button)}</a>
         </div>${hero ? `
-        <div class="industry-hero__media"><img src="${esc(hero.src)}" width="${hero.width}" height="${hero.height}" alt="${esc(hero.alt)}" fetchpriority="high" decoding="async"></div>` : ''}
+        <div class="industry-hero__media"><img src="${esc(hero.src)}" width="${hero.width}" height="${hero.height}" alt="${esc(hero.alt)}" fetchpriority="high" decoding="async">${hero.caption ? `
+          <p class="industry-hero__caption">${esc(hero.caption)}</p>` : ''}</div>` : ''}
       </div>
     </section>
 ${page.blocks.map((b) => render[b.type](b, page)).join('\n')}${related.length ? `

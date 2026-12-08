@@ -461,11 +461,12 @@
     var BLOCKS = [
       '.split-head', '.team__head', '.audience__head', '.compare__head', '.faq__head',
       '.contact__intro', '.tools__head', '.compare__frame', '.after', '.message', '.showcase .slider', '.cases .slider',
-      '.industry-block__title', '.industry-project__panel', '.blog-heading'
+      '.industry-block__title', '.industry-project__panel', '.industry-figure', '.industry-cta',
+      '.company-text__body', '.blog-heading'
     ];
     var CELLS = [
       '.proof__item', '.team-type', '.service', '.cases__item', '.member', '.step', '.faq__item',
-      '.tool-card', '.wall__item', '.industry-card', '.industry-problem__item', '.post-grid > *'
+      '.tool-card', '.wall__item', '.industry-card', '.industry-problem__item', '.shot', '.post-grid > *'
     ];
     var FADES = ['.brands'];
     var cellSel = CELLS.join(',');
@@ -498,6 +499,20 @@
       if (el.matches(fadeSel)) el.classList.add('reveal--fade');
       el.addEventListener('transitionend', settle);
       revealer.observe(el);
+    });
+
+    // The timeline on a service or industry page ("How it works in practice") plays once: the steps arrive in
+    // order and each line draws to the next step (styles.css, sections 19 and 21). It starts when the top of
+    // the list is 15% up the screen, so the first step is seen arriving.
+    document.querySelectorAll('.industry-steps__list').forEach(function (list) {
+      if (list.getBoundingClientRect().top < fold) return;
+      list.classList.add('is-waiting');
+      var starter = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        starter.disconnect();
+        list.classList.remove('is-waiting');
+      }, { rootMargin: '0px 0px -15% 0px' });
+      starter.observe(list);
     });
 
     // The ivy in the "150+" review cell grows once: stem first, then the leaves (styles.css, reviews section).

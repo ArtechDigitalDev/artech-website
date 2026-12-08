@@ -4,9 +4,12 @@
 // "### <heading>", "- " bullets, "1. " steps and plain paragraphs:
 //
 //   ## The problem                 heading + bullets
-//   ## What we build               heading + bullets written "**Lead.** text"
+//   ## What we build               heading + bullets written "**Lead.** text"; an icon is optional and comes
+//                                  first, "{compass} **Lead.** text" (the names are in icons.mjs)
 //   ## How it works in practice    heading + numbered steps
-//   ## A real project              heading + paragraphs and bullets   (also "## Real projects")
+//   ## A real project              heading + paragraphs and bullets   (also "## Real projects"). A paragraph
+//                                  with a screenshot on the line above it, "![what it shows](/assets/img/…)",
+//                                  becomes a picture card; paragraphs written so stand side by side
 //   ## How we work                 heading + five steps written "1. **Name.** text"
 //   ## FAQ                         each "### question" followed by its answer
 //   ## Final call to action        heading + one paragraph
@@ -19,11 +22,19 @@
 //
 // Text in [SQUARE BRACKETS] is a fact that is still missing. Following the page SOP, a page with brackets
 // can be built for review but cannot be published: the build stops if one is marked "status: published".
+//
+// The same kind of file in content/services/ makes a page that is not about one industry, such as the page
+// for founders who know their field. It is served from the top of the site (/<slug>, not /industries/<slug>),
+// is not listed in the "Industries" menu, and its "related" list names industry pages. Its images go in
+// public/assets/img/services/<slug>/, or it may show a picture that a case study already has
+// (/assets/img/projects/…). "kicker" is the small label above its heading ("name" is used when
+// there is none).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { Marked } from 'marked';
 import { imageSize } from '../blog/image-size.mjs';
 import { escapeHtml, parseFrontMatter } from '../blog/posts.mjs';
+import { hasIcon, ICON_NAMES } from './icons.mjs';
 
 // Where the pages live. The SOP still has this open ("/industries/" in the copy doc, "/solutions/" in the
 // SEO plan): to switch, change BASE_PATH and MENU_LABEL here; nothing else holds the address.
@@ -36,7 +47,7 @@ const IMAGE_MAX_KB = 200;        // images under 200 KB, the hero under 300 KB
 const HERO_MAX_KB = 300;
 
 const IMAGES = ['hero', 'steps', 'project', 'share'];
-const FIELDS = new Set(['title', 'description', 'slug', 'name', 'order', 'status', 'h1', 'lead', 'button', 'caseStudy', 'related',
+const FIELDS = new Set(['title', 'description', 'slug', 'name', 'kicker', 'order', 'status', 'h1', 'lead', 'button', 'caseStudy', 'related',
   'quote', 'quoteName', 'quoteRole', 'quotePhoto', 'video', 'videoLength', 'videoCover',
   ...IMAGES.flatMap((k) => [`${k}Image`, `${k}Alt`, `${k}Caption`])]);
 const REQUIRED = ['title', 'description', 'slug', 'name', 'status', 'h1', 'lead', 'button'];
@@ -46,7 +57,8 @@ const BLOCKS = {
   'real projects': 'project', 'how we work': 'process', faq: 'faq', 'final call to action': 'cta',
 };
 const TODO = /\[[^\]\n]+\](?!\()/g;                 // [MISSING FACT]; a Markdown link is [text](address)
-const LEAD = /^\*\*(.+?)\*\*\s*(.*)$/;              // "**Lead.** text"
+const LEAD = /^(?:\{([a-z-]+)\}\s*)?\*\*(.+?)\*\*\s*(.*)$/;   // "**Lead.** text", or "{icon} **Lead.** text"
+const IMAGE = /^!\[([^\]]*)\]\((\S+)\)$/;             // a picture on its own line: ![what it shows](/assets/img/…)
 
 const marked = new Marked({ gfm: true });
 marked.use({ renderer: { html(token) { return escapeHtml(token.text); } } });
@@ -60,10 +72,14 @@ export function inline(text) {
 export function plain(text) {
   return marked.parseInline(text).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 }
-/** "**Reads the quote documents.** The tool…" -> { lead: "Reads the quote documents", text: "The tool…" } */
+/** "{search} **Reads the quote documents.** The tool…" -> { icon: "search", lead: "Reads the quote documents", text: "The tool…" } */
 export function splitLead(text) {
   const m = LEAD.exec(text);
-  return m ? { lead: m[1].replace(/\.$/, ''), text: m[2] } : { lead: '', text };
+  return m ? { icon: m[1] || '', lead: m[2].replace(/\.$/, ''), text: m[3] } : { icon: '', lead: '', text };
+}
+/** Says so when a card names an icon that does not exist. */
+export function checkIcon(name, problems) {
+  if (name && !hasIcon(name)) problems.error(`there is no icon "{${name}}"; the icons are: ${ICON_NAMES.join(', ')}`);
 }
 
 function parseBlocks(body, problems) {
@@ -96,6 +112,7 @@ function parseBlocks(body, problems) {
     }
     if ((m = /^- (.+)$/.exec(line))) block.items.push({ kind: 'bullet', text: m[1] });
     else if ((m = /^\d+\. (.+)$/.exec(line))) block.items.push({ kind: 'step', text: m[1] });
+    else if ((m = IMAGE.exec(line))) block.items.push({ kind: 'image', alt: m[1].trim(), src: m[2] });
     else if (/^\[[^\]]+\]$/.test(line)) block.items.push({ kind: 'todo', text: line });
     else block.items.push({ kind: 'text', text: line });
   }
@@ -112,6 +129,12 @@ function checkBlocks(blocks, problems) {
     if (b.type !== 'faq' && !b.heading) problems.error(`block "${b.name}" needs a "### heading"`);
     if (b.type === 'problem' && !count('bullet')) problems.error('"The problem" needs "- " bullets');
     if (b.type === 'build' && (!count('bullet') || b.items.some((i) => i.kind === 'bullet' && !LEAD.test(i.text)))) problems.error('"What we build" needs bullets written "- **Lead.** text"');
+    if (b.type === 'build') for (const i of b.items) if (i.kind === 'bullet') checkIcon(splitLead(i.text).icon, problems);
+    b.items.forEach((i, n) => {
+      if (i.kind !== 'image') return;
+      if (b.type !== 'project') problems.error(`a picture in the text is only shown under "A real project" or "Real projects": ${i.src}`);
+      else if (!b.items[n + 1] || b.items[n + 1].kind !== 'text') problems.error(`the picture ${i.src} needs its paragraph on the next line`);
+    });
     if (b.type === 'steps' && !count('step')) problems.error('"How it works in practice" needs numbered steps');
     if (b.type === 'process' && (count('step') !== 5 || b.items.some((i) => i.kind === 'step' && !LEAD.test(i.text)))) problems.error('"How we work" needs five steps written "1. **Name.** text"');
     if (b.type === 'faq' && (!b.items.length || b.items.some((i) => !i.answer.length))) problems.error('every FAQ "### question" needs an answer under it');
@@ -122,11 +145,13 @@ function checkBlocks(blocks, problems) {
   }
 }
 
-function checkImage(data, key, { slug, publicDir, problems }) {
+function checkImage(data, key, { slug, publicDir, problems, kind }) {
   const src = data[`${key}Image`];
   if (!src) return null;
-  const folder = `${'/assets/img/industries/'}${slug}/`;
-  if (typeof src !== 'string' || !src.startsWith(folder) || !/\.(webp|avif|jpe?g|png)$/i.test(src)) {
+  const folder = `/assets/img/${kind}/${slug}/`;
+  // A service page is about no single product, so it may also show a picture a case study already has.
+  const borrowed = kind === 'services' && typeof src === 'string' && src.startsWith('/assets/img/projects/');
+  if (typeof src !== 'string' || !(src.startsWith(folder) || borrowed) || !/\.(webp|avif|jpe?g|png)$/i.test(src)) {
     problems.error(`${key}Image "${src}" must be an image inside ${folder} (put the file in public${folder})`);
     return null;
   }
@@ -159,6 +184,13 @@ function checkPicture(data, key, { publicDir, problems }) {
   return { src, ...size };
 }
 
+/** A screenshot written in the text as ![what it shows](/assets/img/…): the picture with its size, or null. */
+export function checkShot(shot, context) {
+  if (!shot.alt) context.problems.error(`the picture ${shot.src} needs a few words that say what it shows: ![what it shows](${shot.src})`);
+  const found = checkPicture({ picture: shot.src }, 'picture', context);
+  return found ? { ...found, alt: shot.alt } : null;
+}
+
 // The client's quote and video testimonial for "A real project". Publish them only with the client's approval.
 function checkVoice(data, context) {
   const { problems } = context;
@@ -184,7 +216,10 @@ function checkVoice(data, context) {
 }
 
 // includeWaiting: also build pages marked "status: waiting" (local checks only, never on the live site).
-export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
+// The last four are for content/services/: kind is the folder name ("services"), basePath is where its pages
+// are served ("" = the top of the site), others are the industry pages its "related" lists may name, and
+// taken holds the addresses at the top of the site that are already in use.
+export function loadIndustries({ contentDir, publicDir, includeWaiting, kind = 'industries', basePath = BASE_PATH, others = [], taken = new Set() }) {
   const errors = [];
   const warnings = [];
   const pages = [];
@@ -193,7 +228,7 @@ export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
 
   const files = readdirSync(contentDir).filter((f) => f.endsWith('.md') && !f.startsWith('_') && !f.startsWith('.')).sort();
   for (const file of files) {
-    const where = `content/industries/${file}`;
+    const where = `content/${kind}/${file}`;
     const problems = {
       error: (msg) => errors.push(`${where}: ${msg}`),
       warn: (msg) => warnings.push(`${where}: ${msg}`),
@@ -209,6 +244,7 @@ export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
     const fileSlug = file.replace(/\.md$/, '');
     if (slug && slug !== fileSlug) problems.error(`slug "${slug}" must match the file name (${fileSlug}.md)`);
     if (slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) problems.error(`slug "${slug}" may use only lowercase letters, numbers and single hyphens`);
+    if (!basePath && taken.has(slug)) problems.error(`slug "${slug}" is the address of another part of the site`);
     const order = Number(data.order);
     if (data.order !== undefined && !Number.isFinite(order)) problems.error(`order "${data.order}" must be a number (1 comes first)`);
     if (data.related !== undefined && data.related !== '' && !Array.isArray(data.related)) problems.error('related must be a list of two page slugs, e.g. related: [healthcare, law-firms]');
@@ -216,6 +252,7 @@ export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
 
     const blocks = parseBlocks(body, problems);
     checkBlocks(blocks, problems);
+    for (const b of blocks) for (const i of b.items) if (i.kind === 'image') i.picture = checkShot(i, { publicDir, problems });
 
     const todos = countTodos(body) + countTodos(data.h1 || '') + countTodos(data.lead || '') + countTodos(data.title || '') + countTodos(data.description || '')
       + countTodos(data.quote || '') + countTodos(data.quoteName || '') + countTodos(data.quoteRole || '');
@@ -228,10 +265,13 @@ export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
     if ([...description].length > DESCRIPTION_MAX) problems.warn(`description is ${[...description].length} characters; the SOP asks for under ${DESCRIPTION_MAX}`);
     if (/\$\s?\d/.test(body)) problems.warn('the text contains a price; the SOP says no prices on these pages');
 
-    const images = Object.fromEntries(IMAGES.map((key) => [key, checkImage(data, key, { slug, publicDir, problems })]));
+    const images = Object.fromEntries(IMAGES.map((key) => [key, checkImage(data, key, { slug, publicDir, problems, kind })]));
     pages.push({
       file: where, slug, status, title, description,
+      path: `${basePath}/${slug}`,                       // the page's address on the site
+      listed: basePath === BASE_PATH,                    // true = an industry page, offered in the "Industries" menu
       name: data.name || '',
+      kicker: typeof data.kicker === 'string' ? data.kicker : '',
       order: Number.isFinite(order) ? order : Number.MAX_SAFE_INTEGER,
       h1: data.h1 || '', lead: data.lead || '', button: data.button || '',
       caseStudy: typeof data.caseStudy === 'string' ? data.caseStudy : '',
@@ -241,7 +281,7 @@ export function loadIndustries({ contentDir, publicDir, includeWaiting }) {
     });
   }
 
-  const bySlug = new Map();
+  const bySlug = new Map(others.map((p) => [p.slug, p]));
   for (const page of pages) {
     if (bySlug.has(page.slug)) errors.push(`${page.file}: slug "${page.slug}" is also used by ${bySlug.get(page.slug).file}`);
     bySlug.set(page.slug, page);

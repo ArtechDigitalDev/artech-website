@@ -7,6 +7,8 @@
 // blog pages, the case study pages (content/projects), the industry pages (content/industries), the 404 page,
 // sitemap.xml and blog/rss.xml, and put the newest posts and the case studies first in the home page sliders.
 // Industry pages marked "review" are built but hidden; "waiting" ones are built only with --drafts.
+// Service pages (content/services) are the same kind of page, served from the top of the site (/<slug>).
+// Pages in content/pages are plain text (/privacy) or company pages (/about, /contact); one marked "review" is hidden.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,9 +18,9 @@ import { loadPosts } from './blog/posts.mjs';
 import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts, withFounderLink, withHomeSeo } from './blog/pages.mjs';
 import { loadProjects } from './projects/projects.mjs';
 import { projectPage, projectsIndexPage, withHomeProjects } from './projects/pages.mjs';
-import { BASE_PATH, loadIndustries } from './industries/industries.mjs';
+import { loadIndustries } from './industries/industries.mjs';
 import { industryPage, industryPath, industryUrls, withIndustryMenu } from './industries/pages.mjs';
-import { loadPages, pageUrls, textPage } from './pages/pages.mjs';
+import { companyPage, loadPages, pageUrls, TAKEN, textPage, withFooterLinks } from './pages/pages.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -29,6 +31,7 @@ const fromRoot = (p) => path.resolve(ROOT, p);
 const CONTENT = fromRoot(args.content || 'content/blog');     // --content=… and --public=… are for tests
 const PROJECTS = fromRoot(args.projects || 'content/projects');
 const INDUSTRIES = fromRoot(args.industries || 'content/industries');
+const SERVICES = fromRoot(args.services || 'content/services');
 const PAGES = fromRoot(args.pages || 'content/pages');
 const PUBLIC = fromRoot(args.public || 'public');
 const OUT = fromRoot(args.out || 'dist');
@@ -61,9 +64,18 @@ const verticals = loadIndustries({ contentDir: INDUSTRIES, publicDir: PUBLIC, in
 const industries = verticals.pages;
 warnings.push(...verticals.warnings);
 errors.push(...verticals.errors);
-const plain = loadPages({ contentDir: PAGES });       // text pages such as /privacy
+const plain = loadPages({ contentDir: PAGES, publicDir: PUBLIC });       // text pages such as /privacy, company pages such as /about
 warnings.push(...plain.warnings);
 errors.push(...plain.errors);
+// Service pages: built like industry pages, served from the top of the site, so their addresses must be free.
+const solo = loadIndustries({
+  contentDir: SERVICES, publicDir: PUBLIC, includeWaiting: includeDrafts, kind: 'services', basePath: '',
+  others: industries, taken: new Set([...TAKEN, ...plain.pages.map((p) => p.slug)]),
+});
+const services = solo.pages;
+warnings.push(...solo.warnings);
+errors.push(...solo.errors);
+const landing = [...industries, ...services];         // every page that uses the industry page layout
 for (const w of warnings) console.warn(`warning  ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`error    ${e}`);
@@ -83,9 +95,11 @@ const write = (file, text) => {
   writeFileSync(target, text);
 };
 
-const home = withIndustryMenu(readFileSync(fromRoot('index.html'), 'utf8'), industries);    // the menu item reaches every page through the header
+// The menu item and the footer links reach every page through the header and footer.
+const home = withFooterLinks(withIndustryMenu(readFileSync(fromRoot('index.html'), 'utf8'), industries), plain.pages);
 const chrome = takeChrome(home);
-write('index.html', withHomeSeo(withFounderLink(withHomeProjects(withHomePosts(home, posts), projects))));
+const homePage = withHomeSeo(withFounderLink(withHomeProjects(withHomePosts(home, posts), projects)));
+write('index.html', homePage);
 write('blog.html', blogIndexPage(posts, chrome));                // served at /blog
 posts.forEach((post, i) => {
   write(`blog/${post.slug}.html`, postPage(post, { newer: posts[i - 1], older: posts[i + 1] }, chrome));
@@ -97,10 +111,13 @@ projects.forEach((project, i) => {
   const industry = vertical ? { href: industryPath(vertical), name: vertical.name } : null;
   write(`projects/${project.slug}.html`, projectPage(project, { previous: projects[i - 1], next: projects[i + 1], industry }, chrome));
 });
-for (const page of industries) write(`${BASE_PATH.slice(1)}/${page.slug}.html`, industryPage(page, industries, chrome));
-for (const page of plain.pages) write(`${page.slug}.html`, textPage(page, chrome));
+for (const page of landing) write(`${industryPath(page).slice(1)}.html`, industryPage(page, landing, chrome));
+for (const page of plain.pages) {
+  // A company page shows sections of the finished home page (the team, the booking calendar).
+  write(`${page.slug}.html`, page.layout === 'company' ? companyPage(page, { home: homePage, pages: plain.pages }, chrome) : textPage(page, chrome));
+}
 write('404.html', notFoundPage(chrome));
-write('sitemap.xml', sitemap(posts, projects, [...industryUrls(industries), ...pageUrls(plain.pages)]));
+write('sitemap.xml', sitemap(posts, projects, [...industryUrls(landing), ...pageUrls(plain.pages)]));
 // Every crawler may read every page (search engines and AI assistants alike), and is told where the sitemap is.
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 write('blog/rss.xml', rss(posts));
@@ -120,4 +137,6 @@ console.log(`Built ${posts.length} post${posts.length === 1 ? '' : 's'}${include
   + ` and ${industries.length} industry page${industries.length === 1 ? '' : 's'}`
   + ` (${industries.filter((p) => p.status === 'published').length} public, ${industries.filter((p) => p.status !== 'published').length} hidden for review`
   + `${verticals.waiting && !includeDrafts ? `, ${verticals.waiting} waiting and not built` : ''})`
+  + `${services.length ? `, plus ${services.length} service page${services.length === 1 ? '' : 's'} (${services.filter((p) => p.status === 'published').length} public)` : ''}`
+  + `, ${plain.pages.length} other page${plain.pages.length === 1 ? '' : 's'} (${plain.pages.filter((p) => p.status === 'published').length} public)`
   + ` -> ${path.relative(ROOT, OUT)}/ (site address ${SITE_URL})`);

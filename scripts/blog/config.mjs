@@ -21,7 +21,8 @@ export const SITE_URL = (env.SITE_URL
 
 export const FOUNDER = {
   name: 'Artur Abdullin',
-  title: 'Founder & CEO',
+  // The same title as on his card in the team section (_tools/build.py). Artur confirmed it on 9 Dec 2026.
+  title: 'Founder & Managing Director',
   photo: '/assets/img/team/artur-a.webp',
   // Artur's LinkedIn profile (supplied by the user on 7 Dec 2026). His card in the team section opens it,
   // his name on post pages links to it and search engines are told about it. Empty = none of the three.
@@ -31,6 +32,8 @@ export const FOUNDER = {
 // The company, as the home page describes it to search engines and AI assistants (Organization data).
 // The email and address are the ones in the site footer (_tools/build.py): change both places together.
 export const COMPANY = {
+  // The year the company was founded (Artur, 9 Dec 2026). The About page says it in its text as well.
+  founded: '2023',
   // The full logo (mark and name) on navy, 640 x 240. Google asks for at least 112 x 112 px. It is drawn by
   // "Logo sources/make_schema_logo.py" from the header logo; the site icons stay as they are.
   logo: { src: '/assets/img/artech-digital-logo.png', width: 640, height: 240 },
@@ -53,7 +56,7 @@ export const BLOG_PAGE = {
   kicker: 'From our founder',
   title: 'Blog',
   // Shown under the heading and used as the page's description in Google results and link previews.
-  intro: 'Insights on AI product development, AI agents and automation from Artur Abdullin, Founder & CEO of Artech Digital.',
+  intro: 'Insights on AI product development, AI agents and automation from Artur Abdullin, Founder & Managing Director of Artech Digital.',
   empty: 'New posts are coming soon.',
 };
 

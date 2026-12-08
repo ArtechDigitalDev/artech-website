@@ -38,15 +38,34 @@ export const founderData = () => ({
   worksFor: { '@id': ORGANIZATION_ID },
 });
 
+// The company in full: what the home page tells search engines, and what /about and /contact repeat.
+export const companyData = () => ({
+  ...organizationRef(),
+  description: HOME_PAGE.description,
+  email: COMPANY.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: COMPANY.address.street,
+    addressLocality: COMPANY.address.city,
+    addressRegion: COMPANY.address.region,
+    postalCode: COMPANY.address.postalCode,
+    addressCountry: COMPANY.address.country,
+  },
+  ...(COMPANY.founded ? { foundingDate: COMPANY.founded } : {}),
+  founder: founderData(),
+  sameAs: [...(COMPANY.linkedin ? [COMPANY.linkedin] : []), ...COMPANY.profiles],
+});
+
 /* ---- header and footer, copied from the home page ------------------------------------------ */
+// A piece of the home page, made to work on any other page.
+export const forSubpage = (html) => html
+  .replace(/\b(src|href)="assets\//g, '$1="/assets/')                  // the home page uses relative paths
+  .replace(/href="#AI-Solutions"/g, 'href="#top"')                      // footer "back to top"
+  .replace(/href="#([A-Za-z][\w-]*)"/g, (m, id) => (id === 'top' ? m : `href="/#${id}"`)); // section links go to the home page
 export function takeChrome(homeHtml) {
   const header = /<header class="site-header"[\s\S]*?<\/header>/.exec(homeHtml);
   const footer = /<footer class="site-footer"[\s\S]*?<\/footer>/.exec(homeHtml);
   if (!header || !footer) throw new Error('index.html: could not find the site header and footer');
-  const forSubpage = (html) => html
-    .replace(/\b(src|href)="assets\//g, '$1="/assets/')                  // the home page uses relative paths
-    .replace(/href="#AI-Solutions"/g, 'href="#top"')                      // footer "back to top"
-    .replace(/href="#([A-Za-z][\w-]*)"/g, (m, id) => (id === 'top' ? m : `href="/#${id}"`)); // section links go to the home page
   return { header: forSubpage(header[0]), footer: forSubpage(footer[0]) };
 }
 
@@ -295,22 +314,7 @@ ${backdrop}
 // page's own FAQ block, so the data always says what a visitor sees.
 const unescapeHtml = (text) => text.replace(/&(amp|lt|gt|quot|#x27|#39);/g, (_, name) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#x27': "'", '#39': "'" })[name]);
 function homeData(homeHtml) {
-  const organization = {
-    '@context': 'https://schema.org',
-    ...organizationRef(),
-    description: HOME_PAGE.description,
-    email: COMPANY.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: COMPANY.address.street,
-      addressLocality: COMPANY.address.city,
-      addressRegion: COMPANY.address.region,
-      postalCode: COMPANY.address.postalCode,
-      addressCountry: COMPANY.address.country,
-    },
-    founder: founderData(),
-    sameAs: [...(COMPANY.linkedin ? [COMPANY.linkedin] : []), ...COMPANY.profiles],
-  };
+  const organization = { '@context': 'https://schema.org', ...companyData() };
   const text = (html) => unescapeHtml(html.replace(/<[^>]+>/g, '')).trim();
   const questions = [...homeHtml.matchAll(/<h3 class="faq__label">([\s\S]*?)<\/h3>[\s\S]*?<p class="faq__answer">([\s\S]*?)<\/p>/g)]
     .map(([, question, answer]) => ({ '@type': 'Question', name: text(question), acceptedAnswer: { '@type': 'Answer', text: text(answer) } }));
