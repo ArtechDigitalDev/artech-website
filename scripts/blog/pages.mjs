@@ -12,6 +12,32 @@ const shortDate = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'sh
 const formatDate = (iso) => shortDate.format(new Date(`${iso}T00:00:00Z`));
 export const jsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
+/* ---- who the company and its founder are, for search engines and AI assistants ---------------- */
+// Every page names the same two things by the same address ("@id"), so a reader of the data knows that the
+// publisher of an article, the provider of a service and the company on the home page are one company, and
+// that the author of a post is its founder. The full description of the company is on the home page.
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const FOUNDER_ID = `${SITE_URL}/#founder`;
+// The company in short, for the "publisher" of an article and the "provider" of a service.
+export const organizationRef = () => ({
+  '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: { '@type': 'ImageObject', url: absolute(COMPANY.logo.src), width: COMPANY.logo.width, height: COMPANY.logo.height },
+});
+// The founder. His LinkedIn profile is both his address ("url") and the proof it is the same person
+// ("sameAs"); once the site has an About page, "url" should become that page.
+export const founderData = () => ({
+  '@type': 'Person',
+  '@id': FOUNDER_ID,
+  name: FOUNDER.name,
+  jobTitle: FOUNDER.title,
+  image: absolute(FOUNDER.photo),
+  ...(FOUNDER.linkedin ? { url: FOUNDER.linkedin, sameAs: [FOUNDER.linkedin] } : {}),
+  worksFor: { '@id': ORGANIZATION_ID },
+});
+
 /* ---- header and footer, copied from the home page ------------------------------------------ */
 export function takeChrome(homeHtml) {
   const header = /<header class="site-header"[\s\S]*?<\/header>/.exec(homeHtml);
@@ -197,8 +223,8 @@ export function postPage(post, { newer, older }, chrome) {
     headline: post.title.slice(0, 110),
     description: post.excerpt,
     datePublished: post.date,
-    author: { '@type': 'Person', name: FOUNDER.name, jobTitle: FOUNDER.title, ...(FOUNDER.linkedin ? { url: FOUNDER.linkedin } : {}) },
-    publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: absolute('/assets/img/apple-touch-icon.png') } },
+    author: founderData(),
+    publisher: organizationRef(),
     image: [absolute((image || DEFAULT_SHARE_IMAGE).src)],
     mainEntityOfPage: url,
     ...(post.tags.length ? { keywords: post.tags.join(', ') } : {}),
@@ -271,11 +297,7 @@ const unescapeHtml = (text) => text.replace(/&(amp|lt|gt|quot|#x27|#39);/g, (_, 
 function homeData(homeHtml) {
   const organization = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
-    name: SITE_NAME,
-    url: `${SITE_URL}/`,
-    logo: absolute(COMPANY.logo),
+    ...organizationRef(),
     description: HOME_PAGE.description,
     email: COMPANY.email,
     address: {
@@ -286,8 +308,8 @@ function homeData(homeHtml) {
       postalCode: COMPANY.address.postalCode,
       addressCountry: COMPANY.address.country,
     },
-    founder: { '@type': 'Person', name: FOUNDER.name, ...(FOUNDER.linkedin ? { sameAs: [FOUNDER.linkedin] } : {}) },
-    sameAs: COMPANY.profiles,
+    founder: founderData(),
+    sameAs: [...(COMPANY.linkedin ? [COMPANY.linkedin] : []), ...COMPANY.profiles],
   };
   const text = (html) => unescapeHtml(html.replace(/<[^>]+>/g, '')).trim();
   const questions = [...homeHtml.matchAll(/<h3 class="faq__label">([\s\S]*?)<\/h3>[\s\S]*?<p class="faq__answer">([\s\S]*?)<\/p>/g)]

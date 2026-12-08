@@ -1,7 +1,7 @@
 // HTML for the industry pages (/industries/<slug>), the "Industries" item in the top menu and the search
 // engine data on each page. Layout, header, footer and search tags are shared with the blog (../blog/pages.mjs).
 import { SITE_NAME, SITE_URL } from '../blog/config.mjs';
-import { jsonLd, layout, seoHead } from '../blog/pages.mjs';
+import { jsonLd, layout, ORGANIZATION_ID, seoHead } from '../blog/pages.mjs';
 import { escapeHtml as esc } from '../blog/posts.mjs';
 import { BASE_PATH, MENU_LABEL, countTodos, inline, plain, splitLead } from './industries.mjs';
 
@@ -187,7 +187,7 @@ export function industryPage(page, pages, chrome) {
     serviceType: page.name,
     description: page.description,
     url,
-    provider: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+    provider: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
   };
   const faqBlock = page.blocks.find((b) => b.type === 'faq');
   const answered = (faqBlock ? faqBlock.items : []).filter((qa) => !countTodos(qa.question + qa.answer.join(' ')));

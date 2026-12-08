@@ -31,11 +31,16 @@ export const FOUNDER = {
 // The company, as the home page describes it to search engines and AI assistants (Organization data).
 // The email and address are the ones in the site footer (_tools/build.py): change both places together.
 export const COMPANY = {
-  logo: '/assets/img/apple-touch-icon.png',
+  // The full logo (mark and name) on navy, 640 x 240. Google asks for at least 112 x 112 px. It is drawn by
+  // "Logo sources/make_schema_logo.py" from the header logo; the site icons stay as they are.
+  logo: { src: '/assets/img/artech-digital-logo.png', width: 640, height: 240 },
   email: 'artur@artech-digital.com',
   address: { street: '2900 W Anderson Lane, Ste C 200 PMB 1063', city: 'Austin', region: 'TX', postalCode: '78757', country: 'US' },
-  // Public profiles of the company. Upwork and Fiverr are the links on the home page. The LinkedIn
-  // company page was not supplied: add its address to this list when it is known.
+  // The company's LinkedIn page (https://www.linkedin.com/company/...). Not supplied yet: while this is empty
+  // the company data lists only the profiles below. Do not put Artur's own profile here, that is FOUNDER.linkedin.
+  linkedin: '',
+  // Other public profiles of the company. Upwork and Fiverr are the links on the home page. Add Clutch and
+  // Crunchbase here once those profiles exist.
   profiles: ['https://www.upwork.com/freelancers/aisoftwaredeveloper', 'https://www.fiverr.com/art_ab'],
 };
 

@@ -1,7 +1,7 @@
 // HTML for the case study pages (/projects/<slug>), the list of all case studies (/projects) and the three
 // cards in the home page's "Projects" section (the ones marked featured: 1, 2, 3). Layout, header, footer and search tags are shared with the blog (../blog/pages.mjs).
 import { POST_CTA, SITE_NAME, SITE_URL } from '../blog/config.mjs';
-import { absolute, backdrop, jsonLd, layout, seoHead } from '../blog/pages.mjs';
+import { absolute, backdrop, jsonLd, layout, ORGANIZATION_ID, organizationRef, seoHead } from '../blog/pages.mjs';
 import { escapeHtml as esc } from '../blog/posts.mjs';
 
 const HOME_MARKER = '<!-- native-projects -->';
@@ -17,8 +17,8 @@ export function projectPage(project, { previous, next, industry }, chrome) {
     headline: project.title.slice(0, 110),
     description: project.summary,
     ...(project.date ? { datePublished: project.date } : {}),
-    author: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
-    publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: absolute('/assets/img/apple-touch-icon.png') } },
+    author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+    publisher: organizationRef(),
     ...(image ? { image: [absolute(image.src)] } : {}),
     mainEntityOfPage: url,
     articleSection: project.category,
