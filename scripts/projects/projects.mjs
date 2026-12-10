@@ -7,6 +7,8 @@
 //   moved: true                          a page moved from the old Webflow site as it was: its address keeps the
 //                                        old spelling (repeated hyphens), its link may start with http://, images
 //                                        need no caption, and the home page already has its card (_tools/build.py)
+//   updated: 2026-12-11                  the day the text last changed in a way that matters; told to search engines
+//                                        (the sitemap and the page's data). Never earlier than "date"
 //   minutes: 5                           reading time to show instead of the counted one
 //   featured: 1                          shown on the home page's "Projects" section, in this place (1, 2 or 3;
 //                                        exactly three case studies carry it)
@@ -29,7 +31,7 @@ import { Marked } from 'marked';
 import { imageSize } from '../blog/image-size.mjs';
 import { escapeHtml, parseFrontMatter, readingMinutes } from '../blog/posts.mjs';
 
-const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date', 'website', 'images', 'moved', 'minutes', 'featured', 'video', 'videos']);
+const FIELDS = new Set(['title', 'slug', 'order', 'category', 'client', 'summary', 'cover', 'coverAlt', 'date', 'updated', 'website', 'images', 'moved', 'minutes', 'featured', 'video', 'videos']);
 const REQUIRED = ['title', 'slug', 'category', 'summary', 'cover', 'coverAlt'];
 const IMAGE = /\.(webp|avif|jpe?g|png)$/i;
 
@@ -94,6 +96,8 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
     const order = Number(data.order);
     if (data.order !== undefined && !Number.isFinite(order)) problems.error(`order "${data.order}" must be a number (1 comes first)`);
     if (data.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) problems.error(`date "${data.date}" must be written YYYY-MM-DD`);
+    if (data.updated && !/^\d{4}-\d{2}-\d{2}$/.test(data.updated)) problems.error(`updated "${data.updated}" must be written YYYY-MM-DD`);
+    else if (data.updated && data.date && data.updated < data.date) problems.error(`updated "${data.updated}" is earlier than date "${data.date}"`);
     const featured = Number(data.featured);
     if (data.featured !== undefined && ![1, 2, 3].includes(featured)) problems.error(`featured "${data.featured}" must be 1, 2 or 3 (its place on the home page)`);
     const minutes = Number(data.minutes);
@@ -189,6 +193,7 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
       video,
       videos,
       date: typeof data.date === 'string' ? data.date : '',
+      updated: typeof data.updated === 'string' ? data.updated : '',
       html,
       minutes: Number.isInteger(minutes) && minutes > 0 ? minutes : readingMinutes(html),
       moved,

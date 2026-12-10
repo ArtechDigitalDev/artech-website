@@ -17,6 +17,7 @@ export function projectPage(project, { previous, next, industry }, chrome) {
     headline: project.title.slice(0, 110),
     description: project.summary,
     ...(project.date ? { datePublished: project.date } : {}),
+    ...(project.updated ? { dateModified: project.updated } : {}),
     author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
     publisher: organizationRef(),
     ...(image ? { image: [absolute(image.src)] } : {}),
@@ -30,7 +31,10 @@ export function projectPage(project, { previous, next, industry }, chrome) {
     image,
     type: 'article',
     published: project.date,
-    extra: `<script type="application/ld+json">${jsonLd(article)}</script>`,
+    extra: [
+      project.updated ? `<meta property="article:modified_time" content="${project.updated}">` : '',
+      `<script type="application/ld+json">${jsonLd(article)}</script>`,
+    ].filter(Boolean).join('\n  '),
   });
 
   const client = project.client ? `<span class="project__client">Client: ${esc(project.client)}</span>` : '';
