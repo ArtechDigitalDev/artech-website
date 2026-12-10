@@ -16,7 +16,8 @@
 //     kicker: Company                      the small label above the heading
 //     lead: One or two sentences.          under the heading (required)
 //     button: Book a Strategy Call         optional; a button under the lead, to the booking calendar
-//     schema: AboutPage                    optional; AboutPage or ContactPage, for search engines
+//     schema: AboutPage                    optional; AboutPage or ContactPage, or WebPage for any other page
+//                                          (a free tool, say); for search engines
 //     footer: About                        optional; once the page is public, a link with this word in the footer
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -25,11 +26,11 @@ import { backdrop, jsonLd, layout, seoHead } from '../blog/pages.mjs';
 import { escapeHtml as esc, parseFrontMatter } from '../blog/posts.mjs';
 import { countTodos } from '../industries/industries.mjs';
 import { renderMarkdown } from '../projects/projects.mjs';
-import { companyMain, companySchema, parseSections } from './company.mjs';
+import { companyMain, companySchema, faqSchema, hasTool, parseSections, toolKeys } from './company.mjs';
 
 const FIELDS = new Set(['title', 'slug', 'description', 'updated', 'status', 'seoTitle', 'layout', 'kicker', 'lead', 'button', 'schema', 'footer']);
 const STATUSES = new Set(['review', 'published']);
-const SCHEMAS = new Set(['AboutPage', 'ContactPage']);
+const SCHEMAS = new Set(['AboutPage', 'ContactPage', 'WebPage']);
 const TITLE_MAX = 60;            // the same limits as the industry pages
 const DESCRIPTION_MAX = 155;
 // Addresses at the top of the site that belong to something else. Service pages (content/services) check it too.
@@ -109,12 +110,13 @@ ${page.html.trim()}
 // home: the finished home page, for the sections a company page shows; pages: every page in content/pages.
 export function companyPage(page, { home, pages }, chrome) {
   const url = `${SITE_URL}/${page.slug}`;
-  const data = companySchema(page, url);
+  const ld = [companySchema(page, url), faqSchema(page)].filter(Boolean).map((data) => `<script type="application/ld+json">${jsonLd(data)}</script>`);
   const head = seoHead({
     title: browserTitle(page),
     description: page.description,
     url,
-    extra: [data ? `<script type="application/ld+json">${jsonLd(data)}</script>` : '', hidden(page)].filter(Boolean).join('\n  '),
+    // A page that shows one of the home page's free tools loads the script that runs them.
+    extra: [...ld, hidden(page), hasTool(page) ? '<script src="/js/tools.js" defer></script>' : ''].filter(Boolean).join('\n  '),
   });
   // On the contact page itself "Contact" in the top menu goes to the calendar on this page, not the home page's.
   const own = page.schema === 'ContactPage' ? { ...chrome, header: chrome.header.replace(/href="\/#Contact"/g, 'href="#Contact"') } : chrome;
@@ -130,6 +132,22 @@ export function withFooterLinks(homeHtml, pages) {
   if (!homeHtml.includes(anchor)) throw new Error('index.html: could not find the "Privacy Policy" link in the footer to put the page links before');
   return homeHtml.replace(anchor, `${linked.map((p) => `<a class="site-footer__legal-link" href="/${p.slug}">${esc(p.footer)}</a>`).join('\n        ')}
         ${anchor}`);
+}
+
+/* ---- home page: a free tool that has a page of its own links to it ---------------------------------- */
+// The tool's card on the home page keeps its "Try it" button, which opens the tool in place. Its title becomes
+// a link to the tool's page once that page is public, so the page is reachable from the home page. A page in
+// review gets no link.
+export function withToolLinks(homeHtml, pages) {
+  let html = homeHtml;
+  for (const page of pages.filter((p) => p.status === 'published')) {
+    for (const key of toolKeys(page)) {
+      const card = new RegExp(`(<li class="tool-card" data-tool-card="${key}">\\s*<h3 class="tool-card__title">)([^<]+)(</h3>)`);
+      if (!card.test(html)) throw new Error(`index.html: could not find the "${key}" tool card to link to /${page.slug}`);
+      html = html.replace(card, `$1<a class="tool-card__link" href="/${page.slug}">$2</a>$3`);
+    }
+  }
+  return html;
 }
 
 /** Sitemap entries: public pages only. */

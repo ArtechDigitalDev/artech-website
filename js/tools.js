@@ -1,4 +1,5 @@
 // Free tools on the home page (#Tools): an ROI calculator, a cost estimator and a use case finder.
+// A page of its own can show one of them alone and open (scripts/pages/company.mjs, "home: cost-estimator").
 // Every figure is worked out here in the browser from the numbers in <script id="tools-data">, which
 // _tools/build.py writes (TOOLS_* there). Nothing is sent anywhere. Money = build hours x rate.
 (function () {
@@ -119,5 +120,7 @@
     f.addEventListener('input', () => update(panel));
     f.addEventListener('change', () => update(panel));
     f.addEventListener('submit', (e) => e.preventDefault());
+    // A tool that is open from the start (the estimator on its own page) shows its result at once.
+    if (!panel.hidden) update(panel);
   });
 })();

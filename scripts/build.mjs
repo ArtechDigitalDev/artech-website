@@ -20,7 +20,7 @@ import { loadProjects } from './projects/projects.mjs';
 import { projectPage, projectsIndexPage, withHomeProjects } from './projects/pages.mjs';
 import { loadIndustries } from './industries/industries.mjs';
 import { industryPage, industryPath, industryUrls, withIndustryMenu } from './industries/pages.mjs';
-import { companyPage, loadPages, pageUrls, TAKEN, textPage, withFooterLinks } from './pages/pages.mjs';
+import { companyPage, loadPages, pageUrls, TAKEN, textPage, withFooterLinks, withToolLinks } from './pages/pages.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -95,8 +95,9 @@ const write = (file, text) => {
   writeFileSync(target, text);
 };
 
-// The menu item and the footer links reach every page through the header and footer.
-const home = withFooterLinks(withIndustryMenu(readFileSync(fromRoot('index.html'), 'utf8'), industries), plain.pages);
+// The menu item and the footer links reach every page through the header and footer. A free tool with a
+// public page of its own gets a link to it from its card on the home page.
+const home = withToolLinks(withFooterLinks(withIndustryMenu(readFileSync(fromRoot('index.html'), 'utf8'), industries), plain.pages), plain.pages);
 const chrome = takeChrome(home);
 const homePage = withHomeSeo(withFounderLink(withHomeProjects(withHomePosts(home, posts), projects)));
 write('index.html', homePage);

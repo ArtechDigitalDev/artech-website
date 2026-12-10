@@ -18,6 +18,15 @@
 //   <!-- home: team -->                    a section of the home page, shown here as it is there: "team" (the
 //                                          eight people) or "contact" (the booking calendar and the message form)
 //
+//   <!-- home: cost-estimator -->          one of the home page's free tools, open from the start and without the
+//                                          strip of cards: the Implementation Cost Estimator. Its questions, its
+//                                          numbers and its small print are the home page's own (TOOLS_* in
+//                                          _tools/build.py), so the two can never disagree. js/tools.js runs it.
+//
+//   ## Questions About the Estimator       the page's questions: a heading that is "FAQ" or starts with "Questions".
+//   ### Is the estimator free?             Every "### question" is followed by its answer. Shown as on the industry
+//   Yes. There is no signup.               pages, and the same pairs go into the FAQ data for search engines
+//
 //   ## Final call to action                the closing panel with a button to the booking calendar
 //   ### The panel's heading
 //   One or two sentences.
@@ -25,10 +34,10 @@
 // A fact that is still missing is written in [SQUARE BRACKETS]: it is highlighted while the page is in review,
 // and the build refuses to publish the page until it is filled in or taken out.
 import { COMPANY, FOUNDER, SITE_NAME } from '../blog/config.mjs';
-import { companyData, forSubpage } from '../blog/pages.mjs';
+import { companyData, forSubpage, organizationRef } from '../blog/pages.mjs';
 import { escapeHtml as esc } from '../blog/posts.mjs';
 import { cardIcon } from '../industries/icons.mjs';
-import { checkIcon, checkShot, inline, splitLead } from '../industries/industries.mjs';
+import { checkIcon, checkShot, countTodos, inline, plain, splitLead } from '../industries/industries.mjs';
 import { shots } from '../industries/pages.mjs';
 import { renderMarkdown } from '../projects/projects.mjs';
 
@@ -40,6 +49,17 @@ const HOME_SECTIONS = {
   team: /<section class="team">[\s\S]*?<\/section>/,
   contact: /<section class="contact" id="Contact">[\s\S]*?<\/section>/,
 };
+// The free tools a page can show by itself: the name in the page file, and the tool's key on the home page
+// with the parts of the tools' numbers it needs (the rest belongs to the other tools).
+const HOME_TOOLS = {
+  'cost-estimator': { key: 'cost', data: ['rate', 'types', 'complexity', 'integrations', 'design', 'sensitive'] },
+};
+const TOOLS_DATA = /<script type="application\/json" id="tools-data">([\s\S]*?)<\/script>/;
+const toolPanel = (key) => new RegExp(`<div class="tool" id="tool-${key}"[\\s\\S]*?(?=\\s*(?:<div class="tool" id="tool-|</div>\\s*<script type="application/json" id="tools-data">))`);
+/** The home page tools a page shows, by their key on the home page ("cost"). Such a page needs js/tools.js. */
+export const toolKeys = (page) => page.sections.filter((s) => s.kind === 'home' && HOME_TOOLS[s.name]).map((s) => HOME_TOOLS[s.name].key);
+export const hasTool = (page) => toolKeys(page).length > 0;
+const FAQ = /^(?:faq|questions)\b/i;
 const COUNTRIES = { US: 'United States' };
 const BOOKING = '/#Contact';     // the booking calendar on the home page
 
@@ -51,7 +71,7 @@ export function parseSections(body, problems, publicDir) {
     const line = raw.trim();
     let m = HOME.exec(line);
     if (m) {
-      if (!HOME_SECTIONS[m[1]]) problems.error(`"${line}": the home page sections that can be shown are ${Object.keys(HOME_SECTIONS).join(' and ')}`);
+      if (!HOME_SECTIONS[m[1]] && !HOME_TOOLS[m[1]]) problems.error(`"${line}": the home page sections that can be shown are ${[...Object.keys(HOME_SECTIONS), ...Object.keys(HOME_TOOLS)].join(', ')}`);
       else sections.push({ kind: 'home', name: m[1] });
       open = null;
       continue;
@@ -77,6 +97,16 @@ export function parseSections(body, problems, publicDir) {
       const title = /^### (.+)$/.exec(filled[0]);
       if (!title || filled.length < 2) problems.error('"Final call to action" needs a "### heading" and a line of text under it');
       Object.assign(s, { kind: 'cta', title: title ? title[1].trim() : '', text: filled.slice(1) });
+    } else if (FAQ.test(s.heading)) {
+      const items = [];
+      for (const l of filled) {
+        const q = /^### (.+)$/.exec(l);
+        if (q) items.push({ question: q[1].trim(), answer: [] });
+        else if (items.length) items[items.length - 1].answer.push(l);
+        else problems.error(`"## ${s.heading}": the text before the first "### question" belongs to no question`);
+      }
+      if (!items.length || items.some((i) => !i.answer.length)) problems.error(`"## ${s.heading}": every "### question" needs an answer under it`);
+      Object.assign(s, { kind: 'faq', items });
     } else if (filled.length === 1 && DETAILS.test(filled[0])) {
       s.kind = 'details';
     } else if (filled.every((l) => CARD.test(l))) {
@@ -157,11 +187,45 @@ ${html.trim()}
   },
 
   home(s, page, { home }) {
+    const tool = HOME_TOOLS[s.name];
+    if (tool) {
+      const panel = toolPanel(tool.key).exec(home);
+      const data = TOOLS_DATA.exec(home);
+      if (!panel || !data) throw new Error(`index.html: could not find the "${s.name}" tool to show on /${page.slug}`);
+      const all = JSON.parse(data[1]);
+      const numbers = JSON.stringify(Object.fromEntries(tool.data.map((k) => [k, all[k]]))).replace(/<\//g, '<\\/');
+      const label = /aria-label="([^"]*)"/.exec(panel[0]);
+      // On the home page the tool waits behind its card ("hidden"); here it is the page, so it is open.
+      return `
+    <section class="industry-block company-tool">
+      <div class="industry-block__inner">
+        <div class="tools tools--page" id="Tools"${label ? ` role="region" aria-label="${label[1]}"` : ''}>
+          ${forSubpage(panel[0]).replace(/^(<div class="tool"[^>]*?) hidden>/, '$1>').replace(/ role="region" aria-label="[^"]*"/, '')}
+          <script type="application/json" id="tools-data">${numbers}</script>
+        </div>
+      </div>
+    </section>`;
+    }
     const found = HOME_SECTIONS[s.name].exec(home);
     if (!found) throw new Error(`index.html: could not find the "${s.name}" section to show on /${page.slug}`);
     // A message sent from this page says so, so a lead can be traced to the page it came from.
     return `
     ${forSubpage(found[0]).replace(/Contact Form - Home/g, `Contact Form - /${page.slug}`)}`;
+  },
+
+  // The same list as on the industry pages (scripts/industries/pages.mjs): the answers are real text on the page.
+  faq(s) {
+    return `
+    <section class="industry-block industry-faq" id="faq">
+      <div class="industry-block__inner">${title(s)}
+        <div class="faq__list industry-faq__list">${s.items.map((qa, n) => `
+          <details class="faq__item" name="faq"${n === 0 ? ' open' : ''}>
+            <summary class="faq__question"><h3 class="faq__label">${inline(qa.question)}</h3><span class="faq__icon" aria-hidden="true"></span></summary>${qa.answer.map((a) => `
+            <p class="faq__answer">${inline(a)}</p>`).join('')}
+          </details>`).join('')}
+        </div>
+      </div>
+    </section>`;
   },
 
   cta(s, page, { pages }) {
@@ -197,10 +261,29 @@ ${page.sections.map((s) => render[s.kind](s, page, { home, pages })).join('\n')}
   </main>`;
 }
 
-/** What the page tells search engines: an About or Contact page about the company, with its full details. */
+/** What the page tells search engines: an About or Contact page about the company, with its full details,
+    or a page the company published ("schema: WebPage"), such as a free tool.
+    A tool page is not marked as a WebApplication: Google lists a rating or a review as required for that
+    type (its "Software app" structured data page, read 2026-12-11), and the tool has neither. */
 export function companySchema(page, url) {
   if (!page.schema) return null;
+  if (page.schema === 'WebPage') {
+    return { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description: page.description, url, publisher: organizationRef() };
+  }
   const company = companyData();
   if (page.schema === 'ContactPage') company.contactPoint = { '@type': 'ContactPoint', contactType: 'sales', email: COMPANY.email, url };
   return { '@context': 'https://schema.org', '@type': page.schema, name: page.title, description: page.description, url, mainEntity: company };
+}
+
+/** The page's questions with their answers, for search engines; null when it has none. A pair with a fact
+    still missing is left out, as on the industry pages. */
+export function faqSchema(page) {
+  const answered = page.sections.filter((s) => s.kind === 'faq').flatMap((s) => s.items)
+    .filter((qa) => !countTodos(qa.question + qa.answer.join(' ')));
+  if (!answered.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: answered.map((qa) => ({ '@type': 'Question', name: plain(qa.question), acceptedAnswer: { '@type': 'Answer', text: plain(qa.answer.join(' ')) } })),
+  };
 }

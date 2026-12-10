@@ -106,7 +106,7 @@ Artech Digital plans for a first version in front of real users in 8 weeks. The 
 
 ### How much does it cost to build an AI MVP?
 
-It depends on the scope: the modules your product needs and how much each one has to do. That is why Artech Digital starts with Discovery, where every feature is estimated before development starts. For the agreed scope that estimate is a ceiling: if the same scope takes us longer, we absorb it.
+It depends on the scope: the modules your product needs and how much each one has to do. That is why Artech Digital starts with Discovery, where every feature is estimated before development starts. For the agreed scope that estimate is a ceiling: if the same scope takes us longer, we absorb it. For a rough range before a call, try the free [AI Implementation Cost Estimator](/ai-development-cost-estimator).
 
 ### Who owns the code when Artech Digital builds my product?
 

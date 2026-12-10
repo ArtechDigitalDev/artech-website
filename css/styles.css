@@ -1928,3 +1928,16 @@ html .reveal.is-in { opacity: 1; transform: none; transition: opacity var(--dur-
   .button:hover, .button:active, .round-button:active, .hero__window:hover, .case:hover .case__image, .post-card:hover .post-card__image { transform: none; }
   .brands__group { animation: none !important; }
 }
+
+/* The cost estimator on its own page (content/pages, "<!-- home: cost-estimator -->"): the home page's tool,
+   open from the start and standing alone, so it is as wide as the card grids and has all four corners. */
+.tools--page { max-width: 62rem; }
+.tools--page .tool { margin-top: 0; border-radius: var(--radius-2); }
+/* A tool on the home page that also has a page of its own: the title of its card links there
+   (withToolLinks in scripts/pages/pages.mjs). It keeps the look of a title. */
+.tool-card__link { display: inline; color: inherit; }
+.tool-card__link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.tool-card__link:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; }
+/* A line of text under the bullets of "The problem" on an industry or service page. */
+.industry-note { max-width: 62rem; margin: var(--space-8) auto 0; color: var(--color-text-2); font-size: var(--text-md); line-height: var(--leading-copy); text-align: center; }
+.industry-note a { color: var(--color-lime); text-underline-offset: .2em; }
