@@ -3,9 +3,8 @@
 # Public since 11 Dec 2026, on the user's word ("push it and deploy it to main website"). Three points were
 # still open for Artur that day: this address, the dollar range and hourly rate the tool shows, and the
 # hour ranges behind it.
-# While /ai-mvp-development-cost is still a draft this page links to /ai-mvp-development instead: a public
-# page links only to public pages. Point the link under "How the Estimate Is Worked Out" back at the cost
-# page once that page is public.
+# The cost page, /ai-mvp-development-cost, went public later the same day; since then this page links to it
+# under "How the Estimate Is Worked Out".
 # The tool on this page is the home page's own (the "home: cost-estimator" line below takes it from there),
 # with the same questions, numbers and small print. Its hour ranges were estimates when the home page was
 # built, and Artur was to confirm them: see TOOLS_* in _tools/build.py.
@@ -41,7 +40,7 @@ lead: 'Answer three questions about what you want to build and tick what applies
 
 The estimator adds up build hours and turns them into a budget range. It starts from the type of product, scales those hours by complexity, adds hours for connections and design, and adds a share on top for sensitive data. The budget range is those hours at one hourly rate, which is shown under the result. Everything is worked out in your browser.
 
-It is a rough guide for planning, not a quote. It cannot see your scope: the modules your product needs and how much each one has to do. That is what decides the real cost. See [how we build an AI MVP](/ai-mvp-development), from Discovery to launch.
+It is a rough guide for planning, not a quote. It cannot see your scope: the modules your product needs and how much each one has to do. That is what decides the real cost. Read [what decides the cost of an AI MVP](/ai-mvp-development-cost), and see [how we build one](/ai-mvp-development), from Discovery to launch.
 
 ## Products We Have Built
 

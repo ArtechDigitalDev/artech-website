@@ -94,7 +94,7 @@ quotePhoto: /assets/img/reviews/david-gurnett.webp
 
 ### Can a non-technical founder build an AI product?
 
-Yes. Artech Digital works with founders who know their industry and are not technical. You bring the problem, the users and the rules of your field. We explain things in plain words and make the technical decisions with you.
+Yes. Artech Digital works with founders who know their industry and are not technical. You bring the problem, the users and the rules of your field. We explain things in plain words and make the technical decisions with you. To see if you are ready to start, run the [five checks before you build](/are-you-ready-to-build).
 
 ### Do I need a technical co-founder or a fractional CTO first?
 
@@ -106,7 +106,7 @@ Artech Digital plans for a first version in front of real users in 8 weeks. The 
 
 ### How much does it cost to build an AI MVP?
 
-It depends on the scope: the modules your product needs and how much each one has to do. That is why Artech Digital starts with Discovery, where every feature is estimated before development starts. For the agreed scope that estimate is a ceiling: if the same scope takes us longer, we absorb it. For a rough range before a call, try the free [AI Implementation Cost Estimator](/ai-development-cost-estimator).
+It depends on the scope: the modules your product needs and how much each one has to do. That is why Artech Digital starts with Discovery, where every feature is estimated before development starts. For the agreed scope that estimate is a ceiling: if the same scope takes us longer, we absorb it. For a rough range before a call, try the free [AI Implementation Cost Estimator](/ai-development-cost-estimator), or read [what decides the cost of an AI MVP](/ai-mvp-development-cost).
 
 ### Who owns the code when Artech Digital builds my product?
 

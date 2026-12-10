@@ -2,7 +2,7 @@
 // content/services/), the "Industries" item in the top menu and the search engine data on each page.
 // Layout, header, footer and search tags are shared with the blog (../blog/pages.mjs).
 import { SITE_NAME, SITE_URL } from '../blog/config.mjs';
-import { jsonLd, layout, ORGANIZATION_ID, seoHead } from '../blog/pages.mjs';
+import { jsonLd, layout, ORGANIZATION_ID, organizationRef, seoHead } from '../blog/pages.mjs';
 import { escapeHtml as esc } from '../blog/posts.mjs';
 import { cardIcon } from './icons.mjs';
 import { MENU_LABEL, countTodos, inline, plain, splitLead } from './industries.mjs';
@@ -210,15 +210,19 @@ export function industryPage(page, pages, chrome) {
   const related = page.related.map((slug) => bySlug.get(slug)).filter((p) => p && (!isPublic || p.status === 'published'));
 
   // Search engine data: the service, and the questions with their answers (never one that is still missing).
-  const service = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: page.title.replace(new RegExp(`\\s*\\|\\s*${SITE_NAME}$`), ''),
-    serviceType: page.name,
-    description: page.description,
-    url,
-    provider: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
-  };
+  // A page marked "schema: WebPage" (a guide or a checklist) is described as a page the company published.
+  const name = page.title.replace(new RegExp(`\\s*\\|\\s*${SITE_NAME}$`), '');
+  const service = page.schema === 'WebPage'
+    ? { '@context': 'https://schema.org', '@type': 'WebPage', name, description: page.description, url, publisher: organizationRef() }
+    : {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name,
+      serviceType: page.name,
+      description: page.description,
+      url,
+      provider: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+    };
   const faqBlock = page.blocks.find((b) => b.type === 'faq');
   const answered = (faqBlock ? faqBlock.items : []).filter((qa) => !countTodos(qa.question + qa.answer.join(' ')));
   const faq = {

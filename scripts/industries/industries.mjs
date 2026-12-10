@@ -28,7 +28,8 @@
 // is not listed in the "Industries" menu, and its "related" list names industry pages. Its images go in
 // public/assets/img/services/<slug>/, or it may show a picture that a case study already has
 // (/assets/img/projects/…). "kicker" is the small label above its heading ("name" is used when
-// there is none).
+// there is none). "schema: WebPage" tells search engines the page is a guide or a checklist, not a service
+// that is sold (the default is Service).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { Marked } from 'marked';
@@ -47,11 +48,12 @@ const IMAGE_MAX_KB = 200;        // images under 200 KB, the hero under 300 KB
 const HERO_MAX_KB = 300;
 
 const IMAGES = ['hero', 'steps', 'project', 'share'];
-const FIELDS = new Set(['title', 'description', 'slug', 'name', 'kicker', 'order', 'status', 'h1', 'lead', 'button', 'caseStudy', 'related',
+const FIELDS = new Set(['title', 'description', 'slug', 'name', 'kicker', 'order', 'status', 'schema', 'h1', 'lead', 'button', 'caseStudy', 'related',
   'quote', 'quoteName', 'quoteRole', 'quotePhoto', 'video', 'videoLength', 'videoCover',
   ...IMAGES.flatMap((k) => [`${k}Image`, `${k}Alt`, `${k}Caption`])]);
 const REQUIRED = ['title', 'description', 'slug', 'name', 'status', 'h1', 'lead', 'button'];
 const STATUSES = new Set(['review', 'published', 'waiting']);
+const SCHEMAS = new Set(['Service', 'WebPage']);
 const BLOCKS = {
   'the problem': 'problem', 'what we build': 'build', 'how it works in practice': 'steps', 'a real project': 'project',
   'real projects': 'project', 'how we work': 'process', faq: 'faq', 'final call to action': 'cta',
@@ -239,6 +241,7 @@ export function loadIndustries({ contentDir, publicDir, includeWaiting, kind = '
     const status = typeof data.status === 'string' ? data.status : '';
     if (status && !STATUSES.has(status)) problems.error(`status "${status}" must be review, published or waiting`);
     if (status === 'waiting') { waiting += 1; if (!includeWaiting) continue; }
+    if (data.schema !== undefined && !SCHEMAS.has(data.schema)) problems.error(`schema "${data.schema}" must be one of: ${[...SCHEMAS].join(', ')}`);
 
     const slug = typeof data.slug === 'string' ? data.slug : '';
     const fileSlug = file.replace(/\.md$/, '');
@@ -272,6 +275,7 @@ export function loadIndustries({ contentDir, publicDir, includeWaiting, kind = '
       listed: basePath === BASE_PATH,                    // true = an industry page, offered in the "Industries" menu
       name: data.name || '',
       kicker: typeof data.kicker === 'string' ? data.kicker : '',
+      schema: SCHEMAS.has(data.schema) ? data.schema : 'Service',
       order: Number.isFinite(order) ? order : Number.MAX_SAFE_INTEGER,
       h1: data.h1 || '', lead: data.lead || '', button: data.button || '',
       caseStudy: typeof data.caseStudy === 'string' ? data.caseStudy : '',
