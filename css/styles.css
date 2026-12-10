@@ -1941,3 +1941,9 @@ html .reveal.is-in { opacity: 1; transform: none; transition: opacity var(--dur-
 /* A line of text under the bullets of "The problem" on an industry or service page. */
 .industry-note { max-width: 62rem; margin: var(--space-8) auto 0; color: var(--color-text-2); font-size: var(--text-md); line-height: var(--leading-copy); text-align: center; }
 .industry-note a { color: var(--color-lime); text-underline-offset: .2em; }
+
+/* One link under a section's content on the home page, to the page that tells more (_tools/build.py):
+   under the services, and under the intro of the free tools and of the questions. */
+.section-more { position: relative; z-index: 1; margin: var(--space-6) 0 0; }
+.tools__head .section-more, .faq__head .section-more { margin-top: var(--space-4); }
+.section-more .split-head__link { font-size: var(--text-md); }

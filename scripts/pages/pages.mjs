@@ -126,7 +126,8 @@ export function companyPage(page, { home, pages }, chrome) {
 /* ---- footer: a link to each public page that asks for one ------------------------------------------ */
 // Added to the home page's footer, which every other page then copies. A page in review gets no link.
 export function withFooterLinks(homeHtml, pages) {
-  const linked = pages.filter((p) => p.footer && p.status === 'published');
+  // Company pages first (About, Contact), then pages that hold a tool.
+  const linked = pages.filter((p) => p.footer && p.status === 'published').sort((a, b) => hasTool(a) - hasTool(b));
   if (!linked.length) return homeHtml;
   const anchor = '<a class="site-footer__legal-link" href="/privacy">Privacy Policy</a>';
   if (!homeHtml.includes(anchor)) throw new Error('index.html: could not find the "Privacy Policy" link in the footer to put the page links before');

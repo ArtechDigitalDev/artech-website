@@ -9,6 +9,12 @@ import { MENU_LABEL, countTodos, inline, plain, splitLead } from './industries.m
 
 export const industryPath = (page) => page.path;
 const CONTACT = '/#Contact';
+// Service pages (content/services/) that every industry page points to under "How we work", once they are
+// public: [slug, the words of the link].
+const GUIDES = [
+  ['ai-mvp-development', 'how we build AI products with industry experts'],
+  ['are-you-ready-to-build', 'the five checks before you build'],
+];
 // True once the site is served from the company's own domain. Until then it is the preview site, where the
 // menu also lists pages that are still in review, so the team can reach them. On the real domain the menu
 // lists published pages only: an unfinished page is never offered to visitors there.
@@ -151,7 +157,7 @@ const render = {
     </section>`;
   },
 
-  process(b) {
+  process(b, page, { guides = '' } = {}) {
     const steps = b.items.filter((i) => i.kind === 'step');
     return `
     <section class="industry-block industry-process">
@@ -166,7 +172,7 @@ const render = {
             <p class="step__text">${inline(text)}</p>
           </li>`;
   }).join('')}
-        </ol>
+        </ol>${guides}
       </div>
     </section>`;
   },
@@ -250,6 +256,13 @@ export function industryPage(page, pages, chrome) {
     : 'No facts are missing.'}</p>
       </aside>`;
   const hero = page.images.hero;
+  // An industry page points to the guides for a first product. Only to public ones, and never from a service page.
+  const guideLinks = page.listed
+    ? GUIDES.map(([slug, words]) => [bySlug.get(slug), words]).filter(([p]) => p && !p.listed && p.status === 'published')
+      .map(([p, words]) => `<a href="${industryPath(p)}">${esc(words)}</a>`)
+    : [];
+  const guides = guideLinks.length ? `
+        <p class="industry-note">Building your first product? See ${guideLinks.join(' and ')}.</p>` : '';
   const main = `  <main id="main" class="industry">
     <div class="blog-page__backdrop" aria-hidden="true">
       <span class="glow glow--hero-2"></span>
@@ -267,7 +280,7 @@ export function industryPage(page, pages, chrome) {
           <p class="industry-hero__caption">${esc(hero.caption)}</p>` : ''}</div>` : ''}
       </div>
     </section>
-${page.blocks.map((b) => render[b.type](b, page)).join('\n')}${related.length ? `
+${page.blocks.map((b) => render[b.type](b, page, { guides })).join('\n')}${related.length ? `
     <section class="industry-block industry-block--related">
       <nav class="post-nav" aria-label="More industries">${related.map((p, n) => `
         <a class="post-nav__link post-nav__link--${n === 0 ? 'prev' : 'next'}" href="${industryPath(p)}"><span class="post-nav__label">${esc(MENU_LABEL)}</span><span class="post-nav__title">${esc(p.name)}</span></a>`).join('')}

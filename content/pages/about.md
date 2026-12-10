@@ -20,7 +20,7 @@ button: Book a Strategy Call
 
 ## What Artech Digital Does
 
-Artech Digital builds AI products for founders and business owners who know their industry: SaaS products, AI agents, client portals and internal tools. You bring the problem, the users and the rules of your field. We are the product, design and engineering team.
+Artech Digital builds AI products for founders and business owners who know their industry: SaaS products, AI agents, client portals and internal tools. You bring the problem, the users and the rules of your field. We are the product, design and engineering team. See [how we build AI products with industry experts](/ai-mvp-development).
 
 We start with Discovery: requirements, wireframes, architecture and a clear estimate before any development starts. Then we build the one feature the product exists for, put it in front of real users, and build the full product around it. The plan is a first version in front of real users in 8 weeks.
 
@@ -47,7 +47,7 @@ Artur Abdullin founded Artech Digital in 2023 and runs it today. He takes the fi
 
 ## How We Work
 
-We work in steps, and you pay in steps. Discovery comes first, and there is no large payment upfront. For the agreed scope our estimate is a ceiling: if the same scope takes us longer, we absorb it. You see an update every week. If work or life gets in the way, you can pause the project and the billing.
+We work in steps, and you pay in steps. Discovery comes first, and there is no large payment upfront. For the agreed scope our estimate is a ceiling: if the same scope takes us longer, we absorb it. You see an update every week. If work or life gets in the way, you can pause the project and the billing. Read [what decides the cost of an AI MVP](/ai-mvp-development-cost).
 
 Most agencies hand over the code and leave. We stay through the stages after launch: product-market fit, go-to-market and fundraising support, with the same team that built the product. [See how we work](/#Process).
 

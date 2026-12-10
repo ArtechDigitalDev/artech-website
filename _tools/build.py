@@ -650,6 +650,7 @@ def tools_html():
             <p class="split-head__kicker">{escape(TOOLS_KICKER)}</p>
             <h2 class="tools__title" id="tools-title">{escape(TOOLS_TITLE)}</h2>
             <p class="tools__intro">{escape(TOOLS_INTRO)}</p>
+            <p class="section-more"><a class="split-head__link" href="/ai-mvp-development-cost">What decides the cost of an AI MVP<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
           </header>
           <ul class="tools__grid">{cards}
           </ul>{roi}{cost}{usecase}
@@ -854,6 +855,7 @@ html = f'''<!DOCTYPE html>
         </div>
         <ul class="services__grid"{o("div.inner-container.is-services")}>{"".join(service(i, s) for i, s in enumerate(data["services"]))}
         </ul>
+        <p class="section-more"><a class="split-head__link" href="/ai-mvp-development">How we build AI products with industry experts<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
       </div>
       <div class="services__backdrop" aria-hidden="true">
         <span class="glow glow--services-1"></span>
@@ -946,6 +948,7 @@ html = f'''<!DOCTYPE html>
           <p class="split-head__kicker">FAQ</p>
           <h2 class="split-head__title">Questions founders ask us</h2>
           <p class="split-head__intro">Straight answers before you book a call.</p>
+          <p class="section-more"><a class="split-head__link" href="/are-you-ready-to-build">Are you ready to build? Run the five checks<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
         </div>
         <div class="faq__list">{"".join(faq_item(i, q, a) for i, (q, a) in enumerate(FAQ))}
         </div>

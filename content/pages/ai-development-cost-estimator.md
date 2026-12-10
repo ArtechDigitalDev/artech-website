@@ -21,6 +21,7 @@ updated: 2026-12-11
 status: published
 layout: company
 schema: WebPage
+footer: AI Cost Estimator
 kicker: Free tool
 lead: 'Answer three questions about what you want to build and tick what applies. You get a build time, a budget range and a time to launch. No signup, and nothing you type leaves your browser.'
 ---
