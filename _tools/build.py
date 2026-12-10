@@ -253,6 +253,18 @@ TEAM_FRAME = {
     'Tony B': (0.141, 0.730, 0.47),
 }
 
+# Two photos on the old site are small pictures that were enlarged before they were uploaded, so they hold
+# far less detail than their 865 x 815 pixels, and the old site has no larger file (11 Dec 2026, "this two
+# photo look blury"). The user had them enhanced and sent the results the same day ("repalce them with these
+# images"): 2000 x 1883, framed exactly like the old files, so the lines in TEAM_FRAME still fit. They are
+# ready-made files in assets/img/team/, like the photos of TEAM_ADDED, and the card is cut from them.
+# The card gets a new file name ("-card-2"): browsers keep a picture for a day, and under the old name
+# visitors would go on seeing the soft photo.
+TEAM_PHOTO = {
+    'Dmitry S': 'team/dmitry-s.webp',
+    'Dmytro Z': 'team/dmytro-z.webp',
+}
+
 def portrait(src, name, frame):
     """Cut a card photo out of a team photo (see TEAM_FRAME). Returns (relative path, width, height)."""
     dst = os.path.join(IMG, name)
@@ -292,12 +304,15 @@ def portrait(src, name, frame):
 
 def team_photo(name, src):
     assert name in TEAM_FRAME, f'TEAM_FRAME has no line for {name}'
-    return portrait(src, f"team/{slug(name)}-card.webp", TEAM_FRAME[name])
+    return portrait(src, f"team/{slug(name)}-card{'-2' if name in TEAM_PHOTO else ''}.webp", TEAM_FRAME[name])
 
 members, originals = {}, set()
 for t in data['team']:
     if t['name'] not in TEAM_REMOVED:
-        members[t['name']] = (team_photo(t['name'], local(t['img'])), t)
+        photo = TEAM_PHOTO.get(t['name'])
+        if photo:
+            originals.add(os.path.basename(photo))
+        members[t['name']] = (team_photo(t['name'], os.path.join(IMG, photo) if photo else local(t['img'])), t)
         if t['name'] == TEAM_LEAD['key']:
             founder_photo = webp(t['img'], f"team/{slug(t['name'])}.webp", q=88)
             originals.add(os.path.basename(founder_photo[0]))
