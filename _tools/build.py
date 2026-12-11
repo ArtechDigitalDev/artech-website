@@ -260,9 +260,13 @@ TEAM_FRAME = {
 # ready-made files in assets/img/team/, like the photos of TEAM_ADDED, and the card is cut from them.
 # The card gets a new file name ("-card-2"): browsers keep a picture for a day, and under the old name
 # visitors would go on seeing the soft photo.
+# The photos of Mosh H. and Kristina D. followed later the same day ("replace current image with these
+# images"): 2000 x 1912 and 2000 x 1883, again framed exactly like the old files.
 TEAM_PHOTO = {
     'Dmitry S': 'team/dmitry-s.webp',
     'Dmytro Z': 'team/dmytro-z.webp',
+    'Mosh H': 'team/mosh-h.webp',
+    'Kristina D': 'team/kristina-d.webp',
 }
 
 def portrait(src, name, frame):
@@ -273,7 +277,9 @@ def portrait(src, name, frame):
         w, h = im.size
         cw, ch = TEAM_CARD
         if frame is None:
-            left, top = 5, 0                            # less the sliver of background down the left side
+            # Less the sliver of background down the left side: 5 px of the 865 px photo this was set on,
+            # and the same share of a larger file.
+            left, top = round(5 * w / 865), 0
             ww = w - left
             wh = ww * ch / cw
         else:
