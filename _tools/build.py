@@ -202,6 +202,7 @@ COMPARE = [
 TEAM_REMOVED = {'Sabina A'}
 # New members. The photo is a ready-made file in assets/img/team/: 865 x 817 with the same
 # blue-to-purple background as the others. It is the original the card photo is cut from, so it stays there.
+# Since 11 Dec 2026 the file is the enhanced copy the user sent (2000 x 1889, same framing), see TEAM_PHOTO.
 TEAM_ADDED = [
     {'name': 'Mos R', 'role': 'FullStack Automation Engineer/VA', 'photo': 'team/mostafizur-rahman.webp'},
 ]
@@ -267,6 +268,10 @@ TEAM_PHOTO = {
     'Dmytro Z': 'team/dmytro-z.webp',
     'Mosh H': 'team/mosh-h.webp',
     'Kristina D': 'team/kristina-d.webp',
+    # A third pair the same day (2000 x 1889 each). Mos R.'s is his ready-made file of TEAM_ADDED, replaced
+    # in place (no page uses that file itself); the line here gives his card its new name.
+    'Dmitry K': 'team/dmitry-k.webp',
+    'Mos R': 'team/mostafizur-rahman.webp',
 }
 
 def portrait(src, name, frame):
