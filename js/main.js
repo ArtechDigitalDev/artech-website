@@ -422,6 +422,7 @@
      "calendly_booking". To count it as a conversion, mark that event as a key
      event in Google Analytics (Admin > Events). */
   var ANALYTICS_ID = 'G-P224QRCRFW';
+  var AHREFS_KEY = '1BnaIm4p8DrQwe7B2PN1vQ';
   if (/(^|\.)artech-digital\.com$/.test(location.hostname)) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -435,6 +436,16 @@
       if (!/^https:\/\/([a-z0-9-]+\.)?calendly\.com$/.test(event.origin)) return;
       if (event.data && event.data.event === 'calendly.event_scheduled') window.gtag('event', 'calendly_booking');
     });
+
+    /* Ahrefs Web Analytics (added 14 Dec 2026): Ahrefs' own visitor count for the project "Artech-digital".
+       Same rule as above: it loads only on artech-digital.com. Ahrefs asks for a script tag with the
+       project's data-key in the head; the tag is built here so that every page gets it from one place.
+       The key is the project's site key (Ahrefs > Project settings > Web Analytics). */
+    var ahrefsTag = document.createElement('script');
+    ahrefsTag.async = true;
+    ahrefsTag.src = 'https://analytics.ahrefs.com/analytics.js';
+    ahrefsTag.setAttribute('data-key', AHREFS_KEY);
+    document.head.appendChild(ahrefsTag);
   }
 
   /* 7. Client logos ----------------------------------------------------- */
