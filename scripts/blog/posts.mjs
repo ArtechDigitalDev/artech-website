@@ -7,7 +7,7 @@ import { Marked } from 'marked';
 import { EXCERPT_MAX, WORDS_PER_MINUTE } from './config.mjs';
 import { imageSize } from './image-size.mjs';
 
-const FIELDS = new Set(['title', 'slug', 'date', 'excerpt', 'cover', 'coverAlt', 'cardImage', 'cardImageAlt', 'linkedinUrl', 'tags', 'draft']);
+const FIELDS = new Set(['title', 'slug', 'date', 'updated', 'excerpt', 'cover', 'coverAlt', 'cardImage', 'cardImageAlt', 'linkedinUrl', 'tags', 'draft']);
 const REQUIRED = ['title', 'slug', 'date', 'excerpt'];
 const RESERVED_SLUGS = new Set(['index', 'rss', 'page', 'feed', 'tag', 'tags', 'drafts']);
 const MODERN_IMAGE = /\.(webp|avif)$/i;
@@ -191,6 +191,9 @@ export function loadPosts({ contentDir, publicDir, includeDrafts, legacySlugs })
     if (RESERVED_SLUGS.has(slug)) problems.error(`slug "${slug}" is reserved; choose another`);
     if (legacySlugs.has(slug)) problems.error(`slug "${slug}" belongs to an older article that redirects to the old site (see vercel.json); choose another`);
     if (data.date && !isRealDate(data.date)) problems.error(`date "${data.date}" must be a real date written YYYY-MM-DD`);
+    // updated: the day the text last changed in a way that matters to a reader. For search engines and the sitemap.
+    if (data.updated && !isRealDate(data.updated)) problems.error(`updated "${data.updated}" must be a real date written YYYY-MM-DD`);
+    else if (data.updated && data.date && data.updated < data.date) problems.error(`updated "${data.updated}" is earlier than date "${data.date}"`);
     if (typeof data.excerpt === 'string' && [...data.excerpt].length > EXCERPT_MAX) {
       problems.error(`excerpt is ${[...data.excerpt].length} characters; the limit is ${EXCERPT_MAX}`);
     }
@@ -228,6 +231,7 @@ export function loadPosts({ contentDir, publicDir, includeDrafts, legacySlugs })
       title: data.title || '',
       slug,
       date: data.date || '',
+      updated: data.updated || '',
       excerpt: data.excerpt || '',
       cover,
       card,

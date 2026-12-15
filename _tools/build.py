@@ -370,7 +370,7 @@ def service(i, s):
     k = i == 0
     return f'''
           <li class="service"{o("div.content-item_services") if k else ""}>
-            {img(f[0], f[1], f[2], "service__icon", key="img.icon-service" if k else None)}
+            {img(f[0], f[1], f[2], "service__icon", lazy=True, key="img.icon-service" if k else None)}
             <h3 class="service__title"{o("div.heading-text_service") if k else ""}>{escape(s["title"])}</h3>
             <p class="service__text"{o("div.description-card-service") if k else ""}>{escape(s["text"])}</p>
           </li>'''
@@ -380,7 +380,7 @@ def member(f, t, i):
     if name == TEAM_LEAD["key"]:
         return f'''
           <li class="member member--lead"{o("div.team-item-wrap")}>
-            {img(f[0], f[1], f[2], "member__photo", key="img.member-avatar")}
+            {img(f[0], f[1], f[2], "member__photo", f"Portrait of {TEAM_LEAD['name']}, {TEAM_LEAD['role']}", lazy=True, key="img.member-avatar")}
             <div class="member__about">
               <h3 class="member__name"{o("h3.member-name")}>{escape(TEAM_LEAD["name"])}</h3>
               <p class="member__title"{o("div.member-role")}>{escape(TEAM_LEAD["role"])}</p>
@@ -390,11 +390,12 @@ def member(f, t, i):
           </li>'''
     # "Dmitry K" is shown as "Dmitry K.": the letter stands for a surname
     shown = name + "." if re.fullmatch(r".* [A-Z]", name) else name
+    role = TEAM_ROLE.get(name, t["role"])
     return f'''
           <li class="member">
-            {img(f[0], f[1], f[2], "member__photo")}
+            {img(f[0], f[1], f[2], "member__photo", f"Portrait of {shown}, {role}", lazy=True)}
             <h3 class="member__name">{escape(shown)}</h3>
-            <p class="member__role">{escape(TEAM_ROLE.get(name, t["role"]))}</p>
+            <p class="member__role">{escape(role)}</p>
           </li>'''
 
 def audience(i, a):
@@ -454,7 +455,7 @@ def review(i, r):
     # sixth card are wide and show the quote larger; the first three stay first.
     k = i == 0
     if r['photo']:
-        photo = img('assets/img/reviews/' + r['photo'], 160, 160, 'review__photo', '')
+        photo = img('assets/img/reviews/' + r['photo'], 160, 160, 'review__photo', ', '.join(filter(None, ['Photo of ' + r['name'], r['role']])), lazy=True)
     else:
         photo = f'<span class="review__photo" aria-hidden="true">{escape("".join(w[0] for w in r["name"].split()[:2]).upper())}</span>'
     role = f'''
@@ -992,7 +993,7 @@ html = f'''<!DOCTYPE html>
           </ol>
           <p class="contact__note">{escape(CALL_NOTE)}</p>
           <div class="host">
-            {img(founder_photo[0], founder_photo[1], founder_photo[2], "host__photo")}
+            {img(founder_photo[0], founder_photo[1], founder_photo[2], "host__photo", f"Portrait of {TEAM_LEAD['name']}, {TEAM_LEAD['role']}", lazy=True)}
             <div class="host__text">
               <p class="host__name">{escape(team[0][1]["name"])}</p>
               <p class="host__role">{escape(CALL_HOST_ROLE)}</p>

@@ -5,7 +5,7 @@
 //
 // Steps: copy the static home page files, copy public/ (blog and case study images) on top, then write the
 // blog pages, the case study pages (content/projects), the industry pages (content/industries), the 404 page,
-// sitemap.xml and blog/rss.xml, and put the newest posts and the case studies first in the home page sliders.
+// sitemap.xml, llms.txt and blog/rss.xml, and put the newest posts and the case studies first in the home page sliders.
 // Industry pages marked "review" are built but hidden; "waiting" ones are built only with --drafts.
 // Service pages (content/services) are the same kind of page, served from the top of the site (/<slug>).
 // Pages in content/pages are plain text (/privacy) or company pages (/about, /contact); one marked "review" is hidden.
@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_URL } from './blog/config.mjs';
 import { cloudflareFiles } from './cloudflare.mjs';
+import { llms } from './llms.mjs';
 import { loadPosts } from './blog/posts.mjs';
 import { blogIndexPage, notFoundPage, postPage, rss, sitemap, takeChrome, withHomePosts, withFounderLink, withHomeSeo } from './blog/pages.mjs';
 import { loadProjects } from './projects/projects.mjs';
@@ -121,6 +122,7 @@ write('404.html', notFoundPage(chrome));
 write('sitemap.xml', sitemap(posts, projects, [...industryUrls(landing), ...pageUrls(plain.pages)]));
 // Every crawler may read every page (search engines and AI assistants alike), and is told where the sitemap is.
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+write('llms.txt', llms({ posts, projects, industries, services, pages: plain.pages }));   // the site in short, for AI assistants
 write('blog/rss.xml', rss(posts));
 // Cloudflare (Pages, or a Worker serving static files) takes redirects and headers from these two files (made from vercel.json). Vercel uses
 // vercel.json itself and would only serve them as plain files, so they are left out there.

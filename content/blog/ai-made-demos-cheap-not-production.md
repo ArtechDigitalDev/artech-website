@@ -2,6 +2,7 @@
 title: 'AI made demos cheap. It did not make production cheap.'
 slug: ai-made-demos-cheap-not-production
 date: 2026-12-02
+updated: 2026-12-04
 excerpt: 'A founder with no technical background can build a working demo in a weekend. But I keep getting calls from founders after that weekend.'
 cover: /assets/img/blog/ai-made-demos-cheap-not-production/ai-made-demos-cheap-not-production-cover.webp
 coverAlt: 'Article cover with the title "AI made demos cheap. It did not make production cheap." and the Artech Digital logo.'

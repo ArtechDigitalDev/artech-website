@@ -27,6 +27,8 @@ export const FOUNDER = {
   // Artur's LinkedIn profile (supplied by the user on 7 Dec 2026). His card in the team section opens it,
   // his name on post pages links to it and search engines are told about it. Empty = none of the three.
   linkedin: 'https://www.linkedin.com/in/artech-digital',
+  // The page on this site about him, given to search engines as his address. It must be a public page.
+  page: '/about',
 };
 
 // The company, as the home page describes it to search engines and AI assistants (Organization data).

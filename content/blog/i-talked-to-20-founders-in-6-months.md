@@ -2,6 +2,7 @@
 title: 'I talked to 20 founders in 6 months.'
 slug: i-talked-to-20-founders-in-6-months
 date: 2026-12-03
+updated: 2026-12-04
 excerpt: 'Most were not ready to build. Not because the ideas were bad. Because the same 5 signs kept showing up.'
 cover: /assets/img/blog/i-talked-to-20-founders-in-6-months/i-talked-to-20-founders-in-6-months-cover.webp
 coverAlt: 'Article cover with the title "I talked to 20 founders in 6 months." and the Artech Digital logo.'

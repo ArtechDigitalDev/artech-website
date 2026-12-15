@@ -2,6 +2,7 @@
 title: '$50K mistake: building the full product before anyone said "I''d pay for that."'
 slug: 50k-mistake-building-the-full-product
 date: 2026-06-18
+updated: 2026-12-04
 excerpt: "Founders burn $40K–$100K building products nobody asked for. There's a much cheaper way to find out if you're right."
 cover: /assets/img/blog/50k-mistake-building-the-full-product/50k-mistake-building-the-full-product-cover.webp
 coverAlt: 'Article cover with the title "$50K mistake: building the full product before anyone said I''d pay for that" and the Artech Digital logo.'

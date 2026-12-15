@@ -17,7 +17,7 @@ export function projectPage(project, { previous, next, industry }, chrome) {
     headline: project.title.slice(0, 110),
     description: project.summary,
     ...(project.date ? { datePublished: project.date } : {}),
-    ...(project.updated ? { dateModified: project.updated } : {}),
+    ...(project.updated || project.date ? { dateModified: project.updated || project.date } : {}),
     author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
     publisher: organizationRef(),
     ...(image ? { image: [absolute(image.src)] } : {}),

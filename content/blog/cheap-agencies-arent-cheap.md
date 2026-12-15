@@ -2,6 +2,7 @@
 title: 'Cheap agencies aren''t cheap. You just pay later.'
 slug: cheap-agencies-arent-cheap
 date: 2026-06-16
+updated: 2026-12-04
 excerpt: 'The most expensive shortcut in software? Skipping discovery. I keep meeting founders who paid twice for the same product.'
 cover: /assets/img/blog/cheap-agencies-arent-cheap/cheap-agencies-arent-cheap-cover.webp
 coverAlt: 'Article cover with the title "Cheap agencies aren''t cheap. You just pay later." and the Artech Digital logo.'

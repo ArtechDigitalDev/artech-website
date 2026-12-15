@@ -2,6 +2,7 @@
 title: 'Before you spend a dollar on development, answer these 5 questions.'
 slug: before-you-spend-a-dollar-on-development
 date: 2026-12-01
+updated: 2026-12-04
 excerpt: 'If you cannot name the first person who will pay, stop here. Five questions to answer before you spend a dollar on development.'
 cover: /assets/img/blog/before-you-spend-a-dollar-on-development/before-you-spend-a-dollar-on-development-cover.webp
 coverAlt: 'Article cover with the title "Before you spend a dollar on development, answer these 5 questions." and the Artech Digital logo.'

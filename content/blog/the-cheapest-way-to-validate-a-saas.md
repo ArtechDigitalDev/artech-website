@@ -2,6 +2,7 @@
 title: 'The cheapest way to validate a SaaS? Don''t build one.'
 slug: the-cheapest-way-to-validate-a-saas
 date: 2026-06-10
+updated: 2026-12-04
 excerpt: 'Before building SaaS, validate the workflow manually or with an AI agent. Here''s exactly how we did it.'
 cover: /assets/img/blog/the-cheapest-way-to-validate-a-saas/the-cheapest-way-to-validate-a-saas-cover.webp
 coverAlt: 'Article cover with the title "The cheapest way to validate a SaaS? Don''t build one." and the Artech Digital logo.'

@@ -26,15 +26,16 @@ export const organizationRef = () => ({
   url: `${SITE_URL}/`,
   logo: { '@type': 'ImageObject', url: absolute(COMPANY.logo.src), width: COMPANY.logo.width, height: COMPANY.logo.height },
 });
-// The founder. His LinkedIn profile is both his address ("url") and the proof it is the same person
-// ("sameAs"); once the site has an About page, "url" should become that page.
+// The founder. His address ("url") is the page about him on this site; his LinkedIn profile is the proof it is
+// the same person ("sameAs").
 export const founderData = () => ({
   '@type': 'Person',
   '@id': FOUNDER_ID,
   name: FOUNDER.name,
   jobTitle: FOUNDER.title,
   image: absolute(FOUNDER.photo),
-  ...(FOUNDER.linkedin ? { url: FOUNDER.linkedin, sameAs: [FOUNDER.linkedin] } : {}),
+  url: absolute(FOUNDER.page),
+  ...(FOUNDER.linkedin ? { sameAs: [FOUNDER.linkedin] } : {}),
   worksFor: { '@id': ORGANIZATION_ID },
 });
 
@@ -242,6 +243,7 @@ export function postPage(post, { newer, older }, chrome) {
     headline: post.title.slice(0, 110),
     description: post.excerpt,
     datePublished: post.date,
+    dateModified: post.updated || post.date,
     author: founderData(),
     publisher: organizationRef(),
     image: [absolute((image || DEFAULT_SHARE_IMAGE).src)],
@@ -255,7 +257,11 @@ export function postPage(post, { newer, older }, chrome) {
     image,
     type: 'article',
     published: post.date,
-    extra: `<script type="application/ld+json">${jsonLd(article)}</script>${post.draft ? '\n  <meta name="robots" content="noindex">' : ''}`,
+    extra: [
+      post.updated ? `<meta property="article:modified_time" content="${post.updated}">` : '',
+      `<script type="application/ld+json">${jsonLd(article)}</script>`,
+      post.draft ? '<meta name="robots" content="noindex">' : '',
+    ].filter(Boolean).join('\n  '),
   });
 
   const main = `  <main id="main" class="blog-page">
@@ -365,9 +371,9 @@ export function withHomeSeo(homeHtml) {
 /* ---- home page: newest posts first in "Our Latest Posts" ------------------------------------- */
 export function withHomePosts(homeHtml, posts) {
   if (!homeHtml.includes(HOME_MARKER)) throw new Error(`index.html: the "${HOME_MARKER}" marker is missing from "Our Latest Posts"`);
-  const cards = posts.slice(0, HOME_POSTS).map((post, i) => `
+  const cards = posts.slice(0, HOME_POSTS).map((post) => `
             <li class="slider__slide">
-              ${postCard(post, { level: 3, idPrefix: 'home-', eager: i < 3 })}
+              ${postCard(post, { level: 3, idPrefix: 'home-' })}
             </li>`).join('');
   return homeHtml.replace(HOME_MARKER, cards);
 }
@@ -377,9 +383,9 @@ export function sitemap(posts, projects = [], extra = []) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: `${SITE_URL}/`, lastmod: today },
-    { loc: `${SITE_URL}/blog`, lastmod: posts[0]?.date || today },
+    { loc: `${SITE_URL}/blog`, lastmod: posts.map((p) => p.updated || p.date).sort().pop() || today },
     ...(projects.length ? [{ loc: `${SITE_URL}/projects`, lastmod: today }] : []),
-    ...posts.map((p) => ({ loc: `${SITE_URL}${postPath(p)}`, lastmod: p.date })),
+    ...posts.map((p) => ({ loc: `${SITE_URL}${postPath(p)}`, lastmod: p.updated || p.date })),
     ...projects.map((p) => ({ loc: `${SITE_URL}/projects/${p.slug}`, lastmod: p.updated || p.date || today })),
     ...extra,
   ];
