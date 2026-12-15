@@ -14,6 +14,8 @@ minutes: 5
 website: https://homeshow.ai
 images:
   - /assets/img/projects/ai-listing-agent-and-chatbot---home-show-ai/home-show-ai-listing-assistant.webp | Home Show product listing screen where the AI assistant fills in a listing for a folding chair
+videos:
+  - https://youtu.be/B5ee1adb3Ws | 2:15 | Demo of the AI listing assistant with a product photo
 ---
 ## Client and The Problem
 
