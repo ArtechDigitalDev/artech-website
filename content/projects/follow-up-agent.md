@@ -1,5 +1,7 @@
 ---
 # Moved from the old Webflow site on 2026-12-02, with its address and text as they were.
+# Pictures: only the four screenshots of the current version (added 7 Dec 2026). The four from the old site
+# were taken out on 22 Dec 2026, on request.
 title: 'Touchbase AI - AI Follow-Up Automation SaaS'
 slug: follow-up-agent
 moved: true
@@ -15,10 +17,6 @@ images:
   - /assets/img/projects/follow-up-agent/touchbase-ai-review-queue.webp | Review Queue in Touchbase AI with a drafted email and SMS follow-up waiting for approval, and Approve, Edit and Reject buttons. The message text is blurred.
   - /assets/img/projects/follow-up-agent/touchbase-ai-tasks.webp | AI Tasks in Touchbase AI with a list of instructions and the steps one task went through, from understanding the task to finished. The instruction text is blurred.
   - /assets/img/projects/follow-up-agent/touchbase-ai-dashboard-dark.webp | Touchbase AI dashboard in dark mode
-  - /assets/img/projects/follow-up-agent/touchbase-ai-dashboard.webp | Dashboard overview in Touchbase AI with summary cards and charts for leads and sequences
-  - /assets/img/projects/follow-up-agent/touchbase-ai-create-account.webp | Create your account screen in Touchbase AI
-  - /assets/img/projects/follow-up-agent/touchbase-ai-import-leads.webp | Import leads dialog in Touchbase AI with a box to drop a CSV file
-  - /assets/img/projects/follow-up-agent/touchbase-ai-settings.webp | Settings screen in Touchbase AI
 ---
 ## Client & The Problem
 
