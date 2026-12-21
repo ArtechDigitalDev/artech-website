@@ -43,7 +43,6 @@ export const founderData = () => ({
 export const companyData = () => ({
   ...organizationRef(),
   description: HOME_PAGE.description,
-  email: COMPANY.email,
   address: {
     '@type': 'PostalAddress',
     streetAddress: COMPANY.address.street,

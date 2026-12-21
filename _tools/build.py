@@ -154,15 +154,16 @@ service_icons = [copy(s['icon'], f'icons/service-{i + 1}.svg') for i, s in enume
 # word, in the site's font and colours. It replaces the live site's five steps + "After launch, we stay".
 # The banner names a price and the cells make claims (timings, investor intros, first 100 customers) that
 # the launch checklist says Artur must approve before going live.
-# Audience ("Built for three kinds of teams"): added 4 Dec 2026 from a reference the user supplied, word for
+# Audience ("Built for two kinds of teams"): added 4 Dec 2026 from a reference the user supplied, word for
 # word. "Blueprint Sprint" is the reference's offer name (the process calls stage 01 "Blueprint"); it needs
-# Artur's approval like the process banner.
+# Artur's approval like the process banner. The reference had a third kind, "SaaS companies adding AI to an
+# existing product"; it was removed on 22 Dec 2026 because those companies are not who we sell to. The number
+# in the title is written by hand: change it when the list changes.
 AUDIENCE_KICKER = 'Who we work with'
-AUDIENCE_TITLE = 'Built for three kinds of teams'
+AUDIENCE_TITLE = 'Built for two kinds of teams'
 AUDIENCE = [
     # title, text, link text, link
     ('Founders with a validated idea and no CTO', 'You know the problem and the customer. We become your product, design and engineering team - and tell you plainly what to build first and what to skip.', 'Start with a Blueprint Sprint', '#Contact'),
-    ('SaaS companies adding AI to an existing product', 'You have users and a roadmap. We ship the AI feature - assistant, RAG, document automation - inside your stack, without rebuilding what already works.', 'See AI product work', '/projects'),
     ('Operations-heavy businesses drowning in manual work', 'Intake, quoting, bidding, follow-ups, reports. We turn repeated human work into agents and internal tools your team actually uses.', 'See automation work', '/projects'),
 ]
 PROCESS_KICKER = 'How we work'
@@ -429,6 +430,7 @@ def step(i, s):
 # Client testimonials, in order. The first three (supplied on 1 Dec 2026) fill the first view and stay in place;
 # new ones go after them. The six that the live site shows were removed on request on 2 Dec 2026.
 #   photo: a file in assets/img/reviews/ (square, 160x160 or larger; it is shown as a circle); None shows the initials instead
+#   role: the client's company (their title, such as "Founder", is left out on request, 22 Dec 2026)
 #   stars: True shows five stars under the role (the first three show them on request, 1 Dec 2026)
 #   video: the client's video testimonial (optional, added 7 Dec 2026 from the launch checklist). id is the code
 #          at the end of its streamable.com address, length is what the cover shows, cover is a 16:9 picture in
@@ -442,11 +444,11 @@ REVIEWS = [
     {'name': 'April Whitson', 'role': 'Leadership coach and author', 'photo': 'april-whitson.webp', 'stars': True,
      'text': 'The app and chatbot is looking great. I had a nice chat with it today and all works very nicely.'},
     # Added 2 Dec 2026 from the launch checklist (task 6), after the site owner confirmed the clients' approval.
-    {'name': 'Karol Djana', 'role': 'Founder, Silver Arc', 'photo': 'karol-djana.webp', 'stars': True,
+    {'name': 'Karol Djana', 'role': 'Silver Arc', 'photo': 'karol-djana.webp', 'stars': True,
      'text': 'Artur and Artech were amazing to work with. The AI agent they built now automates about 90% of our customer support ..super impressed!'},
-    {'name': 'Talal Abulshamat', 'role': 'Founder, TAS', 'photo': 'talal-abulshamat.webp', 'stars': True,
+    {'name': 'Talal Abulshamat', 'role': 'TAS', 'photo': 'talal-abulshamat.webp', 'stars': True,
      'text': 'They seamlessly built our HIPAA-compliant EHR integration, configured our AWS with HIPAA architecture, created a vector based on our docs, and created a medical document pipeline. Highly responsive, on time, and very satisfied!'},
-    {'name': 'Nicolas Løkken', 'role': 'Founder, Nystrom Digital', 'photo': 'nicolas-lokken.webp', 'stars': True,
+    {'name': 'Nicolas Løkken', 'role': 'Nystrom Digital', 'photo': 'nicolas-lokken.webp', 'stars': True,
      'text': "Artur's team built our prototype fast, cut maintenance costs by 80%, and gave us great go-to-market tips. We'll definitely work with them in the future."},
 ]
 
@@ -493,12 +495,12 @@ def review(i, r):
 # Contact form under the booking calendar ("Contact Form - Home"), delivered by Web3Forms (web3forms.com):
 # js/main.js posts the fields as JSON to its address and Web3Forms emails them to the inbox the access key
 # was created for. WEB3FORMS_KEY is that key. It is made to sit in a web page (it can only send to its own
-# inbox), so it is not a secret. While it is empty nothing is sent and the visitor sees the error message
-# with the email address.
+# inbox), so it is not a secret. While it is empty nothing is sent and the visitor sees the error message.
+# No email address is written anywhere on the site (on request, 22 Dec 2026): not in the footer, not in the
+# forms' error messages. Visitors reach us through the booking calendar and the two forms.
 WEB3FORMS_KEY = 'd11d7272-818c-457d-8626-56134d8d240f'
 CONTACT_ENDPOINT = 'https://api.web3forms.com/submit' if WEB3FORMS_KEY else ''
 CONTACT_HIDDEN = {k: v for k, v in {'access_key': WEB3FORMS_KEY, 'subject': 'Contact Form - Home', 'from_name': 'Artech Digital website'}.items() if v}
-CONTACT_EMAIL = 'artur@artech-digital.com'
 # The footer's "Subscribe" form goes the same way (js/main.js part 4): each sign-up is an email to that inbox
 # with this subject. It is not a mailing list; the addresses have to be copied from those emails.
 SUBSCRIBE_HIDDEN = {**CONTACT_HIDDEN, 'subject': 'Subscribe - Footer'}
@@ -1035,7 +1037,7 @@ html = f'''<!DOCTYPE html>
               </label>
               <div class="message__trap" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
               <button class="button message__submit" type="submit" data-sending="Sending…">Send message</button>
-              <p class="message__error" role="alert" data-contact-error hidden>Something went wrong. Please email <a class="message__link" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+              <p class="message__error" role="alert" data-contact-error hidden>Something went wrong. Please try again in a moment, or book a call in the calendar above.</p>
             </form>
             <div class="message__done" role="status" tabindex="-1" data-contact-done hidden>
               <p class="message__thanks">Thank you. We got your message and will reply within one business day.</p>
@@ -1052,7 +1054,6 @@ html = f'''<!DOCTYPE html>
         <div class="site-footer__about"{o("div.content-column_footer")}>
           <div class="site-footer__brand"><a class="site-footer__brand-link" href="/" aria-label="Artech Digital, home"{o("a.brand-logo.w-inline-block")}>{img(ui["logo"][0], ui["logo"][1], ui["logo"][2], "site-footer__logo", key="img.footer_logo")}</a></div>
           <p class="site-footer__line site-footer__tagline"{o("a.subscribe_link.w-inline-block")}>Artech Digital - Your Technical Partner From Idea to Launch</p>
-          <p class="site-footer__line"><a class="site-footer__email" href="mailto:artur@artech-digital.com">artur@artech-digital.com</a></p>
           <address class="site-footer__line">2900 W Anderson Lane<br>Ste C 200 PMB 1063<br>Austin, TX 78757<br>United States</address>
         </div>
         <div class="site-footer__subscribe"{o("div.content-column_footer.right")}>
@@ -1065,7 +1066,7 @@ html = f'''<!DOCTYPE html>
               <input class="subscribe__submit" type="submit" value="Join" data-sending="Joining…"{o("input.sumbit-button_footer.w-button")}>
             </div>
             <div class="message__trap" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
-            <p class="subscribe__error" role="alert" hidden>Something went wrong. Please email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+            <p class="subscribe__error" role="alert" hidden>Something went wrong. Please try again in a moment.</p>
             <p class="subscribe__message" role="status" hidden>Thank you! Your submission has been received!</p>
           </form>
           <p class="site-footer__note"{o("div.additional-text_footer")}>By subscribing, you agree to our <a class="site-footer__note-link" href="/privacy"{o("a.additional-link_privacy")}>Privacy Policy</a>.</p>

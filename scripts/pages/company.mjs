@@ -12,7 +12,7 @@
 //   ## A heading                           a row of product screenshots: every line is a bullet that starts with
 //   - ![What it shows](/assets/img/…) **Name.** text      a picture, then its short story
 //
-//   ## A heading                           the company's email, address and LinkedIn pages as cards, taken from
+//   ## A heading                           the company's address and LinkedIn pages as cards, taken from
 //   <!-- company details -->               scripts/blog/config.mjs so they always match the footer
 //
 //   <!-- home: team -->                    a section of the home page, shown here as it is there: "team" (the
@@ -180,7 +180,7 @@ ${html.trim()}
     return `
     <section class="industry-block company-cards">
       <div class="industry-block__inner">${title(s)}
-        <ul class="industry-build__grid company-details">${card('Email', `<p class="industry-card__text"><a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a><br>We reply within one business day.</p>`, 'mail')}${card('Address', `<address class="industry-card__text">${esc(a.street)}<br>${esc(a.city)}, ${esc(a.region)} ${esc(a.postalCode)}<br>${esc(COUNTRIES[a.country] || a.country)}</address>`, 'pin')}${profiles.length ? card('LinkedIn', `<p class="industry-card__text">${profiles.join('<br>')}</p>`, 'linkedin') : ''}
+        <ul class="industry-build__grid company-details">${card('Address', `<address class="industry-card__text">${esc(a.street)}<br>${esc(a.city)}, ${esc(a.region)} ${esc(a.postalCode)}<br>${esc(COUNTRIES[a.country] || a.country)}</address>`, 'pin')}${profiles.length ? card('LinkedIn', `<p class="industry-card__text">${profiles.join('<br>')}</p>`, 'linkedin') : ''}
         </ul>
       </div>
     </section>`;
@@ -271,7 +271,7 @@ export function companySchema(page, url) {
     return { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description: page.description, url, publisher: organizationRef() };
   }
   const company = companyData();
-  if (page.schema === 'ContactPage') company.contactPoint = { '@type': 'ContactPoint', contactType: 'sales', email: COMPANY.email, url };
+  if (page.schema === 'ContactPage') company.contactPoint = { '@type': 'ContactPoint', contactType: 'sales', url };
   return { '@context': 'https://schema.org', '@type': page.schema, name: page.title, description: page.description, url, mainEntity: company };
 }
 

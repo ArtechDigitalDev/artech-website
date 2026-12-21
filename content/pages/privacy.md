@@ -1,5 +1,6 @@
 ---
-# Moved from the old Webflow site on 2026-12-02. The text is unchanged.
+# Moved from the old Webflow site on 2026-12-02. The text is unchanged, except that the "By email" line
+# of section 10 was taken out on 2026-12-22 (no email address is shown on the site).
 title: Privacy Policy
 slug: privacy
 description: How Artech Digital collects, uses and safeguards your information when you visit our website.
@@ -71,5 +72,4 @@ We may update our Privacy Policy from time to time. We will notify you of any ch
 
 If you have any questions about this Privacy Policy, please contact us:
 
-- By email: [artur.webflow@gmail.com](mailto:artur.webflow@gmail.com)
 - By visiting this page on our website: [https://www.artech-digital.com/](https://www.artech-digital.com/)

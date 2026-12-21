@@ -27,7 +27,6 @@ export function llms({ posts, projects, industries, services, pages }) {
     `- Founder: ${FOUNDER.name}, ${FOUNDER.title}`,
     COMPANY.founded ? `- Founded: ${COMPANY.founded}` : '',
     `- Address: ${street}, ${city}, ${region} ${postalCode}, ${country}`,
-    `- Email: ${COMPANY.email}`,
     `- Profiles: ${[COMPANY.linkedin, ...COMPANY.profiles].filter(Boolean).join(', ')}`,
   ].filter(Boolean);
 
