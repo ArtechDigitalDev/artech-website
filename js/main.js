@@ -599,31 +599,84 @@
   /* 9. Client videos -------------------------------------------------------
      A client video is shown as a cover image with a play button (.clip). The
      hosted player (Streamable, or YouTube for data-clip-host="youtube": the
-     case study videos) is put in its place only when the visitor clicks, so it
-     costs nothing while the page loads and never starts on its own. A case
-     study video marked data-clip-muted starts without sound; the visitor
-     can turn the sound on in the player.
+     case study videos) is made only when the visitor clicks, so it costs
+     nothing while the page loads and never starts on its own. A case study
+     video marked data-clip-muted starts without sound; the visitor can turn
+     the sound on in the player.
+     The player takes the cover's place, except for a cover marked
+     data-clip-viewer (the case study videos): that one stays, and its player
+     opens in a large viewer over the page (.clip-viewer). The viewer is a
+     <dialog>, so the browser keeps the focus inside it and Escape closes it;
+     its close button and a click on the dark area beside the video close it
+     too. Closing removes the player, which stops the video, and puts the
+     focus back on the cover. A browser without <dialog> plays the video in
+     the cover's place.
      Without JavaScript the cover is a plain link to the video. */
+  var clipPlayer = function (link) {
+    var id = link.getAttribute('data-clip');
+    var frame = document.createElement('iframe');
+    frame.src = link.getAttribute('data-clip-host') === 'youtube'
+      ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0' + (link.hasAttribute('data-clip-muted') ? '&mute=1' : '')
+      : 'https://streamable.com/e/' + encodeURIComponent(id) + '?autoplay=1';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube does not play without the page's origin
+    frame.title = link.getAttribute('data-clip-title') || 'Video';
+    frame.allow = 'autoplay; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
+    return frame;
+  };
+
+  var clipViewer = null;    // the one viewer, made when the first video is opened in it
+  var clipCover = null;     // the cover that opened it: the focus goes back there on close
+  var openClipViewer = function (link) {
+    if (!clipViewer) {
+      clipViewer = document.createElement('dialog');
+      clipViewer.className = 'clip-viewer';
+      clipViewer.innerHTML = '<button class="clip-viewer__close" type="button" aria-label="Close the video">'
+        + '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'
+        + '<div class="clip-viewer__frame"></div><p class="clip-viewer__caption"></p>';
+      document.body.appendChild(clipViewer);
+      clipViewer.querySelector('.clip-viewer__close').addEventListener('click', function () { clipViewer.close(); });
+      clipViewer.addEventListener('click', function (event) {
+        if (event.target === clipViewer) clipViewer.close();   // the dark area: the dialog itself, not what is in it
+      });
+      clipViewer.addEventListener('close', function () {
+        clipViewer.querySelector('.clip-viewer__frame').textContent = '';
+        document.documentElement.classList.remove('has-clip-viewer');
+        if (clipCover) clipCover.focus({ preventScroll: true });
+        clipCover = null;
+      });
+    }
+    var title = link.getAttribute('data-clip-title') || 'Video';
+    var shape = (link.style.aspectRatio || '').split('/').map(parseFloat);   // the cover's own shape, "1280 / 580"
+    if (!(shape[0] > 0 && shape[1] > 0)) shape = [16, 9];
+    var box = clipViewer.querySelector('.clip-viewer__frame');
+    box.style.aspectRatio = shape[0] + ' / ' + shape[1];
+    box.style.setProperty('--clip-ratio', (shape[0] / shape[1]).toFixed(4));
+    box.textContent = '';
+    box.appendChild(clipPlayer(link));
+    clipViewer.querySelector('.clip-viewer__caption').textContent = title;
+    clipViewer.setAttribute('aria-label', 'Video: ' + title);
+    clipCover = link;
+    document.documentElement.classList.add('has-clip-viewer');
+    clipViewer.showModal();
+  };
+
   Array.prototype.forEach.call(document.querySelectorAll('a.clip[data-clip]'), function (link) {
     var play = function (event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;   // "open in a new tab" still works
       event.preventDefault();
-      var id = link.getAttribute('data-clip');
-      var box = document.createElement('div');
-      box.className = link.className + ' clip--playing';
-      box.style.cssText = link.style.cssText;             // a case study video keeps its own shape
-      var frame = document.createElement('iframe');
-      frame.src = link.getAttribute('data-clip-host') === 'youtube'
-        ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0' + (link.hasAttribute('data-clip-muted') ? '&mute=1' : '')
-        : 'https://streamable.com/e/' + encodeURIComponent(id) + '?autoplay=1';
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube does not play without the page's origin
-      frame.title = link.getAttribute('data-clip-title') || 'Video';
-      frame.allow = 'autoplay; fullscreen; picture-in-picture';
-      frame.allowFullscreen = true;
-      box.appendChild(frame);
-      link.parentNode.replaceChild(box, link);
-      frame.focus();
-      if (typeof window.gtag === 'function') window.gtag('event', 'video_play', { video: id });
+      if (link.hasAttribute('data-clip-viewer') && window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+        openClipViewer(link);
+      } else {
+        var box = document.createElement('div');
+        box.className = link.className + ' clip--playing';
+        box.style.cssText = link.style.cssText;             // a case study video keeps its own shape
+        var frame = clipPlayer(link);
+        box.appendChild(frame);
+        link.parentNode.replaceChild(box, link);
+        frame.focus();
+      }
+      if (typeof window.gtag === 'function') window.gtag('event', 'video_play', { video: link.getAttribute('data-clip') });
     };
     link.setAttribute('role', 'button');
     link.addEventListener('click', play);

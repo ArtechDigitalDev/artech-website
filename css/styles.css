@@ -887,7 +887,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .reviews__verified-link:hover { color: var(--color-lime); text-decoration-color: currentColor; }
 /* Client video: a cover image with a play button. The hosted player takes its place on click (js/main.js
    section 9); without JavaScript the cover is a plain link to the video. Used in the reviews wall and on
-   the industry pages. The box keeps 16:9, so nothing moves when the player arrives. */
+   the industry pages. The box keeps 16:9, so nothing moves when the player arrives. The case study videos
+   use the same cover, but their player opens in the large viewer below (.clip-viewer). */
 .clip { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #ffffff1f; border-radius: var(--radius-2); background-color: #0d0f14; color: inherit; }
 .clip__cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
 .clip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#00021100 55%, #00021199); pointer-events: none; }
@@ -901,6 +902,27 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .clip--playing::after { content: none; }
 .clip iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (prefers-reduced-motion: reduce) { .clip__cover, .clip__play { transition: none; } .clip:hover .clip__cover, .clip:hover .clip__play, .clip:active .clip__play { transform: none; } }
+/* The large viewer (js/main.js section 9): a cover marked data-clip-viewer (the case study videos) opens its
+   player here, over the page, as large as the window allows in the video's own shape (--clip-ratio and the
+   aspect-ratio are written on the frame). The dialog itself is the dark layer, so a click beside the video
+   lands on it and closes it. It fades in (--dur-state) and out (--dur-hover) where the browser can animate
+   a dialog; elsewhere it simply appears. While it is open the page behind does not scroll, and keeps the
+   room of its scrollbar, so nothing shifts. 9.5rem is the room for the close button and the caption. */
+.clip-viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 4.5rem var(--gutter) var(--space-6); border: 0; background-color: #000211f0; color: var(--color-text); overflow: hidden; opacity: 0; transition: opacity var(--dur-hover) ease-out, display var(--dur-hover) allow-discrete, overlay var(--dur-hover) allow-discrete; }
+.clip-viewer[open] { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-4); opacity: 1; transition: opacity var(--dur-state) var(--ease-out), display var(--dur-state) allow-discrete, overlay var(--dur-state) allow-discrete; }
+.clip-viewer::backdrop { background: none; }
+.clip-viewer__frame { position: relative; flex: none; width: min(100%, 100rem, calc((100vh - 9.5rem) * var(--clip-ratio, 1.7778))); aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1rem; background-color: #0d0f14; box-shadow: 0 1.5rem 4rem #00000099; transform: scale(.98); transition: transform var(--dur-hover) ease-out; }
+@supports (height: 100dvh) { .clip-viewer__frame { width: min(100%, 100rem, calc((100dvh - 9.5rem) * var(--clip-ratio, 1.7778))); } }
+.clip-viewer[open] .clip-viewer__frame { transform: none; transition: transform var(--dur-state) var(--ease-out); }
+@starting-style { .clip-viewer[open] { opacity: 0; } .clip-viewer[open] .clip-viewer__frame { transform: scale(.98); } }
+.clip-viewer__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.clip-viewer__caption { flex: none; margin: 0; color: var(--color-text-2); font-size: var(--text-sm); line-height: var(--leading-copy); text-align: center; }
+.clip-viewer__close { position: absolute; top: var(--space-4); right: var(--space-4); display: flex; justify-content: center; align-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background-color: #ffffff1f; color: var(--color-text); cursor: pointer; transition: background-color var(--dur-hover) ease-out, color var(--dur-hover) ease-out; }
+.clip-viewer__close:hover { background-color: var(--color-lime); color: #000211; }
+.clip-viewer__close:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+html.has-clip-viewer { overflow: hidden; scrollbar-gutter: stable; }
+@media (max-width: 40rem) { .clip-viewer { padding-right: var(--space-2); padding-left: var(--space-2); } .clip-viewer__frame { border-radius: var(--radius-2); } }   /* a phone: the video takes nearly the full width */
+@media (prefers-reduced-motion: reduce) { .clip-viewer, .clip-viewer[open], .clip-viewer__frame, .clip-viewer[open] .clip-viewer__frame, .clip-viewer__close { transition: none; } .clip-viewer__frame { transform: none; } }
 /* A review that has the client's video: video on the left, the quote beside it, the author line under both */
 .review--video { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: var(--space-7); }
 .review--video::before { grid-area: 1 / 2; }

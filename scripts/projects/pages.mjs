@@ -52,12 +52,13 @@ export function projectPage(project, { previous, next, industry }, chrome) {
           <div class="project__video"><iframe src="https://streamable.com/o/${esc(project.video.id)}" title="${esc(project.video.title)} (video)" scrolling="no" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>${project.video.caption ? `
           <figcaption>${esc(project.video.caption)}</figcaption>` : ''}
         </figure>` : '';
-  // YouTube videos are shown as a cover with a play button: the cover is a link to the video, and js/main.js
-  // (section 9) swaps it for the player on click. The first leads the page; the others follow the text. The box
-  // has the video's own shape, so the player fills it without black bars. A video marked  muted  starts
-  // without sound (data-clip-muted).
+  // YouTube videos are shown as a cover with a play button: the cover is a link to the video, and on click
+  // js/main.js (section 9) opens the player in a large viewer over the page (data-clip-viewer). The first
+  // leads the page; the others follow the text. The box has the video's own shape, which the viewer takes
+  // from it, so the player fills it without black bars. A video marked  muted  starts without sound
+  // (data-clip-muted).
   const clip = (v, lead) => `<figure class="project__shot${lead ? ' project__shot--lead project__wide' : ''}${v.height > v.width ? ' project__shot--portrait' : ''}">
-          <a class="clip" style="aspect-ratio: ${v.width} / ${v.height}" href="https://youtu.be/${esc(v.id)}" rel="noopener" data-clip="${esc(v.id)}" data-clip-host="youtube" data-clip-title="${esc(v.caption)}"${v.muted ? ' data-clip-muted' : ''}>
+          <a class="clip" style="aspect-ratio: ${v.width} / ${v.height}" href="https://youtu.be/${esc(v.id)}" rel="noopener" data-clip="${esc(v.id)}" data-clip-host="youtube" data-clip-title="${esc(v.caption)}" data-clip-viewer${v.muted ? ' data-clip-muted' : ''}>
             <img class="clip__cover" src="${esc(v.cover.src)}" width="${v.cover.width}" height="${v.cover.height}" alt=""${lead ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
             <span class="clip__play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
             <span class="clip__time" aria-hidden="true">${esc(v.length)}</span>
