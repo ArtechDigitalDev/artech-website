@@ -5,6 +5,8 @@
 # own public site; the list of them, with sources, is in the plan's working folder outside this repo
 # (week-4-nalo-case-study-facts.md). No name of the client, no quote, no price of ours.
 # "Solution", "Results" and "Stack" are the public text of 2 Dec 2026, word for word.
+# Four more videos added 22 Dec 2026, on request. Their covers are frames taken from the videos themselves
+# (none with a price on it); the video of the purchase shows NALO's own price at the checkout.
 title: 'NALO - AI Construction Permitting SaaS'
 slug: nalo-ai-construction-permitting-saas
 order: 3
@@ -19,6 +21,10 @@ updated: 2026-12-14
 website: https://www.nalohq.com/
 videos:
   - https://youtu.be/1Y15FS2Nkj0 | 1:06 | Buying a 3D plan and editing it | 1280x580
+  - https://youtu.be/PjYAAPv11Rk | 1:01 | Setting up a 3D render | 1280x580 | /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-3d-render-video.webp
+  - https://youtu.be/WoYGzKr5V8s | 1:22 | Reviewing and approving a plan as the admin | 1280x616 | /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-admin-review-video.webp
+  - https://youtu.be/Hka17bxM9kc | 1:09 | Paying for a permit plan and requesting a correction | 1280x592 | /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-permit-plan-corrections-video.webp
+  - https://youtu.be/wQETigjAO1Q | 2:14 | Setting up a permit plan with 3D renders | 1280x580 | /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-permit-plan-and-3d-video.webp
 images:
   - /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-home-page.webp | NALO home page with the headline: Plans for your home project. Within a few hours. | NALO's home page
   - /assets/img/projects/nalo-ai-construction-permitting-saas/nalo-how-it-works.webp | The four steps in NALO: enter your address, answer a few questions, upload your files, download your plans | Four steps from an address to a set of plans
