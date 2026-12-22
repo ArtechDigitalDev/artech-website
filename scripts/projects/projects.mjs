@@ -18,9 +18,11 @@
 //     - https://youtu.be/1Y15FS2Nkj0 | 1:06 | Buying a 3D plan and editing it
 //                                        Each is shown as a cover picture with a play button; YouTube loads only on
 //                                        click. The first leads the page with the first screenshot as its cover; the
-//                                        others follow the text. Two more parts may follow the caption, in any order:
+//                                        others follow the text. More parts may follow the caption, in any order:
 //                                        the video's size when it is not 16:9 (1280x582, or 576x1280 for a phone
-//                                        recording), and a cover image of its own (/assets/img/projects/<slug>/name.webp).
+//                                        recording), a cover image of its own (/assets/img/projects/<slug>/name.webp),
+//                                        and the word  muted  for a video that starts without sound (the visitor
+//                                        can still turn the sound on in the player).
 //                                        Every video after the first needs its own cover.
 // Card tags are read from the text: the build time ("took about 2 months") and the first two items under "## Stack".
 // The first image leads the page (up to 1600 px wide, 300 KB); the rest follow the text (1200 px, 200 KB).
@@ -158,13 +160,15 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
       let [width, height] = [16, 9];
       let cover = n === 0 ? images[0] : null;                 // the first video takes the first screenshot
       let bad = false;
+      let muted = false;
       for (const part of rest.filter(Boolean)) {
+        if (part.toLowerCase() === 'muted') { muted = true; continue; }
         const size = /^(\d{2,5})x(\d{2,5})$/.exec(part);
         if (size) { [width, height] = [Number(size[1]), Number(size[2])]; continue; }
         const file2 = path.join(publicDir, decodeURI(part));
         const dims = part.startsWith(folder) && IMAGE.test(part) && existsSync(file2) ? imageSize(file2) : null;
         if (dims) cover = { src: part, ...dims };
-        else { problems.error(`video "${address}": "${part}" is neither the video's size (e.g. 1280x720) nor a cover image found in public${folder}`); bad = true; }
+        else { problems.error(`video "${address}": "${part}" is neither the video's size (e.g. 1280x720), the word muted, nor a cover image found in public${folder}`); bad = true; }
       }
       if (bad) return;
       if (!cover) {
@@ -174,7 +178,7 @@ export function loadProjects({ contentDir, publicDir, siteDir, legacySlugs }) {
         return;
       }
       const spoken = [[Number(time[1]), 'minute'], [Number(time[2]), 'second']].filter(([count]) => count).map(([count, word]) => `${count} ${word}${count === 1 ? '' : 's'}`).join(' ');
-      videos.push({ id, length, spoken, caption, width, height, cover });
+      videos.push({ id, length, spoken, caption, width, height, cover, muted });
     });
     if (video && videos.length) problems.error('"video" (Streamable) and "videos" (YouTube) cannot be used together; keep one');
 

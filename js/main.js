@@ -600,7 +600,9 @@
      A client video is shown as a cover image with a play button (.clip). The
      hosted player (Streamable, or YouTube for data-clip-host="youtube": the
      case study videos) is put in its place only when the visitor clicks, so it
-     costs nothing while the page loads and never starts on its own.
+     costs nothing while the page loads and never starts on its own. A case
+     study video marked data-clip-muted starts without sound; the visitor
+     can turn the sound on in the player.
      Without JavaScript the cover is a plain link to the video. */
   Array.prototype.forEach.call(document.querySelectorAll('a.clip[data-clip]'), function (link) {
     var play = function (event) {
@@ -612,7 +614,7 @@
       box.style.cssText = link.style.cssText;             // a case study video keeps its own shape
       var frame = document.createElement('iframe');
       frame.src = link.getAttribute('data-clip-host') === 'youtube'
-        ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0'
+        ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0' + (link.hasAttribute('data-clip-muted') ? '&mute=1' : '')
         : 'https://streamable.com/e/' + encodeURIComponent(id) + '?autoplay=1';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube does not play without the page's origin
       frame.title = link.getAttribute('data-clip-title') || 'Video';
