@@ -1,5 +1,7 @@
 ---
 # Moved from the old Webflow site on 2026-12-02, with its address and text as they were.
+# Video added 22 Dec 2026, on request: "Sovereign LLM", unlisted, on the Artech Digital YouTube channel. It leads
+# the page, with the first screenshot as its cover.
 title: 'Sovereign Memory Stack- AI companion system'
 slug: sovereign-memory-stack
 moved: true
@@ -10,6 +12,8 @@ cover: /assets/img/projects/sovereign-memory-stack.webp
 coverAlt: 'Cover image of the project Sovereign Memory Stack- AI companion system'
 date: 2026-04-06
 minutes: 1
+videos:
+  - https://youtu.be/fR3qkoXP3yM | 2:44 | Demo of the AI companion | 1280x642
 images:
   - /assets/img/projects/sovereign-memory-stack/sovereign-memory-stack-chat-with-memory.webp | AI Companion chat with memory, showing a conversation and the number of memories used
   - /assets/img/projects/sovereign-memory-stack/sovereign-memory-stack-new-session.webp | A new, empty chat session in AI Companion
