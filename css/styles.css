@@ -1594,6 +1594,7 @@ mark.todo { padding: .1em .4em; border: 1px dashed #f4bd30b3; border-radius: .25
 .company .industry-card address { font-style: normal; }
 .company-details { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: var(--container); }
 .company-details .industry-card__text { overflow-wrap: anywhere; }
+.company-details > :only-child { grid-column: 1 / -1; justify-self: center; width: min(100%, 30rem); }   /* a single card sits in the middle, under the heading */
 
 @media screen and (min-width: 768px) and (max-width: 991px) {
   .industry-hero__title { font-size: 2.75rem; }

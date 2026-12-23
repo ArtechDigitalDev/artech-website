@@ -22,11 +22,9 @@ export function llms({ posts, projects, industries, services, pages }) {
   const listed = posts.filter((post) => !post.draft);
   const founders = listed.filter((post) => post.linkedinUrl);
   const engineers = listed.filter((post) => !post.linkedinUrl);
-  const { street, city, region, postalCode, country } = COMPANY.address;
   const facts = [
     `- Founder: ${FOUNDER.name}, ${FOUNDER.title}`,
     COMPANY.founded ? `- Founded: ${COMPANY.founded}` : '',
-    `- Address: ${street}, ${city}, ${region} ${postalCode}, ${country}`,
     `- Profiles: ${[COMPANY.linkedin, ...COMPANY.profiles].filter(Boolean).join(', ')}`,
   ].filter(Boolean);
 

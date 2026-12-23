@@ -12,8 +12,8 @@
 //   ## A heading                           a row of product screenshots: every line is a bullet that starts with
 //   - ![What it shows](/assets/img/…) **Name.** text      a picture, then its short story
 //
-//   ## A heading                           the company's address and LinkedIn pages as cards, taken from
-//   <!-- company details -->               scripts/blog/config.mjs so they always match the footer
+//   ## A heading                           the company's and the founder's LinkedIn pages as a card, taken from
+//   <!-- company details -->               scripts/blog/config.mjs (no postal address: removed on request, 23 Dec 2026)
 //
 //   <!-- home: team -->                    a section of the home page, shown here as it is there: "team" (the
 //                                          eight people) or "contact" (the booking calendar and the message form)
@@ -60,7 +60,6 @@ const toolPanel = (key) => new RegExp(`<div class="tool" id="tool-${key}"[\\s\\S
 export const toolKeys = (page) => page.sections.filter((s) => s.kind === 'home' && HOME_TOOLS[s.name]).map((s) => HOME_TOOLS[s.name].key);
 export const hasTool = (page) => toolKeys(page).length > 0;
 const FAQ = /^(?:faq|questions)\b/i;
-const COUNTRIES = { US: 'United States' };
 const BOOKING = '/#Contact';     // the booking calendar on the home page
 
 // publicDir: the folder the site's pictures are in, to check the screenshots a page shows.
@@ -172,7 +171,6 @@ ${html.trim()}
   },
 
   details(s) {
-    const a = COMPANY.address;
     const profiles = [
       COMPANY.linkedin ? `<a href="${esc(COMPANY.linkedin)}" target="_blank" rel="noopener">${esc(SITE_NAME)}<span class="visually-hidden"> on LinkedIn (opens in a new tab)</span></a>` : '',
       FOUNDER.linkedin ? `<a href="${esc(FOUNDER.linkedin)}" target="_blank" rel="noopener">${esc(FOUNDER.name)}<span class="visually-hidden"> on LinkedIn (opens in a new tab)</span></a>` : '',
@@ -180,7 +178,7 @@ ${html.trim()}
     return `
     <section class="industry-block company-cards">
       <div class="industry-block__inner">${title(s)}
-        <ul class="industry-build__grid company-details">${card('Address', `<address class="industry-card__text">${esc(a.street)}<br>${esc(a.city)}, ${esc(a.region)} ${esc(a.postalCode)}<br>${esc(COUNTRIES[a.country] || a.country)}</address>`, 'pin')}${profiles.length ? card('LinkedIn', `<p class="industry-card__text">${profiles.join('<br>')}</p>`, 'linkedin') : ''}
+        <ul class="industry-build__grid company-details">${profiles.length ? card('LinkedIn', `<p class="industry-card__text">${profiles.join('<br>')}</p>`, 'linkedin') : ''}
         </ul>
       </div>
     </section>`;

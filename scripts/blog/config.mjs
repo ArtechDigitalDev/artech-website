@@ -32,15 +32,14 @@ export const FOUNDER = {
 };
 
 // The company, as the home page describes it to search engines and AI assistants (Organization data).
-// The address is the one in the site footer (_tools/build.py): change both places together. There is no
-// email address here on purpose: none is shown anywhere on the site (on request, 22 Dec 2026).
+// There is no postal address and no email address here on purpose: neither is shown anywhere on the site
+// (on request: the email addresses on 22 Dec 2026, the postal address on 23 Dec 2026).
 export const COMPANY = {
   // The year the company was founded (Artur, 9 Dec 2026). The About page says it in its text as well.
   founded: '2023',
   // The full logo (mark and name) on navy, 640 x 240. Google asks for at least 112 x 112 px. It is drawn by
   // "Logo sources/make_schema_logo.py" from the header logo; the site icons stay as they are.
   logo: { src: '/assets/img/artech-digital-logo.png', width: 640, height: 240 },
-  address: { street: '2900 W Anderson Lane, Ste C 200 PMB 1063', city: 'Austin', region: 'TX', postalCode: '78757', country: 'US' },
   // The company's LinkedIn page (supplied 8 Dec 2026). If this is ever empty the company data lists only the
   // profiles below. Do not put Artur's own profile here, that is FOUNDER.linkedin.
   linkedin: 'https://www.linkedin.com/company/artech-digital-ai',

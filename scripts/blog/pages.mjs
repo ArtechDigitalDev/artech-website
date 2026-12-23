@@ -43,14 +43,6 @@ export const founderData = () => ({
 export const companyData = () => ({
   ...organizationRef(),
   description: HOME_PAGE.description,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: COMPANY.address.street,
-    addressLocality: COMPANY.address.city,
-    addressRegion: COMPANY.address.region,
-    postalCode: COMPANY.address.postalCode,
-    addressCountry: COMPANY.address.country,
-  },
   ...(COMPANY.founded ? { foundingDate: COMPANY.founded } : {}),
   founder: founderData(),
   sameAs: [...(COMPANY.linkedin ? [COMPANY.linkedin] : []), ...COMPANY.profiles],
