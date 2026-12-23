@@ -2,11 +2,18 @@
 // dark background, Roboto, the Artech Digital logo. Renders HTML with Playwright, then _tools/blog_images.py
 // converts the PNGs to WebP.
 // Run from the replica folder:  node _tools/blog_images.mjs <path to playwright-core>  &&  python _tools/blog_images.py
+// (the path can also be given as PLAYWRIGHT_CORE). A picture that already exists in _tools/blog-images-png is kept;
+// add --all to draw every one again. Uses Playwright's own browser where it is installed, otherwise the Chrome or
+// Edge that is already on the computer.
 import { pathToFileURL } from 'node:url';
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
-const pw = await import(pathToFileURL(path.join(process.argv[2], 'index.mjs')).href);
+const args = process.argv.slice(2);
+const all = args.includes('--all');
+const core = args.find((a) => !a.startsWith('--')) || process.env.PLAYWRIGHT_CORE;
+if (!core) { console.error('Give the path to playwright-core as the first argument, or set PLAYWRIGHT_CORE.'); process.exit(1); }
+const pw = await import(pathToFileURL(path.join(core, 'index.mjs')).href);
 const root = process.cwd();
 const out = path.join(root, '_tools', 'blog-images-png');
 mkdirSync(out, { recursive: true });
@@ -20,6 +27,9 @@ const COVERS = [
   ['before-you-spend-a-dollar-on-development', 'Before you spend a dollar on development, answer these 5 questions.'],
   ['ai-made-demos-cheap-not-production', 'AI made demos cheap. It did not make production cheap.'],
   ['i-talked-to-20-founders-in-6-months', 'I talked to 20 founders in 6 months.'],
+  ['your-app-idea-is-worth-0-until-2-people-pay', 'Your app idea is worth $0 until 2 people pay for it.'],
+  ['launch-is-not-the-finish-line', 'Launch is not the finish line.'],
+  ['i-wasted-5-months-on-a-startup', 'I wasted 5 months on a startup that never took off.'],
 ];
 
 const base = `
@@ -83,9 +93,16 @@ async function show(page, html) {
   const ok = await page.evaluate(() => [...document.images].every((i) => i.naturalWidth > 0) && document.fonts.check('700 40px Roboto'));
   if (!ok) throw new Error('logo or Roboto did not load');
 }
-const browser = await pw.chromium.launch();
+async function launch() {
+  for (const options of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) {
+    try { return await pw.chromium.launch(options); } catch { /* not installed: try the next browser */ }
+  }
+  throw new Error('No browser to draw with: install Chrome or Edge, or run  npx playwright install chromium');
+}
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [slug, title] of COVERS) {
+  if (!all && existsSync(path.join(out, `${slug}-cover.png`))) continue;
   await show(page, coverHtml(title));
   // largest title size (72 px down) that keeps the three rows inside the card
   await page.evaluate(() => {
@@ -95,9 +112,11 @@ for (const [slug, title] of COVERS) {
   await page.screenshot({ path: path.join(out, `${slug}-cover.png`) });
   console.log('cover', slug);
 }
-await page.setViewportSize({ width: 1200, height: 400 });
-await show(page, diagramHtml);
-await page.locator('.wrap').screenshot({ path: path.join(out, 'five-steps-from-idea-to-mvp.png') });
-console.log('diagram done');
+if (all || !existsSync(path.join(out, 'five-steps-from-idea-to-mvp.png'))) {
+  await page.setViewportSize({ width: 1200, height: 400 });
+  await show(page, diagramHtml);
+  await page.locator('.wrap').screenshot({ path: path.join(out, 'five-steps-from-idea-to-mvp.png') });
+  console.log('diagram done');
+}
 await browser.close();
-rmSync(htmlFile);
+rmSync(htmlFile, { force: true });
