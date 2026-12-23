@@ -9,7 +9,7 @@ coverAlt: 'Article cover with the title "Before you spend a dollar on developmen
 cardImage: /assets/img/blog/before-you-spend-a-dollar-on-development/before-you-spend-a-dollar-on-development-card.webp
 cardImageAlt: 'LinkedIn graphic: "Budgets are not lost in the code. They are lost before it."'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_before-you-spend-a-dollar-on-development-share-7533561615648985089-RAKC
-tags: []
+tags: [Before you build]
 draft: false
 ---
 1. Who pays for this first?

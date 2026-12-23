@@ -9,7 +9,7 @@ coverAlt: 'Article cover with the title "Your app idea is worth $0 until 2 peopl
 cardImage: /assets/img/blog/your-app-idea-is-worth-0-until-2-people-pay/your-app-idea-is-worth-0-until-2-people-pay-card.webp
 cardImageAlt: 'LinkedIn graphic: "Nice idea is not validation. A credit card is."'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_your-app-idea-is-worth-0-until-2-people-activity-7536098940782444544-wRyD
-tags: []
+tags: [Product-market fit]
 draft: false
 ---
 "This feels close to ChatGPT. Why would someone pay for it?"

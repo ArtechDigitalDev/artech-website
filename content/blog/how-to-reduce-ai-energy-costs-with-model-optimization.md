@@ -5,6 +5,7 @@ date: 2025-07-23
 excerpt: "AI, energy efficiency, model optimization, training techniques, cost reduction, sustainability"
 cover: /assets/img/blog/how-to-reduce-ai-energy-costs-with-model-optimization/how-to-reduce-ai-energy-costs-with-model-optimization-cover.webp
 coverAlt: "Cover image of the article \"How to Reduce AI Energy Costs with Model Optimization\"."
+tags: [Technical]
 ---
 
 AI systems are powerful, but their energy demands are skyrocketing. Training large models like [GPT-3](https://en.wikipedia.org/wiki/GPT-3) consumes massive electricity, leading to high costs and environmental concerns. By 2028, U.S. data centers' energy use could triple, making energy efficiency a top priority for businesses. Here's how you can cut costs and energy use without sacrificing AI performance:

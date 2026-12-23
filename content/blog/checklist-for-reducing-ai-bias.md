@@ -5,6 +5,7 @@ date: 2025-03-07
 excerpt: "AI bias, fairness in AI, data transparency, ethical AI, bias reduction strategies"
 cover: /assets/img/blog/checklist-for-reducing-ai-bias/checklist-for-reducing-ai-bias-cover.webp
 coverAlt: "Cover image of the article \"Checklist for Reducing AI Bias\"."
+tags: [Technical]
 ---
 
 Reducing AI bias is crucial for creating fair and reliable systems. AI bias can emerge from unbalanced data, flawed algorithms, or human assumptions, leading to unfair outcomes that harm businesses and society. Here's a quick overview to tackle AI bias effectively:

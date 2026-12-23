@@ -5,6 +5,7 @@ date: 2025-06-16
 excerpt: "AI, order picking, warehouse automation, robotics, predictive analytics, efficiency, cost savings, supply chain"
 cover: /assets/img/blog/ai-in-order-picking-case-studies/ai-in-order-picking-case-studies-cover.webp
 coverAlt: "Cover image of the article \"AI in Order Picking: Case Studies\"."
+tags: [Technical]
 ---
 
 **AI is transforming warehouse operations, cutting costs, and boosting efficiency.** Here's what you need to know:

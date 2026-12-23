@@ -5,6 +5,7 @@ date: 2025-04-22
 excerpt: "prefix tuning, soft prompting, language models, parameter-efficient fine-tuning, AI optimization"
 cover: /assets/img/blog/prefix-tuning-vs-soft-prompting-key-differences/prefix-tuning-vs-soft-prompting-key-differences-cover.webp
 coverAlt: "Cover image of the article \"Prefix Tuning vs Soft Prompting: Key Differences\"."
+tags: [Technical]
 ---
 
 **Looking for a way to fine-tune large language models efficiently?** Prefix tuning and soft prompting are two popular methods under Parameter-Efficient Fine-Tuning (PEFT). Here's what you need to know:

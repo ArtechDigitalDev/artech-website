@@ -5,6 +5,7 @@ date: 2025-08-11
 excerpt: "GPUs, TPUs, energy efficiency, AI workloads, performance, operational costs, environmental impact"
 cover: /assets/img/blog/energy-efficient-gpu-vs-tpu-allocation/energy-efficient-gpu-vs-tpu-allocation-cover.webp
 coverAlt: "Cover image of the article \"Energy-Efficient GPU vs. TPU Allocation\"."
+tags: [Technical]
 ---
 
 When deciding between GPUs and TPUs for AI workloads, energy efficiency is a key factor. **GPUs** are versatile, handling diverse tasks like training, inference, and real-time applications. However, they consume more power, with high-end models using up to **700W–1,000W**. **TPUs**, designed specifically for machine learning, are more energy-efficient, consuming **175–250W** per chip, and excel in large-scale training and inference tasks.

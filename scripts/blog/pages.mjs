@@ -137,10 +137,11 @@ export function postCard(post, { level = 2, idPrefix = '', eager = false, featur
   const media = picture
     ? `<img class="post-card__image" src="${esc(picture.src)}" width="${picture.width}" height="${picture.height}" alt="${esc(picture.alt)}"${eager ? (featured ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">`
     : '<span class="post-card__placeholder"></span>';
+  const tag = post.tags.length ? `<span class="card__tag post-card__tag">${esc(post.tags[0])}</span>` : '';   // the first tag is the card's label
   return `<a class="post-card${featured ? ' post-card--featured' : ''}" href="${postPath(post)}" aria-labelledby="${titleId}">
                 <div class="post-card__media">${media}</div>
                 <div class="post-card__body">
-                  <p class="post-card__meta"><time class="post-card__date" datetime="${post.date}">${formatDate(post.date)}</time><span class="post-card__time">${post.minutes} min read</span></p>
+                  <p class="post-card__meta">${tag}<time class="post-card__date" datetime="${post.date}">${formatDate(post.date)}</time><span class="post-card__time">${post.minutes} min read</span></p>
                   <h${level} class="post-card__title" id="${titleId}">${esc(post.title)}</h${level}>
                   <p class="post-card__excerpt">${esc(post.excerpt)}</p>
                   <span class="post-card__more"><span class="post-card__more-label">Read more</span><span class="post-card__more-icon"><img class="card__chevron" src="/assets/img/icons/chevron-right.svg" width="24" height="24" alt=""></span></span>

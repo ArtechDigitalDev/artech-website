@@ -5,6 +5,7 @@ date: 2025-08-11
 excerpt: "latency, RAG systems, monitoring, performance, retrieval, generation, optimization"
 cover: /assets/img/blog/monitoring-latency-in-rag-systems/monitoring-latency-in-rag-systems-cover.webp
 coverAlt: "Cover image of the article \"Monitoring Latency in RAG Systems\"."
+tags: [Technical]
 ---
 
 **Slow RAG systems frustrate users and waste resources.** Monitoring latency is your first step to solving this. Latency in Retrieval-Augmented Generation (RAG) systems comes from three key areas: retrieval, generation, and network overhead. Each adds delays that can ruin user experiences and increase costs.

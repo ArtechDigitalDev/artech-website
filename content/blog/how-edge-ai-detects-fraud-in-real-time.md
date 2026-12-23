@@ -5,6 +5,7 @@ date: 2025-07-23
 excerpt: "Edge AI, fraud detection, real-time security, biometric authentication, financial technology"
 cover: /assets/img/blog/how-edge-ai-detects-fraud-in-real-time/how-edge-ai-detects-fraud-in-real-time-cover.webp
 coverAlt: "Cover image of the article \"How Edge AI Detects Fraud in Real Time\"."
+tags: [Technical]
 ---
 
 Fraud costs businesses billions annually, with global losses reaching $485.6 billion. Traditional methods can't keep up with modern threats, but **Edge AI** is changing the game. By processing data locally - on ATMs, point-of-sale (POS) terminals, and mobile apps - Edge AI detects fraud in milliseconds, offering faster responses and improved security.

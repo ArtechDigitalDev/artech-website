@@ -5,6 +5,7 @@ date: 2026-01-05
 excerpt: "AI revenue growth, AI case studies, sales forecasting, personalization, agentic AI, operational efficiency, AI scaling, AI governance"
 cover: /assets/img/blog/ai-revenue-growth-lessons-case-studies/ai-revenue-growth-lessons-case-studies-cover.webp
 coverAlt: "Cover image of the article \"AI Revenue Growth: Lessons from Case Studies\"."
+tags: [Technical]
 ---
 
 Artificial Intelligence (AI) has become a major driver of business revenue, with companies reporting measurable impacts across industries. By late 2025, 88% of organizations were using AI regularly, with top performers focusing on revenue growth rather than cost-cutting. Key takeaways from recent case studies include:

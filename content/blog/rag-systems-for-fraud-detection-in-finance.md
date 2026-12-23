@@ -5,6 +5,7 @@ date: 2025-11-05
 excerpt: "fraud detection, RAG systems, financial technology, AI, real-time data, compliance, machine learning, explainability"
 cover: /assets/img/blog/rag-systems-for-fraud-detection-in-finance/rag-systems-for-fraud-detection-in-finance-cover.webp
 coverAlt: "Cover image of the article \"RAG Systems for Fraud Detection in Finance\"."
+tags: [Technical]
 ---
 
 **Financial fraud costs U.S. institutions over $40 billion annually, with criminals deploying increasingly complex tactics.** Traditional systems often fail to keep up, leaving gaps in fraud prevention. Retrieval-Augmented Generation (RAG) systems offer a modern solution by combining AI-driven data retrieval with real-time decision-making. Here's why RAG systems are gaining traction in fraud detection:

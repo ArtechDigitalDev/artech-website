@@ -9,7 +9,7 @@ coverAlt: 'Article cover with the title "I wasted 5 months on a startup that nev
 cardImage: /assets/img/blog/i-wasted-5-months-on-a-startup/i-wasted-5-months-on-a-startup-card.webp
 cardImageAlt: 'LinkedIn graphic: "5 months. Zero sales. What my failed startup taught me about yours."'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_startups-founders-productvalidation-activity-7541191098417999872-NXOj
-tags: []
+tags: [Idea stage]
 draft: false
 ---
 Now founders pay me to stop them doing the same.

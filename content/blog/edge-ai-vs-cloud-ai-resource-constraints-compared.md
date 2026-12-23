@@ -5,6 +5,7 @@ date: 2025-04-22
 excerpt: "Edge AI, Cloud AI, resource constraints, real-time processing, data privacy, scalability, machine learning, IoT"
 cover: /assets/img/blog/edge-ai-vs-cloud-ai-resource-constraints-compared/edge-ai-vs-cloud-ai-resource-constraints-compared-cover.webp
 coverAlt: "Cover image of the article \"Edge AI vs Cloud AI: Resource Constraints Compared\"."
+tags: [Technical]
 ---
 
 **What’s the difference between Edge AI and Cloud AI?**

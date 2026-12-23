@@ -5,6 +5,7 @@ date: 2025-09-17
 excerpt: "chatbot ROI, customer engagement metrics, conversation volume, response time, customer satisfaction, conversion rates, cost per interaction"
 cover: /assets/img/blog/customer-engagement-metrics-for-chatbot-roi/customer-engagement-metrics-for-chatbot-roi-cover.webp
 coverAlt: "Cover image of the article \"Customer Engagement Metrics for Chatbot ROI\"."
+tags: [Technical]
 ---
 
 Understanding how your chatbot performs goes beyond basic usage stats. To measure ROI effectively, focus on **customer engagement metrics** like conversation volume, response times, and resolution rates. These metrics show how chatbots impact customer satisfaction, reduce costs, and boost revenue.

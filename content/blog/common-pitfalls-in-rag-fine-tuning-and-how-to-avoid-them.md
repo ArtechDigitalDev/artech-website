@@ -5,6 +5,7 @@ date: 2025-06-16
 excerpt: "RAG, fine-tuning, overfitting, data preparation, hyperparameter tuning, evaluation metrics"
 cover: /assets/img/blog/common-pitfalls-in-rag-fine-tuning-and-how-to-avoid-them/common-pitfalls-in-rag-fine-tuning-and-how-to-avoid-them-cover.webp
 coverAlt: "Cover image of the article \"Common Pitfalls in RAG Fine-Tuning and How to Avoid Them\"."
+tags: [Technical]
 ---
 
 **Stuck with RAG fine-tuning challenges? Here’s what you need to know:**

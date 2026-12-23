@@ -9,7 +9,7 @@ coverAlt: 'Article cover with the title "I talked to 20 founders in 6 months." a
 cardImage: /assets/img/blog/i-talked-to-20-founders-in-6-months/i-talked-to-20-founders-in-6-months-card.webp
 cardImageAlt: 'LinkedIn graphic: "20 founders. 6 months. Most were not ready to build."'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_i-talked-to-20-founders-in-6-months-most-share-7534286839550111744-5EyP
-tags: []
+tags: [Idea stage]
 draft: false
 ---
 Most were not ready to build.

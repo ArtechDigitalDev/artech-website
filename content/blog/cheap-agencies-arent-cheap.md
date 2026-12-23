@@ -9,7 +9,7 @@ coverAlt: 'Article cover with the title "Cheap agencies aren''t cheap. You just 
 cardImage: /assets/img/blog/cheap-agencies-arent-cheap/cheap-agencies-arent-cheap-card.webp
 cardImageAlt: 'LinkedIn graphic: "Cheap agencies aren''t cheap. You just pay later. With interest."'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_cheap-agencies-arent-cheap-you-just-pay-activity-7472679848306622465-csje
-tags: []
+tags: [Before you build]
 draft: false
 ---
 The most expensive shortcut in software? Skipping discovery.

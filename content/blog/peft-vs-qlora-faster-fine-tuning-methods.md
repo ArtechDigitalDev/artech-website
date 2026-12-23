@@ -5,6 +5,7 @@ date: 2025-09-17
 excerpt: "PEFT, QLoRA, fine-tuning, large language models, machine learning, AI, quantization, efficiency, model training"
 cover: /assets/img/blog/peft-vs-qlora-faster-fine-tuning-methods/peft-vs-qlora-faster-fine-tuning-methods-cover.webp
 coverAlt: "Cover image of the article \"PEFT vs. QLoRA: Faster Fine-Tuning Methods\"."
+tags: [Technical]
 ---
 
 Fine-tuning large language models is expensive and time-consuming. But [**Parameter-Efficient Fine-Tuning (PEFT)**](/blog/peft-vs-full-fine-tuning-key-limitations-compared) and **Quantized Low-Rank Adaptation (QLoRA)** are changing that. These methods make fine-tuning faster, less resource-intensive, and more accessible to businesses with limited budgets or hardware.

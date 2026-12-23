@@ -5,6 +5,7 @@ date: 2025-05-22
 excerpt: "fairness metrics, machine learning, bias reduction, AI ethics, equitable systems"
 cover: /assets/img/blog/top-7-fairness-metrics-in-machine-learning/top-7-fairness-metrics-in-machine-learning-cover.webp
 coverAlt: "Cover image of the article \"Top 7 Fairness Metrics in Machine Learning\"."
+tags: [Technical]
 ---
 
 **Machine learning models impact critical decisions, so ensuring they treat everyone fairly is essential.** Fairness metrics help identify and reduce bias, making AI systems more equitable. Here's a summary of seven key fairness metrics:

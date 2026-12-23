@@ -5,6 +5,7 @@ date: 2025-03-07
 excerpt: "predictive analytics, workflow automation, machine learning, operational efficiency, data-driven decisions"
 cover: /assets/img/blog/how-predictive-analytics-automates-workflows/how-predictive-analytics-automates-workflows-cover.webp
 coverAlt: "Cover image of the article \"How Predictive Analytics Automates Workflows\"."
+tags: [Technical]
 ---
 
 Predictive analytics is transforming how businesses operate by using historical data and machine learning to anticipate problems instead of reacting to them. Here's what you need to know:

@@ -5,6 +5,7 @@ date: 2025-11-05
 excerpt: "AI credit scoring, fintech, loan approvals, alternative data, regulatory compliance, machine learning"
 cover: /assets/img/blog/ai-credit-scoring-in-fintech-success-stories/ai-credit-scoring-in-fintech-success-stories-cover.webp
 coverAlt: "Cover image of the article \"AI Credit Scoring in Fintech: Success Stories\"."
+tags: [Technical]
 ---
 
 AI is transforming credit scoring in the U.S., making it faster and more accurate. Fintech companies are using AI to evaluate creditworthiness by analyzing both traditional and alternative data, such as utility payments and [digital behavior](/blog/ai-in-mobile-banking-real-time-recommendations). This shift allows lenders to approve loans more efficiently, expand access to underserved populations, and reduce default rates. Key players like [Upstart](https://www.upstart.com/) and [Zest AI](https://www.zest.ai/) are leading the way, leveraging machine learning to improve loan decisions while meeting regulatory requirements.

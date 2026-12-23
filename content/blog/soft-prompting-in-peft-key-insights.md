@@ -5,6 +5,7 @@ date: 2025-08-11
 excerpt: "soft prompting, PEFT, AI training, parameter-efficient fine-tuning, model efficiency, business applications, cost reduction"
 cover: /assets/img/blog/soft-prompting-in-peft-key-insights/soft-prompting-in-peft-key-insights-cover.webp
 coverAlt: "Cover image of the article \"Soft Prompting in PEFT: Key Insights\"."
+tags: [Technical]
 ---
 
 Soft prompting is a method in Parameter-Efficient Fine-Tuning (PEFT) that makes training large language models faster and less resource-intensive. Instead of updating billions of parameters, it adjusts only a small fraction, significantly reducing computational costs. Here's what you need to know:

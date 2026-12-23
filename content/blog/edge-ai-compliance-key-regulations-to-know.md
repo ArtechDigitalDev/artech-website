@@ -5,6 +5,7 @@ date: 2025-06-16
 excerpt: "Edge AI, compliance, regulations, federal laws, privacy, cybersecurity, healthcare, financial services, transparency"
 cover: /assets/img/blog/edge-ai-compliance-key-regulations-to-know/edge-ai-compliance-key-regulations-to-know-cover.webp
 coverAlt: "Cover image of the article \"Edge AI Compliance: Key Regulations To Know\"."
+tags: [Technical]
 ---
 
 Edge AI technology is transforming industries, but it comes with complex compliance challenges. Here’s what you need to know:

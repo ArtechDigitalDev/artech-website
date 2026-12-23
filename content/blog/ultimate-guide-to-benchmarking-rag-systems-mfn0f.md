@@ -5,6 +5,7 @@ date: 2025-07-23
 excerpt: "RAG systems, benchmarking, AI performance, retrieval accuracy, generation quality, datasets, metrics"
 cover: /assets/img/blog/ultimate-guide-to-benchmarking-rag-systems-mfn0f/ultimate-guide-to-benchmarking-rag-systems-mfn0f-cover.webp
 coverAlt: "Cover image of the article \"Ultimate Guide to Benchmarking RAG Systems\"."
+tags: [Technical]
 ---
 
 **Retrieval-Augmented Generation (RAG) systems** combine large language models with real-time access to external knowledge, making them crucial for generating accurate, dynamic, and contextually relevant responses. Benchmarking these systems ensures they perform efficiently, reducing errors like hallucinations and improving user trust.

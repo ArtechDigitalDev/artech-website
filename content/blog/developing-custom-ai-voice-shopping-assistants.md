@@ -5,6 +5,7 @@ date: 2025-05-22
 excerpt: "AI voice assistants, e-commerce, voice shopping, NLP, secure payments"
 cover: /assets/img/blog/developing-custom-ai-voice-shopping-assistants/developing-custom-ai-voice-shopping-assistants-cover.webp
 coverAlt: "Cover image of the article \"Developing Custom AI Voice Shopping Assistants\"."
+tags: [Technical]
 ---
 
 AI voice shopping assistants let users shop with voice commands, making it easier to find, compare, and buy products. Here's what you need to know:

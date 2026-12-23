@@ -5,6 +5,7 @@ date: 2025-08-11
 excerpt: "model drift, AI systems, monitoring, retraining, data quality, incident response"
 cover: /assets/img/blog/strategies-to-prevent-model-drift-in-ai-systems/strategies-to-prevent-model-drift-in-ai-systems-cover.webp
 coverAlt: "Cover image of the article \"Strategies To Prevent Model Drift in AI Systems\"."
+tags: [Technical]
 ---
 
 Model drift, or the gradual decline in a machine learning model's performance, is a common challenge caused by changes in data or relationships over time. To tackle this issue, you need to focus on:

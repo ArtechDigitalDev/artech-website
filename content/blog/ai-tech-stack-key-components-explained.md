@@ -5,6 +5,7 @@ date: 2025-02-04
 excerpt: "Explore the essential components of AI tech stacks, from data infrastructure to MLOps, and learn how they work together to build efficient AI systems."
 cover: /assets/img/blog/ai-tech-stack-key-components-explained/ai-tech-stack-key-components-explained-cover.webp
 coverAlt: "Cover image of the article \"AI Tech Stack: Key Components Explained\"."
+tags: [Technical]
 ---
 
 AI tech stacks are the backbone of modern AI systems, enabling businesses to process data, build models, deploy solutions, and ensure reliability. Here’s a quick breakdown of the main components and their roles:

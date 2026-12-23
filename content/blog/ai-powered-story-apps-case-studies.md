@@ -5,6 +5,7 @@ date: 2025-03-07
 excerpt: "AI storytelling, personalized stories, user engagement, content creation, narrative science, educational apps"
 cover: /assets/img/blog/ai-powered-story-apps-case-studies/ai-powered-story-apps-case-studies-cover.webp
 coverAlt: "Cover image of the article \"AI-Powered Story Apps: Case Studies\"."
+tags: [Technical]
 ---
 
 AI is transforming storytelling by making it personalized, engaging, and efficient. Businesses and consumers alike benefit from AI-driven story apps, which improve user engagement, learning outcomes, and marketing ROI. Here’s a quick look at the key insights:

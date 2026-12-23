@@ -9,7 +9,7 @@ coverAlt: 'Article cover with the title "Launch is not the finish line." and the
 cardImage: /assets/img/blog/launch-is-not-the-finish-line/launch-is-not-the-finish-line-card.webp
 cardImageAlt: 'LinkedIn graphic: "Launch day is not the finish line. It is day one."'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_launch-is-not-the-finish-line-it-is-day-activity-7536824222665342976-x7xk
-tags: []
+tags: [After launch]
 draft: false
 ---
 It is day one.

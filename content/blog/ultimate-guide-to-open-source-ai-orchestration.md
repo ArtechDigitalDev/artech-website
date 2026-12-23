@@ -5,6 +5,7 @@ date: 2025-04-21
 excerpt: "AI orchestration, open-source tools, data management, task scheduling, security measures, machine learning lifecycle, Apache Airflow, Kubernetes, MLflow"
 cover: /assets/img/blog/ultimate-guide-to-open-source-ai-orchestration/ultimate-guide-to-open-source-ai-orchestration-cover.webp
 coverAlt: "Cover image of the article \"Ultimate Guide to Open-Source AI Orchestration\"."
+tags: [Technical]
 ---
 
 **AI orchestration** simplifies complex workflows by managing models, data, and resources in real-time. Open-source tools are popular for their flexibility, cost savings, and transparency. Here's a quick look at what you'll learn:

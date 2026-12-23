@@ -5,6 +5,7 @@ date: 2025-08-11
 excerpt: "AI, hospitality, revenue growth, guest experience, operational efficiency, automation, personalization, technology"
 cover: /assets/img/blog/ai-driven-revenue-growth-hospitality-insights/ai-driven-revenue-growth-hospitality-insights-cover.webp
 coverAlt: "Cover image of the article \"AI-Driven Revenue Growth: Hospitality Insights\"."
+tags: [Technical]
 ---
 
 **AI is reshaping the hospitality industry, driving revenue growth and improving guest experiences.** Hotels, restaurants, and travel companies are leveraging AI tools to improve pricing, personalize services, and reduce costs.

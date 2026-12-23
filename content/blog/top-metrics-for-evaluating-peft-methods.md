@@ -5,6 +5,7 @@ date: 2025-05-22
 excerpt: "PEFT, fine-tuning, model accuracy, memory usage, processing speed, cross-domain performance, energy efficiency"
 cover: /assets/img/blog/top-metrics-for-evaluating-peft-methods/top-metrics-for-evaluating-peft-methods-cover.webp
 coverAlt: "Cover image of the article \"Top Metrics for Evaluating PEFT Methods\"."
+tags: [Technical]
 ---
 
 Parameter-Efficient Fine-Tuning (PEFT) methods allow you to fine-tune large language models (LLMs) without the massive computational costs of traditional fine-tuning. Instead of adjusting all parameters, PEFT focuses on updating only a small subset, making it faster, cheaper, and more resource-efficient.

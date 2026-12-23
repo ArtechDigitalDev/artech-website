@@ -7,7 +7,7 @@ excerpt: "Founders burn $40K–$100K building products nobody asked for. There's
 cover: /assets/img/blog/50k-mistake-building-the-full-product/50k-mistake-building-the-full-product-cover.webp
 coverAlt: 'Article cover with the title "$50K mistake: building the full product before anyone said I''d pay for that" and the Artech Digital logo.'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_50k-mistake-building-the-full-product-before-activity-7473404633038643200-XaO-
-tags: []
+tags: [Product-market fit]
 draft: false
 ---
 Founders burn $40K–$100K building products nobody asked for.

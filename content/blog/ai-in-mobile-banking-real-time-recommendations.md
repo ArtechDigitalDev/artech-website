@@ -5,6 +5,7 @@ date: 2025-06-16
 excerpt: "AI, mobile banking, real-time recommendations, fraud detection, personalized finance, machine learning, financial insights"
 cover: /assets/img/blog/ai-in-mobile-banking-real-time-recommendations/ai-in-mobile-banking-real-time-recommendations-cover.webp
 coverAlt: "Cover image of the article \"AI in Mobile Banking: Real-Time Recommendations\"."
+tags: [Technical]
 ---
 
 AI is transforming mobile banking by offering **real-time financial insights** tailored to individual needs. From predicting expenses to detecting fraud, these tools help users make smarter financial decisions instantly. Here's what you need to know:

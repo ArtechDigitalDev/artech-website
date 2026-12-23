@@ -5,6 +5,7 @@ date: 2025-01-11
 excerpt: "Learn how fine-tuning large language models enhances task-specific performance and reduces costs using innovative techniques and tools."
 cover: /assets/img/blog/llm-fine-tuning-guide-from-basics-to-advanced-techniques/llm-fine-tuning-guide-from-basics-to-advanced-techniques-cover.webp
 coverAlt: "Cover image of the article \"LLM Fine-Tuning Guide: From Basics to Advanced Techniques\"."
+tags: [Technical]
 ---
 
 Fine-tuning large language models (LLMs) allows you to customize pre-trained models for specific tasks without starting from scratch. This process is cost-effective, improves task accuracy, and enables faster deployment of AI solutions. Here's what you need to know:

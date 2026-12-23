@@ -5,6 +5,7 @@ date: 2025-03-07
 excerpt: "PEFT, Full Fine-Tuning, large language models, machine learning, resource efficiency"
 cover: /assets/img/blog/peft-vs-full-fine-tuning-key-limitations-compared/peft-vs-full-fine-tuning-key-limitations-compared-cover.webp
 coverAlt: "Cover image of the article \"PEFT vs Full Fine-Tuning: Key Limitations Compared\"."
+tags: [Technical]
 ---
 
 PEFT (Parameter-Efficient Fine-Tuning) and Full Fine-Tuning are two methods for training large language models (LLMs). Here's a quick breakdown of their key differences:

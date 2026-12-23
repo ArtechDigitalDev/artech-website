@@ -5,6 +5,7 @@ date: 2025-09-17
 excerpt: "cloud deployment, on-premises deployment, AI agents, scalability, data security, performance comparison"
 cover: /assets/img/blog/cloud-vs-on-premises-ai-agent-deployment/cloud-vs-on-premises-ai-agent-deployment-cover.webp
 coverAlt: "Cover image of the article \"Cloud vs. On-Premises AI Agent Deployment\"."
+tags: [Technical]
 ---
 
 AI agent deployment boils down to two main options: **cloud-based** or **on-premises**. Your choice impacts costs, scalability, security, and performance. Here’s a quick breakdown:

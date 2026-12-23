@@ -5,6 +5,7 @@ date: 2025-08-11
 excerpt: "RAG chatbots, data privacy, encryption, access control, compliance, data minimization, chatbot security, privacy frameworks"
 cover: /assets/img/blog/best-practices-for-privacy-in-rag-chatbots/best-practices-for-privacy-in-rag-chatbots-cover.webp
 coverAlt: "Cover image of the article \"Best Practices for Privacy in RAG Chatbots\"."
+tags: [Technical]
 ---
 
 RAG chatbots are powerful tools that combine language models with real-time data retrieval. But their complex architecture introduces **privacy risks** that need careful management to prevent sensitive data exposure. Key concerns include how user queries, internal documents, and retrieved data are handled. Protecting privacy in these systems requires:

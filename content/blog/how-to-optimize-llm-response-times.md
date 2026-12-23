@@ -5,6 +5,7 @@ date: 2025-03-07
 excerpt: "LLM optimization, response time, hardware upgrades, prompt engineering, caching, batch processing"
 cover: /assets/img/blog/how-to-optimize-llm-response-times/how-to-optimize-llm-response-times-cover.webp
 coverAlt: "Cover image of the article \"How To Optimize LLM Response Times\"."
+tags: [Technical]
 ---
 
 In a rush? Here’s everything you need to know about optimizing Large Language Model (LLM) response times:

@@ -5,6 +5,7 @@ date: 2025-07-23
 excerpt: "feature scaling, machine learning, standardization, normalization, outliers, data preprocessing, model training, algorithms"
 cover: /assets/img/blog/ultimate-guide-to-feature-scaling-in-ml/ultimate-guide-to-feature-scaling-in-ml-cover.webp
 coverAlt: "Cover image of the article \"Ultimate Guide to Feature Scaling in ML\"."
+tags: [Technical]
 ---
 
 Feature scaling is a key step in preparing your data for machine learning models. It ensures that numerical features are adjusted to comparable ranges, improving model accuracy, training speed, and stability. Without scaling, features with larger ranges can dominate, leading to skewed results and slower convergence for gradient-based algorithms.

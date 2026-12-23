@@ -8,7 +8,7 @@ coverAlt: 'Article cover with the title "We left AWS. Our infrastructure bill dr
 cardImage: /assets/img/blog/we-left-aws-infrastructure-bill-dropped-95/hetzner-data-center.webp
 cardImageAlt: 'A Hetzner data center building with the Hetzner logo on its front'
 linkedinUrl: https://www.linkedin.com/posts/artech-digital_we-left-aws-our-infrastructure-bill-dropped-activity-7462515233388019712-Ac1T
-tags: []
+tags: [Infrastructure costs]
 draft: false
 ---
 Last month, our entire production infrastructure cost us $34.86.

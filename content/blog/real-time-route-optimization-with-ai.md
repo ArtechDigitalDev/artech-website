@@ -5,6 +5,7 @@ date: 2025-06-16
 excerpt: "AI, route optimization, logistics, delivery efficiency, predictive analytics, fleet management, real-time data, machine learning"
 cover: /assets/img/blog/real-time-route-optimization-with-ai/real-time-route-optimization-with-ai-cover.webp
 coverAlt: "Cover image of the article \"Real-Time Route Optimization with AI\"."
+tags: [Technical]
 ---
 
 **AI is revolutionizing delivery planning by cutting costs, saving time, and improving efficiency.** It uses live data, machine learning, and predictive analytics to adjust routes instantly, ensuring deliveries are faster, cheaper, and more reliable.

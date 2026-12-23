@@ -5,6 +5,7 @@ date: 2025-11-05
 excerpt: "AI, change management, predictive analytics, employee engagement, sentiment analysis, automation"
 cover: /assets/img/blog/ai-change-management-case-studies/ai-change-management-case-studies-cover.webp
 coverAlt: "Cover image of the article \"AI in Change Management: Case Studies\"."
+tags: [Technical]
 ---
 
 **AI is transforming change management by addressing** **common challenges** **like resistance, poor communication, and misaligned priorities.** It uses tools such as predictive analytics, sentiment analysis, and real-time feedback to improve processes and outcomes. Case studies show how organizations are using AI to speed up adoption, reduce disruptions, and enhance employee engagement during transitions.

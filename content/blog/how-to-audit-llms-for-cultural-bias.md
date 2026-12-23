@@ -5,6 +5,7 @@ date: 2025-11-05
 excerpt: "LLMs, cultural bias, auditing, bias detection, prompt engineering, AI ethics"
 cover: /assets/img/blog/how-to-audit-llms-for-cultural-bias/how-to-audit-llms-for-cultural-bias-cover.webp
 coverAlt: "Cover image of the article \"How to Audit LLMs for Cultural Bias\"."
+tags: [Technical]
 ---
 
 Auditing large language models (LLMs) for bias is essential to ensure their outputs are fair and accurate across diverse user groups. Bias in LLMs often reflects stereotypes or preferences tied to training data, which tends to favor English-language and Western norms. Here's what you need to know:
