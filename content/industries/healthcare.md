@@ -1,5 +1,5 @@
 ---
-title: 'AI Software for Healthcare Companies and Clinics | Artech Digital'
+title: 'AI Software for Healthcare and Clinics | Artech Digital'
 description: 'Custom AI products for clinics and health companies: patient intake, medical chatbots, diagnostics platforms. Built for people who know medicine, not code.'
 slug: healthcare
 name: 'Healthcare'

@@ -2,7 +2,7 @@
 title: "AI in Change Management: Case Studies"
 slug: ai-change-management-case-studies
 date: 2025-11-05
-excerpt: "AI, change management, predictive analytics, employee engagement, sentiment analysis, automation"
+excerpt: "How teams use AI for change management: predicting resistance, reading employee sentiment, and keeping people engaged through a transition."
 cover: /assets/img/blog/ai-change-management-case-studies/ai-change-management-case-studies-cover.webp
 coverAlt: "Cover image of the article \"AI in Change Management: Case Studies\"."
 tags: [Technical]

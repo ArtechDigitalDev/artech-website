@@ -2,7 +2,7 @@
 title: "How to Audit LLMs for Cultural Bias"
 slug: how-to-audit-llms-for-cultural-bias
 date: 2025-11-05
-excerpt: "LLMs, cultural bias, auditing, bias detection, prompt engineering, AI ethics"
+excerpt: "How to audit a large language model for cultural bias, including the tests, prompts, and review steps that surface skewed answers."
 cover: /assets/img/blog/how-to-audit-llms-for-cultural-bias/how-to-audit-llms-for-cultural-bias-cover.webp
 coverAlt: "Cover image of the article \"How to Audit LLMs for Cultural Bias\"."
 tags: [Technical]

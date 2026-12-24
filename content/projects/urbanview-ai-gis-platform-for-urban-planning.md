@@ -30,6 +30,8 @@ Behind the map is an admin tool. Staff upload planning PDFs, AI extracts the par
 
 The proof of concept covers the full path from a planning PDF to a reviewed, published plot on the map. Every number on the map can be traced to its source page. Nothing goes live without expert review. The same upload, review and publish steps can be reused to add new plans and new cities.
 
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
+
 ## Stack
 
 - **Frontend:** Next.js, TypeScript, Tailwind, shadcn/ui, Mapbox GL JS, PMTiles, PDF.js

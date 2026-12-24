@@ -28,6 +28,8 @@ We started with a pilot on match video to prove the main risk first: computer vi
 
 The app is live. The pilot computer vision model is trained on a set of match scenarios. The client is buying better cameras for next season to reach full accuracy. The pilot showed that the core review flow works before any spend on live-streaming infrastructure.
 
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
+
 ## Stack
 
 - **Frontend:** React

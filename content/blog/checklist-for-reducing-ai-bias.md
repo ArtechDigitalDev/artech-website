@@ -2,7 +2,7 @@
 title: "Checklist for Reducing AI Bias"
 slug: checklist-for-reducing-ai-bias
 date: 2025-03-07
-excerpt: "AI bias, fairness in AI, data transparency, ethical AI, bias reduction strategies"
+excerpt: "A practical checklist for reducing AI bias, from training data and evaluation to the checks a team should run before a model ships."
 cover: /assets/img/blog/checklist-for-reducing-ai-bias/checklist-for-reducing-ai-bias-cover.webp
 coverAlt: "Cover image of the article \"Checklist for Reducing AI Bias\"."
 tags: [Technical]

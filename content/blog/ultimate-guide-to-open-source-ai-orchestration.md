@@ -2,7 +2,7 @@
 title: "Ultimate Guide to Open-Source AI Orchestration"
 slug: ultimate-guide-to-open-source-ai-orchestration
 date: 2025-04-21
-excerpt: "AI orchestration, open-source tools, data management, task scheduling, security measures, machine learning lifecycle, Apache Airflow, Kubernetes, MLflow"
+excerpt: "Open-source AI orchestration tools for data, scheduling, and the model lifecycle, including Airflow, Kubernetes, and MLflow."
 cover: /assets/img/blog/ultimate-guide-to-open-source-ai-orchestration/ultimate-guide-to-open-source-ai-orchestration-cover.webp
 coverAlt: "Cover image of the article \"Ultimate Guide to Open-Source AI Orchestration\"."
 tags: [Technical]

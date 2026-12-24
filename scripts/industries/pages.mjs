@@ -2,7 +2,7 @@
 // content/services/), the "Industries" item in the top menu and the search engine data on each page.
 // Layout, header, footer and search tags are shared with the blog (../blog/pages.mjs).
 import { SITE_NAME, SITE_URL } from '../blog/config.mjs';
-import { jsonLd, layout, ORGANIZATION_ID, organizationRef, seoHead } from '../blog/pages.mjs';
+import { breadcrumbList, layout, ldScript, ORGANIZATION_ID, organizationRef, seoHead } from '../blog/pages.mjs';
 import { escapeHtml as esc } from '../blog/posts.mjs';
 import { cardIcon } from './icons.mjs';
 import { MENU_LABEL, countTodos, inline, plain, splitLead } from './industries.mjs';
@@ -13,6 +13,7 @@ const CONTACT = '/#Contact';
 // public: [slug, the words of the link].
 const GUIDES = [
   ['ai-mvp-development', 'how we build AI products with industry experts'],
+  ['ai-mvp-development-cost', 'what decides the cost of an AI MVP'],
   ['are-you-ready-to-build', 'the five checks before you build'],
 ];
 // True once the site is served from the company's own domain. Until then it is the preview site, where the
@@ -243,8 +244,11 @@ export function industryPage(page, pages, chrome) {
     url,
     image: share ? { src: share.src, width: share.width, height: share.height, alt: share.alt } : null,
     extra: [
-      `<script type="application/ld+json">${jsonLd(service)}</script>`,
-      answered.length ? `<script type="application/ld+json">${jsonLd(faq)}</script>` : '',
+      ldScript(service),
+      answered.length ? ldScript(faq) : '',
+      ldScript(breadcrumbList(page.listed
+        ? [{ name: 'Home', path: '/' }, { name: page.name, path: industryPath(page) }]
+        : [{ name: 'Home', path: '/' }, { name, path: industryPath(page) }])),
       isPublic ? '' : '<meta name="robots" content="noindex, nofollow">',
     ].filter(Boolean).join('\n  '),
   });
@@ -261,8 +265,11 @@ export function industryPage(page, pages, chrome) {
     ? GUIDES.map(([slug, words]) => [bySlug.get(slug), words]).filter(([p]) => p && !p.listed && p.status === 'published')
       .map(([p, words]) => `<a href="${industryPath(p)}">${esc(words)}</a>`)
     : [];
+  const guideText = guideLinks.length < 2
+    ? guideLinks.join('')
+    : `${guideLinks.slice(0, -1).join(', ')} and ${guideLinks[guideLinks.length - 1]}`;
   const guides = guideLinks.length ? `
-        <p class="industry-note">Building your first product? See ${guideLinks.join(' and ')}.</p>` : '';
+        <p class="industry-note">Building your first product? See ${guideText}.</p>` : '';
   const main = `  <main id="main" class="industry">
     <div class="blog-page__backdrop" aria-hidden="true">
       <span class="glow glow--hero-2"></span>
@@ -287,7 +294,7 @@ ${page.blocks.map((b) => render[b.type](b, page, { guides })).join('\n')}${relat
       </nav>
     </section>` : ''}
   </main>`;
-  return layout({ head, chrome, main });
+  return layout({ head, chrome, main, current: page.slug === 'ai-mvp-development' ? 'ai-mvp' : undefined });
 }
 
 /* ---- top menu: "Industries" with the pages under it ------------------------------------------------ */

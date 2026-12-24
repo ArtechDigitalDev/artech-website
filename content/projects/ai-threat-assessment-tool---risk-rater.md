@@ -39,6 +39,8 @@ A few of the features we built included:
 
 3 weeks for MVP delivery (with optional 4th and 5th week for testing and refinement)
 
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
+
 ## Stack
 
 - OpenAI API

@@ -29,6 +29,8 @@ MVP delivers a fully functional web application enabling therapy plan creation, 
 
 This project took about 2 months to complete.
 
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
+
 ## Stack
 
 - Conversational Chat UI

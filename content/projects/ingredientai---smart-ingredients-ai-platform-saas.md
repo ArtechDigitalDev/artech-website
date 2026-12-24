@@ -32,6 +32,8 @@ Platform targets query responses within seconds, high uptime during business hou
 
 This project took about 2 months to deploy.
 
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
+
 ## Stack
 
 - React

@@ -36,6 +36,8 @@ The MVP is designed to achieve ≥80% Day-30 active users, ≥70% weekly lesson 
 
 This build took about 3 months to complete from start to finish.
 
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
+
 ## Stack
 
 - Python

@@ -2,7 +2,7 @@
 title: "Ultimate Guide to Feature Scaling in ML"
 slug: ultimate-guide-to-feature-scaling-in-ml
 date: 2025-07-23
-excerpt: "feature scaling, machine learning, standardization, normalization, outliers, data preprocessing, model training, algorithms"
+excerpt: "Feature scaling in machine learning: when to standardize or normalize, how outliers interfere, and why unscaled inputs slow training."
 cover: /assets/img/blog/ultimate-guide-to-feature-scaling-in-ml/ultimate-guide-to-feature-scaling-in-ml-cover.webp
 coverAlt: "Cover image of the article \"Ultimate Guide to Feature Scaling in ML\"."
 tags: [Technical]

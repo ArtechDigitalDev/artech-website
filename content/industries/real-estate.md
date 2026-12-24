@@ -1,5 +1,5 @@
 ---
-title: 'AI Software for Real Estate Development and Planning | Artech Digital'
+title: 'AI Software for Real Estate and Planning | Artech Digital'
 description: 'Custom AI and map software for real estate developers and planners. Turn zoning PDFs into answers on a map: what can be built on a plot, and is it worth it.'
 slug: real-estate
 name: 'Real estate and urban planning'

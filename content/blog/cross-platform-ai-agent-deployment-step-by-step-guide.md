@@ -2,7 +2,7 @@
 title: "Cross-Platform AI Agent Deployment: Step-by-Step Guide"
 slug: cross-platform-ai-agent-deployment-step-by-step-guide
 date: 2025-11-05
-excerpt: "cross-platform, AI agents, deployment, efficiency, compliance, cloud solutions, modular design, monitoring"
+excerpt: "A step-by-step guide to deploying AI agents across web, mobile, and cloud, covering design, compliance, and monitoring."
 cover: /assets/img/blog/cross-platform-ai-agent-deployment-step-by-step-guide/cross-platform-ai-agent-deployment-step-by-step-guide-cover.webp
 coverAlt: "Cover image of the article \"Cross-Platform AI Agent Deployment: Step-by-Step Guide\"."
 tags: [Technical]

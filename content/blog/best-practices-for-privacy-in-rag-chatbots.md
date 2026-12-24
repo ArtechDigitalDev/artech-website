@@ -2,7 +2,7 @@
 title: "Best Practices for Privacy in RAG Chatbots"
 slug: best-practices-for-privacy-in-rag-chatbots
 date: 2025-08-11
-excerpt: "RAG chatbots, data privacy, encryption, access control, compliance, data minimization, chatbot security, privacy frameworks"
+excerpt: "Privacy practices for RAG chatbots: minimize data, encrypt stores, control access, and keep retrieved documents from leaking into answers."
 cover: /assets/img/blog/best-practices-for-privacy-in-rag-chatbots/best-practices-for-privacy-in-rag-chatbots-cover.webp
 coverAlt: "Cover image of the article \"Best Practices for Privacy in RAG Chatbots\"."
 tags: [Technical]

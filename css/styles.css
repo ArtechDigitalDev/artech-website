@@ -1014,7 +1014,7 @@ html.has-clip-viewer { overflow: hidden; scrollbar-gutter: stable; }
 .site-footer__top { display: flex; justify-content: flex-end; align-items: flex-end; max-width: 80rem; margin: 0 auto; padding-top: 5.3125rem; }
 
 .site-footer__bar { padding: var(--space-4) var(--gutter); background-color: var(--color-footer-bar); }
-.site-footer__legal { display: flex; justify-content: flex-start; align-items: center; gap: var(--space-6); max-width: var(--container); margin: 0 auto; }
+.site-footer__legal { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: var(--space-6); max-width: var(--container); margin: 0 auto; }
 .site-footer__copyright { font-size: var(--text-sm); line-height: var(--leading-copy); }
 .site-footer__legal-link { color: var(--color-text); font-size: var(--text-sm); line-height: var(--leading-copy); text-decoration: underline; transition: all var(--speed); }
 .site-footer__legal-link:hover { opacity: .65; }
@@ -1380,6 +1380,8 @@ html.has-clip-viewer { overflow: hidden; scrollbar-gutter: stable; }
 /* Call to action and previous / next links at the end of a post */
 .post-cta { max-width: var(--container); margin: var(--space-section) auto 0; padding: var(--space-15) var(--space-8); border: var(--border-hairline) solid var(--color-glass-border); border-radius: var(--radius-panel); background-color: var(--color-glass); text-align: center; }
 .post-cta__title { max-width: 35rem; margin: 0 auto var(--space-8); font-size: var(--text-contact-title); font-weight: var(--weight-medium); line-height: var(--leading-tight); }
+.post-cta__more { max-width: 35rem; margin: var(--space-6) auto 0; font-size: var(--text-sm); line-height: var(--leading-copy); }
+.post-cta__more a { color: var(--color-link); text-decoration: underline; text-underline-offset: .15em; }
 .post-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); max-width: var(--container); margin: var(--space-12) auto 0; }
 .post-nav__link { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6) var(--space-8); border: var(--border-hairline) solid var(--color-glass-border); border-radius: var(--radius-card); background-color: var(--color-glass); color: var(--color-text); transition: opacity var(--speed-card); }
 .post-nav__link:hover { opacity: .75; }

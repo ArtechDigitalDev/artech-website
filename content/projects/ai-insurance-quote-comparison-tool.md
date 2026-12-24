@@ -67,7 +67,7 @@ You can watch David's video review on our page for [insurance brokers](/industri
 
 The first call was on 30 July 2026. Discovery ran through August. Development started in September, and by the end of November the firm's brokers were building client presentations in the tool.
 
-If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development).
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
 
 ## Stack
 

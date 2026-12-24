@@ -1,5 +1,5 @@
 ---
-title: 'AI Quote Comparison Software for Insurance Brokers | Artech Digital'
+title: 'AI Quote Software for Insurance Brokers | Artech Digital'
 description: 'Drop in the insurers'' quote documents and get a client-ready comparison in about 2 minutes instead of 30 to 40. Built for a working credit insurance brokerage.'
 slug: insurance-brokers
 name: 'Insurance brokers'

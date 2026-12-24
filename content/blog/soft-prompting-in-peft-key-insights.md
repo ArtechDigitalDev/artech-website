@@ -2,7 +2,7 @@
 title: "Soft Prompting in PEFT: Key Insights"
 slug: soft-prompting-in-peft-key-insights
 date: 2025-08-11
-excerpt: "soft prompting, PEFT, AI training, parameter-efficient fine-tuning, model efficiency, business applications, cost reduction"
+excerpt: "What soft prompting does in PEFT: steering a large language model with learned embeddings instead of retraining the whole network."
 cover: /assets/img/blog/soft-prompting-in-peft-key-insights/soft-prompting-in-peft-key-insights-cover.webp
 coverAlt: "Cover image of the article \"Soft Prompting in PEFT: Key Insights\"."
 tags: [Technical]

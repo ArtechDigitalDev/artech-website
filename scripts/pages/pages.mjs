@@ -22,7 +22,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { SITE_NAME, SITE_URL } from '../blog/config.mjs';
-import { backdrop, jsonLd, layout, seoHead } from '../blog/pages.mjs';
+import { backdrop, breadcrumbList, layout, ldScript, seoHead } from '../blog/pages.mjs';
 import { escapeHtml as esc, parseFrontMatter } from '../blog/posts.mjs';
 import { countTodos } from '../industries/industries.mjs';
 import { renderMarkdown } from '../projects/projects.mjs';
@@ -92,7 +92,9 @@ export const reviewNote = (page) => (page.status === 'published' ? '' : `
       </aside>`);
 
 export function textPage(page, chrome) {
-  const head = seoHead({ title: browserTitle(page), description: page.description, url: `${SITE_URL}/${page.slug}`, extra: hidden(page) });
+  const url = `${SITE_URL}/${page.slug}`;
+  const crumbs = ldScript(breadcrumbList([{ name: 'Home', path: '/' }, { name: page.title, path: `/${page.slug}` }]));
+  const head = seoHead({ title: browserTitle(page), description: page.description, url, extra: [crumbs, hidden(page)].filter(Boolean).join('\n  ') });
   const main = `  <main id="main" class="blog-page">
 ${backdrop}
     <article class="post">${reviewNote(page)}
@@ -110,7 +112,8 @@ ${page.html.trim()}
 // home: the finished home page, for the sections a company page shows; pages: every page in content/pages.
 export function companyPage(page, { home, pages }, chrome) {
   const url = `${SITE_URL}/${page.slug}`;
-  const ld = [companySchema(page, url), faqSchema(page)].filter(Boolean).map((data) => `<script type="application/ld+json">${jsonLd(data)}</script>`);
+  const ld = [companySchema(page, url), faqSchema(page), breadcrumbList([{ name: 'Home', path: '/' }, { name: page.title, path: `/${page.slug}` }])]
+    .filter(Boolean).map((data) => ldScript(data));
   const head = seoHead({
     title: browserTitle(page),
     description: page.description,
@@ -132,6 +135,21 @@ export function withFooterLinks(homeHtml, pages) {
   const anchor = '<a class="site-footer__legal-link" href="/privacy">Privacy Policy</a>';
   if (!homeHtml.includes(anchor)) throw new Error('index.html: could not find the "Privacy Policy" link in the footer to put the page links before');
   return homeHtml.replace(anchor, `${linked.map((p) => `<a class="site-footer__legal-link" href="/${p.slug}">${esc(p.footer)}</a>`).join('\n        ')}
+        ${anchor}`);
+}
+
+// The two commercial pages, once they are public: every page copies this footer from the home page.
+const SERVICE_FOOTER = [
+  ['ai-mvp-development', 'AI MVP Development'],
+  ['ai-mvp-development-cost', 'AI MVP Cost'],
+];
+export function withServiceFooterLinks(homeHtml, services) {
+  const published = new Set(services.filter((p) => p.status === 'published').map((p) => p.slug));
+  const links = SERVICE_FOOTER.filter(([slug]) => published.has(slug));
+  if (!links.length) return homeHtml;
+  const anchor = '<a class="site-footer__legal-link" href="/privacy">Privacy Policy</a>';
+  if (!homeHtml.includes(anchor)) throw new Error('index.html: could not find the "Privacy Policy" link in the footer to put the service links before');
+  return homeHtml.replace(anchor, `${links.map(([slug, label]) => `<a class="site-footer__legal-link" href="/${slug}">${esc(label)}</a>`).join('\n        ')}
         ${anchor}`);
 }
 

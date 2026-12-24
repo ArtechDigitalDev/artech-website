@@ -2,7 +2,7 @@
 title: "Prefix Tuning vs Soft Prompting: Key Differences"
 slug: prefix-tuning-vs-soft-prompting-key-differences
 date: 2025-04-22
-excerpt: "prefix tuning, soft prompting, language models, parameter-efficient fine-tuning, AI optimization"
+excerpt: "Prefix tuning versus soft prompting: how each PEFT method steers a language model, and which tasks each one suits."
 cover: /assets/img/blog/prefix-tuning-vs-soft-prompting-key-differences/prefix-tuning-vs-soft-prompting-key-differences-cover.webp
 coverAlt: "Cover image of the article \"Prefix Tuning vs Soft Prompting: Key Differences\"."
 tags: [Technical]

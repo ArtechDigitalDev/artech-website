@@ -2,7 +2,7 @@
 title: "Strategies To Prevent Model Drift in AI Systems"
 slug: strategies-to-prevent-model-drift-in-ai-systems
 date: 2025-08-11
-excerpt: "model drift, AI systems, monitoring, retraining, data quality, incident response"
+excerpt: "How to catch model drift: watch accuracy, check data quality, retrain when the world changes, and have an incident path ready."
 cover: /assets/img/blog/strategies-to-prevent-model-drift-in-ai-systems/strategies-to-prevent-model-drift-in-ai-systems-cover.webp
 coverAlt: "Cover image of the article \"Strategies To Prevent Model Drift in AI Systems\"."
 tags: [Technical]

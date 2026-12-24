@@ -2,7 +2,7 @@
 title: "Monitoring Latency in RAG Systems"
 slug: monitoring-latency-in-rag-systems
 date: 2025-08-11
-excerpt: "latency, RAG systems, monitoring, performance, retrieval, generation, optimization"
+excerpt: "How to monitor latency in a RAG system across retrieval, generation, and the network, and which metrics show users are waiting too long."
 cover: /assets/img/blog/monitoring-latency-in-rag-systems/monitoring-latency-in-rag-systems-cover.webp
 coverAlt: "Cover image of the article \"Monitoring Latency in RAG Systems\"."
 tags: [Technical]

@@ -11,6 +11,54 @@ const postPath = (post) => `/blog/${post.slug}`;
 const shortDate = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const formatDate = (iso) => shortDate.format(new Date(`${iso}T00:00:00Z`));
 export const jsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+export const ldScript = (data) => `<script type="application/ld+json">${jsonLd(data)}</script>`;
+
+// Browser titles stay unique with the brand when they fit in about 60 characters. Longer titles keep
+// the page name and drop the suffix, so search results still show the words that identify the page.
+export function browserTitle(title) {
+  const branded = `${title} | ${SITE_NAME}`;
+  return branded.length <= 60 ? branded : title;
+}
+
+const absoluteUrl = (path) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path === '/' ? '/' : path}`);
+
+// BreadcrumbList for search engines. crumbs: [{ name, path }], home first.
+export function breadcrumbList(crumbs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: crumb.name,
+      item: absoluteUrl(crumb.path),
+    })),
+  };
+}
+
+export function collectionPage({ name, description, url, items }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+    url,
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absoluteUrl(item.path),
+        name: item.name,
+      })),
+    },
+  };
+}
+
+// Next step under the booking button on posts and case studies: the two commercial pages.
+export const SERVICE_CTA_LINKS = `<p class="post-cta__more">See <a href="/ai-mvp-development">how we build AI products with industry experts</a> and <a href="/ai-mvp-development-cost">what decides the cost of an AI MVP</a>.</p>`;
 
 /* ---- who the company and its founder are, for search engines and AI assistants ---------------- */
 // Every page names the same two things by the same address ("@id"), so a reader of the data knows that the
@@ -62,9 +110,9 @@ export function takeChrome(homeHtml) {
 }
 
 export function layout({ head, chrome, main, current }) {
-  const header = current === 'blog'
-    ? chrome.header.replace('<a class="site-nav__link" href="/blog">', '<a class="site-nav__link" href="/blog" aria-current="page">')
-    : chrome.header;
+  let header = chrome.header;
+  if (current === 'blog') header = header.replace('<a class="site-nav__link" href="/blog">', '<a class="site-nav__link" href="/blog" aria-current="page">');
+  if (current === 'ai-mvp') header = header.replace('<a class="site-nav__link" href="/ai-mvp-development">', '<a class="site-nav__link" href="/ai-mvp-development" aria-current="page">');
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -176,11 +224,21 @@ export function blogIndexPage(posts, chrome) {
       </ul>${more}` : ''}`;
   }
 
+  const blogUrl = `${SITE_URL}/blog`;
   const head = seoHead({
     title: `${BLOG_PAGE.title} | ${SITE_NAME}`,
     description: BLOG_PAGE.intro,
-    url: `${SITE_URL}/blog`,
-    extra: '<noscript><style>.post-grid__item[data-more][hidden] { display: block !important; } .blog-index__more { display: none; }</style></noscript>',
+    url: blogUrl,
+    extra: [
+      ldScript(collectionPage({
+        name: BLOG_PAGE.title,
+        description: BLOG_PAGE.intro,
+        url: blogUrl,
+        items: posts.map((post) => ({ path: postPath(post), name: post.title })),
+      })),
+      ldScript(breadcrumbList([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])),
+      '<noscript><style>.post-grid__item[data-more][hidden] { display: block !important; } .blog-index__more { display: none; }</style></noscript>',
+    ].join('\n  '),
   });
   const main = `  <main id="main" class="blog-page">
 ${backdrop}
@@ -243,7 +301,7 @@ export function postPage(post, { newer, older }, chrome) {
     ...(post.tags.length ? { keywords: post.tags.join(', ') } : {}),
   };
   const head = seoHead({
-    title: `${post.title} | ${SITE_NAME}`,
+    title: browserTitle(post.title),
     description: post.excerpt,
     url,
     image,
@@ -251,7 +309,12 @@ export function postPage(post, { newer, older }, chrome) {
     published: post.date,
     extra: [
       post.updated ? `<meta property="article:modified_time" content="${post.updated}">` : '',
-      `<script type="application/ld+json">${jsonLd(article)}</script>`,
+      ldScript(article),
+      ldScript(breadcrumbList([
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blog' },
+        { name: post.title, path: postPath(post) },
+      ])),
       post.draft ? '<meta name="robots" content="noindex">' : '',
     ].filter(Boolean).join('\n  '),
   });
@@ -281,6 +344,7 @@ ${post.html.trim()}
     <section class="post-cta" aria-labelledby="post-cta-title">
       <h2 class="post-cta__title" id="post-cta-title">${esc(POST_CTA.title)}</h2>
       <a class="button" href="${esc(POST_CTA.href)}">${esc(POST_CTA.button)}</a>
+      ${SERVICE_CTA_LINKS}
     </section>${nav}
   </main>`;
   return layout({ head, chrome, main, current: 'blog' });

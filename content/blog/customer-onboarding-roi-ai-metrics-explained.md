@@ -2,7 +2,7 @@
 title: "Customer Onboarding ROI: AI Metrics Explained"
 slug: customer-onboarding-roi-ai-metrics-explained
 date: 2025-11-05
-excerpt: "Customer Onboarding, AI Metrics, ROI, Time-to-Value, Customer Satisfaction, Churn Prediction"
+excerpt: "How to measure customer onboarding ROI with AI: time-to-value, satisfaction, churn signals, and the numbers that show the work paid off."
 cover: /assets/img/blog/customer-onboarding-roi-ai-metrics-explained/customer-onboarding-roi-ai-metrics-explained-cover.webp
 coverAlt: "Cover image of the article \"Customer Onboarding ROI: AI Metrics Explained\"."
 tags: [Technical]

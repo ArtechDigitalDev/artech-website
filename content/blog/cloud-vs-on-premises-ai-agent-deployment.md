@@ -2,7 +2,7 @@
 title: "Cloud vs. On-Premises AI Agent Deployment"
 slug: cloud-vs-on-premises-ai-agent-deployment
 date: 2025-09-17
-excerpt: "cloud deployment, on-premises deployment, AI agents, scalability, data security, performance comparison"
+excerpt: "Cloud versus on-premises deployment for AI agents: cost, scaling, security, and performance, and when each option fits."
 cover: /assets/img/blog/cloud-vs-on-premises-ai-agent-deployment/cloud-vs-on-premises-ai-agent-deployment-cover.webp
 coverAlt: "Cover image of the article \"Cloud vs. On-Premises AI Agent Deployment\"."
 tags: [Technical]

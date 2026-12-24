@@ -2,7 +2,7 @@
 title: "AI-Powered Story Apps: Case Studies"
 slug: ai-powered-story-apps-case-studies
 date: 2025-03-07
-excerpt: "AI storytelling, personalized stories, user engagement, content creation, narrative science, educational apps"
+excerpt: "Case studies of AI story apps that personalize narratives for learning, engagement, and marketing, with the results those products reported."
 cover: /assets/img/blog/ai-powered-story-apps-case-studies/ai-powered-story-apps-case-studies-cover.webp
 coverAlt: "Cover image of the article \"AI-Powered Story Apps: Case Studies\"."
 tags: [Technical]

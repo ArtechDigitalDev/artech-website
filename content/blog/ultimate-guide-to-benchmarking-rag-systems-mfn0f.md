@@ -2,7 +2,7 @@
 title: "Ultimate Guide to Benchmarking RAG Systems"
 slug: ultimate-guide-to-benchmarking-rag-systems-mfn0f
 date: 2025-07-23
-excerpt: "RAG systems, benchmarking, AI performance, retrieval accuracy, generation quality, datasets, metrics"
+excerpt: "How to benchmark a RAG system: retrieval accuracy, answer quality, datasets, and the metrics that show whether users can trust the result."
 cover: /assets/img/blog/ultimate-guide-to-benchmarking-rag-systems-mfn0f/ultimate-guide-to-benchmarking-rag-systems-mfn0f-cover.webp
 coverAlt: "Cover image of the article \"Ultimate Guide to Benchmarking RAG Systems\"."
 tags: [Technical]

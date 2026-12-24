@@ -69,7 +69,7 @@ The proof of concept takes a user from the intake form to a permit-style plan se
 
 The first call was on 27 April 2026. The draft product document followed three days later, and Discovery ran through May. The founder approved the proof of concept on 29 May 2026, and development started in June. Today NALO is available in Texas.
 
-If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development).
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
 
 ## Stack
 

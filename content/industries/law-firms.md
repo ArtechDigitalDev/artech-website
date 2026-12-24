@@ -1,5 +1,5 @@
 ---
-title: 'AI Software for Law Firms and Legal Founders | Artech Digital'
+title: 'AI for Law Firms and Legal Founders | Artech Digital'
 description: 'Custom AI tools for law firms: legal assistants trained on your case law, client intake chatbots, document automation. No technical team needed.'
 slug: law-firms
 name: 'Law firms'

@@ -2,7 +2,7 @@
 title: "Developing Custom AI Voice Shopping Assistants"
 slug: developing-custom-ai-voice-shopping-assistants
 date: 2025-05-22
-excerpt: "AI voice assistants, e-commerce, voice shopping, NLP, secure payments"
+excerpt: "What it takes to build a custom AI voice shopping assistant: speech understanding, product search, checkout, and payment security."
 cover: /assets/img/blog/developing-custom-ai-voice-shopping-assistants/developing-custom-ai-voice-shopping-assistants-cover.webp
 coverAlt: "Cover image of the article \"Developing Custom AI Voice Shopping Assistants\"."
 tags: [Technical]

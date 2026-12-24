@@ -2,7 +2,7 @@
 title: "AI in Mobile Banking: Real-Time Recommendations"
 slug: ai-in-mobile-banking-real-time-recommendations
 date: 2025-06-16
-excerpt: "AI, mobile banking, real-time recommendations, fraud detection, personalized finance, machine learning, financial insights"
+excerpt: "How mobile banking apps use AI for real-time recommendations, fraud checks, and personal money insights while a customer is in the app."
 cover: /assets/img/blog/ai-in-mobile-banking-real-time-recommendations/ai-in-mobile-banking-real-time-recommendations-cover.webp
 coverAlt: "Cover image of the article \"AI in Mobile Banking: Real-Time Recommendations\"."
 tags: [Technical]

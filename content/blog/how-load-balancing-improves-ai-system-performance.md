@@ -2,7 +2,7 @@
 title: "How Load Balancing Improves AI System Performance"
 slug: how-load-balancing-improves-ai-system-performance
 date: 2025-07-23
-excerpt: "load balancing, AI performance, scalability, reliability, latency, cost efficiency, dynamic load balancing, global server load balancing"
+excerpt: "How load balancing keeps AI systems responsive under heavy traffic by spreading requests, cutting latency, and protecting reliability."
 cover: /assets/img/blog/how-load-balancing-improves-ai-system-performance/how-load-balancing-improves-ai-system-performance-cover.webp
 coverAlt: "Cover image of the article \"How Load Balancing Improves AI System Performance\"."
 tags: [Technical]

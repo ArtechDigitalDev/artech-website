@@ -28,3 +28,5 @@ MVP success criteria: near-error-free transcription, accurate AI-generated insig
 ## Timeline
 
 This project took about 2 months to deploy
+
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).

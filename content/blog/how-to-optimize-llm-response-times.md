@@ -2,7 +2,7 @@
 title: "How To Optimize LLM Response Times"
 slug: how-to-optimize-llm-response-times
 date: 2025-03-07
-excerpt: "LLM optimization, response time, hardware upgrades, prompt engineering, caching, batch processing"
+excerpt: "How to speed up LLM responses with hardware, prompt design, caching, and batching, and which delays users notice first."
 cover: /assets/img/blog/how-to-optimize-llm-response-times/how-to-optimize-llm-response-times-cover.webp
 coverAlt: "Cover image of the article \"How To Optimize LLM Response Times\"."
 tags: [Technical]

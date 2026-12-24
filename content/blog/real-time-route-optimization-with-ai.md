@@ -2,7 +2,7 @@
 title: "Real-Time Route Optimization with AI"
 slug: real-time-route-optimization-with-ai
 date: 2025-06-16
-excerpt: "AI, route optimization, logistics, delivery efficiency, predictive analytics, fleet management, real-time data, machine learning"
+excerpt: "How AI route optimization uses live traffic and fleet data to cut delivery time, fuel use, and missed stops."
 cover: /assets/img/blog/real-time-route-optimization-with-ai/real-time-route-optimization-with-ai-cover.webp
 coverAlt: "Cover image of the article \"Real-Time Route Optimization with AI\"."
 tags: [Technical]

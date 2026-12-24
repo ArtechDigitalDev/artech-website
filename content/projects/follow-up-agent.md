@@ -36,6 +36,8 @@ Full follow-up coverage across all three pipeline stages with zero manual sequen
 
 This build took about 2 months to complete from start to finish.
 
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
+
 ## Stack
 
 - Twilio

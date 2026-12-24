@@ -2,7 +2,7 @@
 title: "AI Credit Scoring in Fintech: Success Stories"
 slug: ai-credit-scoring-in-fintech-success-stories
 date: 2025-11-05
-excerpt: "AI credit scoring, fintech, loan approvals, alternative data, regulatory compliance, machine learning"
+excerpt: "How fintech lenders use AI credit scoring, alternative data, and compliance checks to approve loans faster and reach more borrowers."
 cover: /assets/img/blog/ai-credit-scoring-in-fintech-success-stories/ai-credit-scoring-in-fintech-success-stories-cover.webp
 coverAlt: "Cover image of the article \"AI Credit Scoring in Fintech: Success Stories\"."
 tags: [Technical]

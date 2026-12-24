@@ -2,7 +2,7 @@
 title: "Top Metrics for Evaluating PEFT Methods"
 slug: top-metrics-for-evaluating-peft-methods
 date: 2025-05-22
-excerpt: "PEFT, fine-tuning, model accuracy, memory usage, processing speed, cross-domain performance, energy efficiency"
+excerpt: "The metrics that matter when evaluating PEFT: accuracy, memory, speed, transfer to new tasks, and energy use."
 cover: /assets/img/blog/top-metrics-for-evaluating-peft-methods/top-metrics-for-evaluating-peft-methods-cover.webp
 coverAlt: "Cover image of the article \"Top Metrics for Evaluating PEFT Methods\"."
 tags: [Technical]

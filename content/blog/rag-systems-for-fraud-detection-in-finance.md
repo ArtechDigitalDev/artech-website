@@ -2,7 +2,7 @@
 title: "RAG Systems for Fraud Detection in Finance"
 slug: rag-systems-for-fraud-detection-in-finance
 date: 2025-11-05
-excerpt: "fraud detection, RAG systems, financial technology, AI, real-time data, compliance, machine learning, explainability"
+excerpt: "How RAG systems help finance teams detect fraud with live data, citations, and checks that a static rules engine cannot keep up with."
 cover: /assets/img/blog/rag-systems-for-fraud-detection-in-finance/rag-systems-for-fraud-detection-in-finance-cover.webp
 coverAlt: "Cover image of the article \"RAG Systems for Fraud Detection in Finance\"."
 tags: [Technical]

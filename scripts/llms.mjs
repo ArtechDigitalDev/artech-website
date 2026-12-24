@@ -37,7 +37,6 @@ export function llms({ posts, projects, industries, services, pages }) {
     section('Case studies', projects.map((project) => link(project.title, `/projects/${project.slug}`, project.summary))),
     section('Company', company.filter((page) => !isTool(page)).map(single)),
     section('Articles for founders', founders.map(article)),
-    // Titles only: the descriptions of these older articles are lists of keywords.
-    section('Optional', engineers.map((post) => link(post.title, `/blog/${post.slug}`))),
+    section('Optional', engineers.map(article)),
   ].filter(Boolean).join('\n');
 }

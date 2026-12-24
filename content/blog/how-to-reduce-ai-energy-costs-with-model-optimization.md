@@ -2,7 +2,7 @@
 title: "How to Reduce AI Energy Costs with Model Optimization"
 slug: how-to-reduce-ai-energy-costs-with-model-optimization
 date: 2025-07-23
-excerpt: "AI, energy efficiency, model optimization, training techniques, cost reduction, sustainability"
+excerpt: "How model optimization cuts AI energy cost: smaller models, better training choices, and serving setups that use less power."
 cover: /assets/img/blog/how-to-reduce-ai-energy-costs-with-model-optimization/how-to-reduce-ai-energy-costs-with-model-optimization-cover.webp
 coverAlt: "Cover image of the article \"How to Reduce AI Energy Costs with Model Optimization\"."
 tags: [Technical]

@@ -2,7 +2,7 @@
 title: "PEFT vs Full Fine-Tuning: Key Limitations Compared"
 slug: peft-vs-full-fine-tuning-key-limitations-compared
 date: 2025-03-07
-excerpt: "PEFT, Full Fine-Tuning, large language models, machine learning, resource efficiency"
+excerpt: "PEFT versus full fine-tuning: what each method changes in a large language model, and the limits that decide which one a team should use."
 cover: /assets/img/blog/peft-vs-full-fine-tuning-key-limitations-compared/peft-vs-full-fine-tuning-key-limitations-compared-cover.webp
 coverAlt: "Cover image of the article \"PEFT vs Full Fine-Tuning: Key Limitations Compared\"."
 tags: [Technical]

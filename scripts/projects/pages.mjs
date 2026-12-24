@@ -1,7 +1,7 @@
 // HTML for the case study pages (/projects/<slug>), the list of all case studies (/projects) and the three
 // cards in the home page's "Projects" section (the ones marked featured: 1, 2, 3). Layout, header, footer and search tags are shared with the blog (../blog/pages.mjs).
 import { POST_CTA, SITE_NAME, SITE_URL } from '../blog/config.mjs';
-import { absolute, backdrop, jsonLd, layout, ORGANIZATION_ID, organizationRef, seoHead } from '../blog/pages.mjs';
+import { absolute, backdrop, breadcrumbList, browserTitle, collectionPage, layout, ldScript, ORGANIZATION_ID, organizationRef, seoHead, SERVICE_CTA_LINKS } from '../blog/pages.mjs';
 import { escapeHtml as esc } from '../blog/posts.mjs';
 
 const HOME_MARKER = '<!-- native-projects -->';
@@ -25,7 +25,7 @@ export function projectPage(project, { previous, next, industry }, chrome) {
     articleSection: project.category,
   };
   const head = seoHead({
-    title: `${project.title} | ${SITE_NAME}`,
+    title: browserTitle(project.title),
     description: project.summary,
     url,
     image,
@@ -33,7 +33,12 @@ export function projectPage(project, { previous, next, industry }, chrome) {
     published: project.date,
     extra: [
       project.updated ? `<meta property="article:modified_time" content="${project.updated}">` : '',
-      `<script type="application/ld+json">${jsonLd(article)}</script>`,
+      ldScript(article),
+      ldScript(breadcrumbList([
+        { name: 'Home', path: '/' },
+        { name: 'Case studies', path: '/projects' },
+        { name: project.title, path: projectPath(project) },
+      ])),
     ].filter(Boolean).join('\n  '),
   });
 
@@ -107,6 +112,7 @@ ${project.html.trim()}
     <section class="post-cta" aria-labelledby="post-cta-title">
       <h2 class="post-cta__title" id="post-cta-title">${esc(POST_CTA.title)}</h2>
       <a class="button" href="${esc(POST_CTA.href)}">${esc(POST_CTA.button)}</a>
+      ${SERVICE_CTA_LINKS}
     </section>${nav}
   </main>`;
   return layout({ head, chrome, main });
@@ -153,7 +159,21 @@ function industryFilter(projects) {
 export function projectsIndexPage(projects, chrome) {
   const title = 'Case studies';
   const intro = `${projects.length} products we built with founders and business owners: what each one does, how long it took and what it runs on.`;
-  const head = seoHead({ title: `${title} | ${SITE_NAME}`, description: intro, url: `${SITE_URL}/projects` });
+  const projectsUrl = `${SITE_URL}/projects`;
+  const head = seoHead({
+    title: `${title} | ${SITE_NAME}`,
+    description: intro,
+    url: projectsUrl,
+    extra: [
+      ldScript(collectionPage({
+        name: title,
+        description: intro,
+        url: projectsUrl,
+        items: projects.map((project) => ({ path: projectPath(project), name: project.title })),
+      })),
+      ldScript(breadcrumbList([{ name: 'Home', path: '/' }, { name: title, path: '/projects' }])),
+    ].join('\n  '),
+  });
   const items = projects.map((project, i) => `
           <li class="cases__item" data-industry="${esc(industryKey(project.category))}">
               ${caseCard(project, { level: 2, eager: i < 3 })}

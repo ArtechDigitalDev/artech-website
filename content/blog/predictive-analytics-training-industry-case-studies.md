@@ -2,7 +2,7 @@
 title: "Predictive Analytics Training: Industry Case Studies"
 slug: predictive-analytics-training-industry-case-studies
 date: 2025-06-16
-excerpt: "predictive analytics, training, data analysis, employee turnover, business intelligence, machine learning, continuous learning"
+excerpt: "Why predictive analytics fails without training, with industry cases on turnover, operations, and the skills teams need to use the models."
 cover: /assets/img/blog/predictive-analytics-training-industry-case-studies/predictive-analytics-training-industry-case-studies-cover.webp
 coverAlt: "Cover image of the article \"Predictive Analytics Training: Industry Case Studies\"."
 tags: [Technical]

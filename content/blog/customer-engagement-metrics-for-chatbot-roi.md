@@ -2,7 +2,7 @@
 title: "Customer Engagement Metrics for Chatbot ROI"
 slug: customer-engagement-metrics-for-chatbot-roi
 date: 2025-09-17
-excerpt: "chatbot ROI, customer engagement metrics, conversation volume, response time, customer satisfaction, conversion rates, cost per interaction"
+excerpt: "The chatbot metrics that show ROI: conversation volume, response time, resolution rate, satisfaction, and cost per interaction."
 cover: /assets/img/blog/customer-engagement-metrics-for-chatbot-roi/customer-engagement-metrics-for-chatbot-roi-cover.webp
 coverAlt: "Cover image of the article \"Customer Engagement Metrics for Chatbot ROI\"."
 tags: [Technical]

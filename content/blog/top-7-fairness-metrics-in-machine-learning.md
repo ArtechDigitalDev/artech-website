@@ -2,7 +2,7 @@
 title: "Top 7 Fairness Metrics in Machine Learning"
 slug: top-7-fairness-metrics-in-machine-learning
 date: 2025-05-22
-excerpt: "fairness metrics, machine learning, bias reduction, AI ethics, equitable systems"
+excerpt: "Seven fairness metrics used in machine learning, what each one measures, and how they help a team see bias before a model is used."
 cover: /assets/img/blog/top-7-fairness-metrics-in-machine-learning/top-7-fairness-metrics-in-machine-learning-cover.webp
 coverAlt: "Cover image of the article \"Top 7 Fairness Metrics in Machine Learning\"."
 tags: [Technical]

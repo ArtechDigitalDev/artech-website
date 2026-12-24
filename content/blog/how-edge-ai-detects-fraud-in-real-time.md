@@ -2,7 +2,7 @@
 title: "How Edge AI Detects Fraud in Real Time"
 slug: how-edge-ai-detects-fraud-in-real-time
 date: 2025-07-23
-excerpt: "Edge AI, fraud detection, real-time security, biometric authentication, financial technology"
+excerpt: "How edge AI spots fraud in real time on ATMs, payment terminals, and phones, using local checks instead of a round trip to the cloud."
 cover: /assets/img/blog/how-edge-ai-detects-fraud-in-real-time/how-edge-ai-detects-fraud-in-real-time-cover.webp
 coverAlt: "Cover image of the article \"How Edge AI Detects Fraud in Real Time\"."
 tags: [Technical]

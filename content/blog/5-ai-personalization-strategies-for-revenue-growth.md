@@ -2,7 +2,7 @@
 title: "5 AI Personalization Strategies for Revenue Growth"
 slug: 5-ai-personalization-strategies-for-revenue-growth
 date: 2025-09-17
-excerpt: "AI personalization, revenue growth, customer engagement, dynamic recommendations, email segmentation"
+excerpt: "Five AI personalization tactics that raise revenue: product recommendations, tailored email, and offers based on real customer behaviour."
 cover: /assets/img/blog/5-ai-personalization-strategies-for-revenue-growth/5-ai-personalization-strategies-for-revenue-growth-cover.webp
 coverAlt: "Cover image of the article \"5 AI Personalization Strategies for Revenue Growth\"."
 tags: [Technical]

@@ -2,7 +2,7 @@
 title: "Edge AI Monitoring Platforms: Comparison 2025"
 slug: edge-ai-monitoring-platforms-comparison-2025
 date: 2025-06-24
-excerpt: "Edge AI, monitoring platforms, industrial IoT, predictive analytics, video intelligence"
+excerpt: "A 2025 comparison of edge AI monitoring platforms for industrial IoT, predictive maintenance, and video, and where each one fits."
 cover: /assets/img/blog/edge-ai-monitoring-platforms-comparison-2025/edge-ai-monitoring-platforms-comparison-2025-cover.webp
 coverAlt: "Cover image of the article \"Edge AI Monitoring Platforms: Comparison 2025\"."
 tags: [Technical]

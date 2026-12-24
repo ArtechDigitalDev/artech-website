@@ -2,7 +2,7 @@
 title: "5 Steps to Build Feedback Loops for AI Models"
 slug: 5-steps-to-build-feedback-loops-for-ai-models
 date: 2025-07-23
-excerpt: "AI models, feedback loops, user interaction, model improvement, privacy compliance"
+excerpt: "How to build feedback loops so a live AI model learns from users, improves its answers, and stays within privacy rules."
 cover: /assets/img/blog/5-steps-to-build-feedback-loops-for-ai-models/5-steps-to-build-feedback-loops-for-ai-models-cover.webp
 coverAlt: "Cover image of the article \"5 Steps to Build Feedback Loops for AI Models\"."
 tags: [Technical]

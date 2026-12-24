@@ -35,6 +35,8 @@ The MVP targets ≥40% reduction in manual intake handling, ≥20% improvement i
 
 This build took about 2 months to complete from start to finish.
 
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
+
 ## Stack
 
 - HIPAA-ready architecture

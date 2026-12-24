@@ -2,7 +2,7 @@
 title: "AI in Order Picking: Case Studies"
 slug: ai-in-order-picking-case-studies
 date: 2025-06-16
-excerpt: "AI, order picking, warehouse automation, robotics, predictive analytics, efficiency, cost savings, supply chain"
+excerpt: "Warehouse case studies of AI in order picking: fewer errors, lower labour cost, and robot-human teams that raise throughput."
 cover: /assets/img/blog/ai-in-order-picking-case-studies/ai-in-order-picking-case-studies-cover.webp
 coverAlt: "Cover image of the article \"AI in Order Picking: Case Studies\"."
 tags: [Technical]

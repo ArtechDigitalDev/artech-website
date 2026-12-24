@@ -34,6 +34,8 @@ System targets ≥95% weekly profile update completion rate, zero account suspen
 
 This build took about 2 months to complete from start to finish.
 
+If you know your own industry this well, see [how we build AI products with industry experts](/ai-mvp-development) and [what decides the cost of an AI MVP](/ai-mvp-development-cost).
+
 ## Stack
 
 - AWS

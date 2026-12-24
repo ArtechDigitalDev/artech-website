@@ -2,7 +2,7 @@
 title: "Energy-Efficient GPU vs. TPU Allocation"
 slug: energy-efficient-gpu-vs-tpu-allocation
 date: 2025-08-11
-excerpt: "GPUs, TPUs, energy efficiency, AI workloads, performance, operational costs, environmental impact"
+excerpt: "How GPUs and TPUs compare on energy use for AI workloads, and how allocation choices change performance, cost, and environmental impact."
 cover: /assets/img/blog/energy-efficient-gpu-vs-tpu-allocation/energy-efficient-gpu-vs-tpu-allocation-cover.webp
 coverAlt: "Cover image of the article \"Energy-Efficient GPU vs. TPU Allocation\"."
 tags: [Technical]
