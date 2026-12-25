@@ -64,17 +64,17 @@
     },
     {
       "source": "/blog/ai-solution-comparison-tool",
-      "destination": "/blog",
+      "destination": "/ai-mvp-development",
       "statusCode": 301
     },
     {
       "source": "/blog/ai-use-case-finder-business",
-      "destination": "/blog",
+      "destination": "/ai-mvp-development",
       "statusCode": 301
     },
     {
       "source": "/blog/ai-roi-calculator-smart-investments",
-      "destination": "/blog",
+      "destination": "/ai-mvp-development-cost",
       "statusCode": 301
     },
     {
@@ -84,7 +84,7 @@
     },
     {
       "source": "/blog/ai-implementation-cost-estimator-tool",
-      "destination": "/blog",
+      "destination": "/ai-development-cost-estimator",
       "statusCode": 301
     },
     {
@@ -104,7 +104,7 @@
     },
     {
       "source": "/blog/ai-integration-cost-calculator-for-budgeting",
-      "destination": "/blog",
+      "destination": "/ai-development-cost-estimator",
       "statusCode": 301
     },
     {
@@ -119,7 +119,7 @@
     },
     {
       "source": "/blog/ai-use-case-generator-for-your-business",
-      "destination": "/blog",
+      "destination": "/ai-mvp-development",
       "statusCode": 301
     },
     {
@@ -194,7 +194,7 @@
     },
     {
       "source": "/blog/top-questions-to-ask-before-ai-integration",
-      "destination": "/blog",
+      "destination": "/are-you-ready-to-build",
       "statusCode": 301
     },
     {
@@ -279,7 +279,7 @@
     },
     {
       "source": "/blog/common-ai-integration-questions-expert-answers",
-      "destination": "/blog",
+      "destination": "/ai-mvp-development",
       "statusCode": 301
     },
     {
@@ -289,7 +289,7 @@
     },
     {
       "source": "/blog/5-steps-for-building-an-ai-implementation-roadmap",
-      "destination": "/blog",
+      "destination": "/ai-mvp-development",
       "statusCode": 301
     },
     {
@@ -309,17 +309,17 @@
     },
     {
       "source": "/blog/top-7-ai-solutions-for-law-firm-automation",
-      "destination": "/blog",
+      "destination": "/industries/law-firms",
       "statusCode": 301
     },
     {
       "source": "/blog/computer-vision-in-healthcare-6-practical-applications",
-      "destination": "/blog",
+      "destination": "/industries/healthcare",
       "statusCode": 301
     },
     {
       "source": "/blog/roi-of-ai-measuring-success-in-business-applications",
-      "destination": "/blog",
+      "destination": "/ai-mvp-development-cost",
       "statusCode": 301
     },
     {
@@ -334,17 +334,57 @@
     },
     {
       "source": "/blog/ai-integration-checklist-8-steps-for-successful-implementation",
-      "destination": "/blog",
+      "destination": "/are-you-ready-to-build",
       "statusCode": 301
     },
     {
       "source": "/blog/how-to-choose-the-right-ai-solution-for-your-business",
-      "destination": "/blog",
+      "destination": "/ai-mvp-development",
       "statusCode": 301
     },
     {
       "source": "/blog/custom-ai-vs-off-the-shelf-solutions-a-cost-comparison",
-      "destination": "/blog",
+      "destination": "/ai-mvp-development-cost",
+      "statusCode": 301
+    },
+    {
+      "source": "/5",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/6",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/8",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/9",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/10",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/11",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/untitled-49",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/untitled-59",
+      "destination": "/",
       "statusCode": 301
     }
   ],

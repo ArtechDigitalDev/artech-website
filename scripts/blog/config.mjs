@@ -45,7 +45,7 @@ export const COMPANY = {
   linkedin: 'https://www.linkedin.com/company/artech-digital-ai',
   // Other public profiles of the company. Upwork and Fiverr are the links on the home page. Add Clutch and
   // Crunchbase here once those profiles exist.
-  profiles: ['https://www.upwork.com/freelancers/aisoftwaredeveloper', 'https://www.fiverr.com/art_ab'],
+  profiles: ['https://www.upwork.com/freelancers/aisoftwaredeveloper', 'https://www.fiverr.com/art_ab', 'https://www.fiverr.com/agencies/artech'],
 };
 
 // Home page search and sharing tags. The description is the one the live site uses.
